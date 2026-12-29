@@ -239,13 +239,16 @@ body.logo-grayout #header:hover #logo {
             idx_rhs = idx_head.replace('font-size: font-size', 'font-size: 14px').replace('line-height: font-size * line-height', 'line-height: 24px')
             tf.write_text(idx_rhs, encoding='utf-8')
             hl_base = self.compile_stylus(tf, self.up / 'source/css', {'page_width': 48}).replace('font-family: font-mono', 'font-family: "Menlo", "Meslo LG", monospace')
+        # 兼容 Chroma 表格行号列（td.lntd:first-child pre），复用原版 .gutter pre 右对齐样式
+        hl_base = hl_base.replace('.highlight .gutter pre {', '.highlight .gutter pre,\n.highlight .lntable td.lntd:first-child pre {', 1)
         hl_base += """
 /* Hugo Chroma 表格结构适配（与原版 Hexo 高亮表格间距一致） */
 .highlight .lntable { border-collapse: collapse; width: auto; margin: 0; }
 .highlight .lntable td.lntd { border: none; padding: 0; vertical-align: top; }
 .highlight .lntable td.lntd:last-child { padding-left: 20px; }
 .highlight pre.chroma { margin: 0; padding: 0; background: transparent; }
-.highlight .lnt { display: inline-block; width: 100%; text-align: right; min-width: 2.5em; }
+/* 行号保持内联，靠 <pre> 内的换行符自然逐行竖排，与右侧 .line 一一对齐 */
+.highlight .lnt { display: inline; }
 """
         (theme / 'assets/css/highlight/base.css').write_text(hl_base, encoding='utf-8')
 

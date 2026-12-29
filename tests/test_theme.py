@@ -219,11 +219,17 @@ class ThemeBuildTests(unittest.TestCase):
         for html_file in out.rglob("*.html"):
             parser = LinkParser()
             parser.feed(html_file.read_text(encoding="utf-8"))
+            page_url = urllib.parse.urljoin(
+                base_url,
+                str(html_file.relative_to(out).parent.as_posix()).replace(".", "") + "/",
+            )
             for tag, ref in parser.refs:
                 if ref.startswith(("http://", "https://", "mailto:", "tel:", "#", "data:", "javascript:")) or ref.startswith("//"):
                     continue
                 checked += 1
-                clean = urllib.parse.urlsplit(ref).path
+                # 先按页面 URL 解析相对路径（如 ../../demo/cover.jpg），再剥离子路径前缀
+                resolved = urllib.parse.urljoin(page_url, ref)
+                clean = urllib.parse.urlsplit(resolved).path
                 clean = urllib.parse.unquote(clean)
                 base_path = "/blog/sub"
                 if clean == base_path:
@@ -508,6 +514,52 @@ nav = {{ home = "/", about = "/about/", articles = "/archives/", projects = "htt
         self.assertIn("Projects", nav_html)
         self.assertLess(nav_html.index("Home"), nav_html.index("About"))
         self.assertLess(nav_html.index("About"), nav_html.index("Writing"))
+
+
+    # 21. 全语法示例文章：搜索索引、Chroma 行号、TOC 目录与代码复制锚点
+    def test_21_markdown_syntax_showcase(self) -> None:
+        pub = self.default_out
+        data = json.loads((pub / "searchindex.json").read_text(encoding="utf-8"))
+        titles = [item["title"] for item in data]
+        self.assertIn("Markdown 全语法示例 · 主题模板文", titles)
+        hit = next(it for it in data if it["title"] == "Markdown 全语法示例 · 主题模板文")
+        self.assertIn("markdown-syntax-showcase", hit["url"])
+
+        html = self.read_html(pub, "posts/markdown-syntax-showcase/index.html")
+        content = html.split('class="content e-content"', 1)[1].split('id="footer-post-container"', 1)[0]
+        # .lnt 行号（Chroma 表格行号模式）与多语言高亮块
+        self.assertIn('class="lnt"', content)
+        self.assertGreaterEqual(content.count('class="lnt"'), 30)
+        self.assertIn("lntable", content)
+        self.assertGreaterEqual(content.count('class="highlight"'), 5)
+        # 目录锚点：主题 toc.html 将 Hugo #TableOfContents 展开到 #toc / #toc-footer（避免重复 id）
+        self.assertIn('id="toc"', html)
+        self.assertIn('id="toc-footer"', html)
+        toc_html = re.search(r'<div id="toc">(.*?)</div>', html, re.S).group(1)
+        toc_anchors = re.findall(r'<a href="#([^"]+)"', toc_html)
+        self.assertGreaterEqual(len(toc_anchors), 5)
+        for anchor in toc_anchors:
+            self.assertIn(f'id="{anchor}"', content)
+        # .btn-copy 由打包后的 code-copy.js 在运行时挂载（静态 HTML 保持零内联脚本）
+        script_src = re.search(r'<script defer src="([^"]+)"', html).group(1)
+        js_text = (pub / script_src.lstrip("/")).read_text(encoding="utf-8")
+        self.assertIn("btn-copy", js_text)
+        # 常用 Markdown 元素锚点抽查
+        for tag in ("h1", "h6", "table", "blockquote", "details", "summary", "abbr", "kbd", "del"):
+            self.assertIn(f"<{tag}", content)
+        self.assertIn('type="checkbox"', content)
+        self.assertIn('class="footnote-ref"', content)
+        # 示例页 math: true：默认 mathjax.enabled=false 时不注入外部脚本；开启后输出挂载节点
+        self.assertNotIn('id="cactus-mathjax"', html)
+        out_math = self.build_tmp(overrides={"params": {"mathjax": {"enabled": True}}})
+        math_html = self.read_html(out_math, "posts/markdown-syntax-showcase/index.html")
+        self.assertIn('id="cactus-mathjax"', math_html)
+
+        # 行号修复回归保护：base.css 中 .lnt 不得再出现 inline-block / width:100% 横排规则
+        base_css = (THEME_ROOT / "assets/css/highlight/base.css").read_text(encoding="utf-8")
+        lnt_rule = re.search(r"\.highlight \.lnt\s*\{([^}]*)\}", base_css).group(1)
+        self.assertNotIn("inline-block", lnt_rule)
+        self.assertNotIn("width", lnt_rule)
 
 
 if __name__ == "__main__":

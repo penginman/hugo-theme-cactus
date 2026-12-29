@@ -110,6 +110,8 @@ content/
 
 多语言站点推荐直接用文件名后缀（例如 `posts/my-post.en.md`、`about.en.md`、`archives/_index.en.md`），配合 `[languages.en]` 即可——参考 `exampleSite/` 的实际写法。
 
+新建文章可复制 `exampleSite/content/posts/markdown-syntax-showcase.md` 作为全语法模板：它覆盖了 Hugo Goldmark 默认支持的常用标记（标题层级、强调、列表与任务列表、引用、表格、多语言带行号代码块、脚注、原生 HTML、公式及不支持扩展说明），图片与站内链接均使用子路径部署友好的相对路径。
+
 ## 配置对照表（Hexo `_config.yml` ↔ Hugo `params`）
 
 除特别说明外，下列键都放在站点 `hugo.toml` 的 `[params]` 下。`exampleSite/hugo.toml` 里有每个键的中文注释和完整示例。

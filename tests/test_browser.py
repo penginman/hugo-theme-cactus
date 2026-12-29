@@ -387,6 +387,88 @@ class CactusBrowserTests(unittest.TestCase):
             self.goto(path)
         self.assertEqual(external, [], f"默认配置产生了外部网络请求: {external}")
 
+    # 15. Chroma 行号竖排逐行对齐：x 一致、y 严格递增、宽度 <100px、与代码行逐行同高，且无横向滚动
+    def test_15_chroma_line_numbers_vertical_aligned(self) -> None:
+        for path in ("/posts/chroma-server-side/", "/posts/markdown-syntax-showcase/"):
+            with self.subTest(path=path):
+                self.goto(path, viewport={"width": 1280, "height": 900})
+                data = self.page.evaluate("""() => {
+                    const block = document.querySelector('.highlight:has(.lntable)');
+                    const lnts = Array.from(block.querySelectorAll('.lnt')).slice(0, 5);
+                    const lines = Array.from(block.querySelectorAll('td.lntd:last-child .line')).slice(0, 5);
+                    const rect = (el) => { const r = el.getBoundingClientRect(); return {x: r.x, y: r.y, w: r.width}; };
+                    return {
+                        lnts: lnts.map(rect),
+                        lines: lines.map(rect),
+                        lntDisplay: getComputedStyle(lnts[0]).display,
+                        sw: document.documentElement.scrollWidth,
+                        iw: window.innerWidth,
+                    };
+                }""")
+                self.assertGreaterEqual(len(data["lnts"]), 5)
+                xs = [round(r["x"], 1) for r in data["lnts"]]
+                ys = [r["y"] for r in data["lnts"]]
+                self.assertEqual(len(set(xs)), 1, f"行号 x 坐标不一致（未竖排）: {data['lnts']}")
+                for i in range(1, len(ys)):
+                    self.assertGreater(ys[i], ys[i - 1] + 5, f"行号 y 未严格递增: {ys}")
+                for r in data["lnts"]:
+                    self.assertLess(r["w"], 100, f"行号宽度过大: {r}")
+                # 与右侧代码行逐行垂直对齐（容差 2px，覆盖字体基线差）
+                self.assertEqual(len(data["lines"]), 5)
+                for lnt, line in zip(data["lnts"], data["lines"]):
+                    self.assertAlmostEqual(lnt["y"], line["y"], delta=2.0)
+                self.assertLessEqual(data["sw"], data["iw"], f"{path} 出现页面横向滚动: {data}")
+
+                # 375px 移动端同样不应出现整页横向溢出（代码块内部自行横向滚动）
+                self.goto(path, viewport={"width": 375, "height": 812})
+                dims = self.page.evaluate("({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
+                self.assertLessEqual(dims["sw"], dims["iw"], f"375px 下 {path} 横向溢出: {dims}")
+
+    # 16. 全语法示例页：六级标题、表格、任务列表、脚注、引用、多语言高亮、图片与交互锚点
+    def test_16_markdown_syntax_showcase_elements(self) -> None:
+        self.goto("/posts/markdown-syntax-showcase/", viewport={"width": 1280, "height": 900})
+        content = self.page.locator("article .content.e-content")
+        for tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            self.assertGreaterEqual(content.locator(tag).count(), 1, f"缺少正文标题 <{tag}>")
+        self.assertGreaterEqual(content.locator("table:not(.lntable)").count(), 1)
+        self.assertGreaterEqual(content.locator('input[type="checkbox"]').count(), 2)
+        self.assertGreaterEqual(content.locator('a.footnote-ref').count(), 2)
+        self.assertGreaterEqual(content.locator("blockquote").count(), 1)
+        self.assertGreaterEqual(content.locator("blockquote blockquote").count(), 1)
+        self.assertGreaterEqual(content.locator("details summary").count(), 1)
+        self.assertGreaterEqual(content.locator("abbr").count(), 1)
+        self.assertGreaterEqual(content.locator("kbd").count(), 2)
+        self.assertGreaterEqual(content.locator("del").count(), 1)
+        self.assertGreaterEqual(content.locator(".footnotes li").count(), 2)
+
+        # 至少 Go / Python / JavaScript / Bash / JSON 五种语言高亮块 + 复制按钮
+        self.assertGreaterEqual(content.locator(".highlight").count(), 6)
+        langs = content.locator(".highlight code[data-lang]").evaluate_all(
+            "els => els.map(e => e.getAttribute('data-lang'))"
+        )
+        for lang in ("go", "python", "javascript", "bash", "json"):
+            self.assertIn(lang, langs)
+        self.assertGreaterEqual(content.locator(".highlight .btn-copy").count(), 5)
+
+        # TOC 目录渲染并可点击跳转
+        toc_links = self.page.locator("#toc a")
+        self.assertGreaterEqual(toc_links.count(), 5)
+
+        # 所有正文图片加载成功
+        imgs = content.locator("img")
+        self.assertGreaterEqual(imgs.count(), 2)
+        self.page.wait_for_function(
+            "Array.from(document.querySelectorAll('article .content.e-content img')).every(i => i.complete && i.naturalWidth > 0)"
+        )
+
+        # 详情折叠可展开
+        details = content.locator("details").first
+        self.assertFalse(self.page.evaluate("el => el.open", details.element_handle()))
+        details.locator("summary").click()
+        self.assertTrue(self.page.evaluate("el => el.open", details.element_handle()))
+
+        self.assertEqual(self.page_errors, [])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

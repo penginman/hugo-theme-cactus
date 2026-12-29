@@ -30,6 +30,8 @@
 - 用户自定义配色只需要在自己站点 `assets/css/palettes/my.css` 写变量表，`params.colorscheme = "my"` 即可，Hugo 的 `resources.Get` 会优先命中站点文件。
 - 页宽和 Logo 宽高是唯一需要随 `params` 改变的非颜色变量，通过一个 6 行的 `<style>` 小块注入 `:root` 变量（`--cactus-page-width`、`--cactus-logo-w`、`--cactus-logo-h`），`main.css` 已经引用这些变量，所以零重复选择器、零内联元素样式。
 
+> 写作提示：新建文章可复制 `exampleSite/content/posts/markdown-syntax-showcase.md` 作为全语法模板。另外，Chroma 行号样式由 `assets/css/highlight/base.css` 与 `scripts/sync_from_hexo.py` 共同维护（`.lnt` 保持 `display: inline` 靠 `<pre>` 内换行符竖排，第一列 `td.lntd:first-child pre` 复用原版 `.gutter pre` 右对齐样式）；改行号样式时两处必须一起改。
+
 补充的两个极小样式文件：
 
 - `assets/css/icons.css`：只放 SVG 图标度量（`width/height: 1em`、`vertical-align: -.125em`）、尺寸类（`.icon-lg`、`.icon-2x`）和复制按钮细节，不含任何布局重写。

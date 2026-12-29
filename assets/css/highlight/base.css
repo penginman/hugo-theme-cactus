@@ -17,7 +17,8 @@
 .highlight table td.code {
   padding-right: 20px;
 }
-.highlight .gutter pre {
+.highlight .gutter pre,
+.highlight .lntable td.lntd:first-child pre {
   color: #666;
   text-align: right;
   padding-right: 20px;
@@ -34,4 +35,5 @@
 .highlight .lntable td.lntd { border: none; padding: 0; vertical-align: top; }
 .highlight .lntable td.lntd:last-child { padding-left: 20px; }
 .highlight pre.chroma { margin: 0; padding: 0; background: transparent; }
-.highlight .lnt { display: inline-block; width: 100%; text-align: right; min-width: 2.5em; }
+/* 行号保持内联，靠 <pre> 内的换行符自然逐行竖排，与右侧 .line 一一对齐 */
+.highlight .lnt { display: inline; }
