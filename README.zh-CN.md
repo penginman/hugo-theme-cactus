@@ -2,66 +2,106 @@
 
 一款干净、响应式、极简的 Hugo 主题——**忠实移植自 [Hexo Cactus 3.0.0](https://github.com/probberechts/hexo-theme-cactus)**（原作者 Pieter Robberechts，MIT 许可）。
 
-整站样式与脚本只由「纯 CSS + 原生 Go template + 零依赖原生 JavaScript」构成：不需要 Node.js，没有 Sass/Tailwind 构建链，没有 jQuery，没有 Font Awesome 图标字体，也没有客户端 highlight.js。保留 4 套配色、RTL（从右往左）排版、18 种语言、本地 JSON 搜索、等高行照片画廊与服务端 Chroma 代码高亮。
+样式与交互仅由「纯 CSS + Hugo Go 模板 + 零依赖原生 JavaScript」构成：不需要 Node.js 构建链，没有 Sass/Tailwind，没有 jQuery，没有图标字体文件，也没有客户端 highlight.js。内置 4 套配色、RTL（从右往左）排版、18 种界面语言、本地 JSON 搜索、等高行照片画廊与服务端 Chroma 代码高亮。
 
-[English README](README.md) · [深度维护手册](docs/MAINTAINING.md)
+[English README](README.md)
 
 ![Cactus 深色配色首页截图](images/screenshot.png)
 
 ## 功能一览
 
-- **原汁原味的骨架与样式**：`assets/css/main.css` 来自原版 Stylus 编译结果（代入四套调色板后已脚本验证与原版 **0 规则差异**）；完整保留原版 `id` 与 class（`#header`、`#about`、`#writing`、`#projects`、`#header-post`、`#menu`、`#actions`、`#toc`、`#footer-post`、`#nav-footer`、`#toc-footer`、`#share-footer`、`#actions-footer` 等）。
-- **四套配色与自由扩展**：`dark`、`light`、`classic`、`white`，每套配色只是极小的 CSS 变量表（`--cactus-*`），构建时与布局样式合并压缩。你也可以在自己站点放一套新配色，不用改主题一行代码。
-- **原版字体、Logo 与 Gravatar**：Meslo LG 转为体积仅约 1/4 的 WOFF2（157 KB，保留 TTF 兜底），RTL 自动使用 Vazir WOFF2 字体；保留原版 Logo 与三档 favicon，支持 Gravatar 头像做 Logo/favicon，支持 `logo.grayout` 悬停恢复彩色。
-- **首页还原度**：Markdown 简介、`find_me_on` + `enum_comma` + `enum_and` + 句号的社交链接枚举标点（完全按上游 `index.ejs` 逻辑）、`#writing` 最新文章列表与可选标签云、`#projects` 读取 `data/projects.yaml`（兼容列表和 map）。
-- **文章、归档、标签与分类**：博文（`post h-entry`）与普通页面（`about`、搜索、标签云、分类页）明确分流；支持 `link` 外链文章新窗口打开、按年份倒序分组的归档页与分页、`sort_updated` 按更新日期排序、12–30px 字号分级的标签云（最多 300 个）以及分类列表页和词条页。
-- **零插件本地搜索**：通过 Hugo 自定义输出格式生成 `searchindex.json`，原生 JS 完整保留上游 `getAllCombinations` 词组组合、rank 计数与 100 字符摘要算法，但全部用 `textContent` 拼装 DOM——零 XSS 风险，`c++ (` 这类含正则元字符的查询也绝不抛错。
-- **画廊、菜单、TOC 与代码复制**：
-  - 零依赖等高行画廊（参数对齐 `rowHeight: 140, margins: 4, lastRow: "justify"`），支持 `ResizeObserver` 缩放重排与图片加载后重排；
-  - 桌面/平板文章菜单（`≥1440px` 初始展开、原版 50/100px 滚动阈值、`requestAnimationFrame` 节流 + `{ passive: true }`）与移动端底部操作栏（向下滚隐藏、向上滚显示、子面板互斥展开）；
-  - Hugo `.TableOfContents` 同时渲染到 `#toc` 和 `#toc-footer`，自动补齐原版 `toc-level-*` 类；
-  - 原版 `btn-copy tooltipped tooltipped-sw` 复制按钮与 `copy_tip`/`copied` 文案气泡，自动剔除 Chroma 行号，Clipboard API 失败时回退到 `textarea` 复制；
-  - 原版 **11 个分享平台**一个不少。
-- **内联 SVG 精灵（45 个图标）**：图标路径取自 Font Awesome Free 6.x（CC BY 4.0）与 Simple Icons（CC0），零字体文件、零额外请求。在自己站点 `assets/icons/` 放一个同名 SVG 即可覆盖或新增图标。
-- **评论、统计、MathJax、SEO 与 18 种语言**：Disqus / Utterances 进入视口才懒加载；GA(gtag)、百度统计、Cloudflare Web Analytics、Umami 默认全关，开启时全部 `async`/`defer`；MathJax v3 异步加载；Open Graph、Twitter Card、canonical、RSS `<link>`、防注入自定义 `meta` 与 404 页；18 份 i18n YAML；`direction = "rtl"` 或语言为 `ar`/`fa`/`he`/`ur` 自动启用 RTL。
-- **工程级性能**：CSS 与 JS 均走 Hugo Pipes `Concat → Minify → Fingerprint`，输出单文件并带 SRI `integrity` 指纹校验；SVG 精灵、顶栏、页脚和排序后的文章集合均用 `partialCached` 缓存；代码高亮全部在构建期由 Chroma 完成。
+- **原汁原味的排版与配色**：沿用原版 Cactus 布局样式与经典 DOM 结构，Meslo LG 等宽字体（WOFF2 压缩版，保留 TTF 兜底），RTL 自动加载 Vazir 字体；保留原版 Logo 与三档 favicon，支持 Gravatar 头像与 `logo.grayout` 灰度悬停恢复彩色。
+- **四套配色自由切换**：`dark`、`light`、`classic`、`white`，每套只是精简的 CSS 变量表（`--cactus-*`），构建时合并成一个压缩、带指纹校验的 CSS 文件。在自己站点 `assets/css/palettes/` 加一套变量即可扩展新配色，无需修改主题。
+- **原版首页体验**：Markdown 个人简介、按语言本地化的 `Find me on …` 社交链接枚举文案、`#writing` 最新文章列表（可选标签云与分页），以及读取 `data/projects.yaml` 的 `#projects` 项目列表。
+- **文章、归档与分类标签**：博文（侧栏菜单、TOC、分享按钮）与普通页面（关于、搜索、标签云、分类列表）明确分流；支持 `link` 外链文章新窗口打开、按年份倒序分组的归档分页、12–30px 字号分级标签云（最多 300 个）以及标签/分类词条页。
+- **零插件本地搜索**：Hugo 自定义输出格式生成 `searchindex.json`，原生 JS 直接查询并用 `textContent` 构建结果 DOM，安全且无外部服务依赖。
+- **阅读与互动细节**：桌面端与移动端目录（TOC）、一键复制代码（自动剔除行号）、11 个分享平台、基于 `photos` 参数的等高行照片画廊。
+- **45 个内联 SVG 图标**：路径取自 Font Awesome Free 6.x 与 Simple Icons 豆瓣图标，零图标字体请求。在站点 `assets/icons/<名字>.svg` 放同名文件即可覆盖或新增图标。
+- **可选第三方集成（默认全部关闭）**：进入视口才懒加载的 Disqus 与 Utterances 评论、Google Analytics、百度统计、Cloudflare Web Analytics、Umami，以及 MathJax v3。内置 Open Graph、Twitter Card、canonical、RSS `<link>` 与自定义 404 页。
+- **构建与加载性能**：CSS 与 JS 经 Hugo Pipes `Concat → Minify → Fingerprint` 合并压缩并带 SRI `integrity` 校验；缓存 partial；构建期 Chroma 高亮；语言为 `ar`/`fa`/`he`/`ur` 或 `direction = "rtl"` 时自动启用 RTL。
 
 ## 运行要求
 
-- **Hugo ≥ 0.158.0**（开发与测试均基于 `hugo v0.173.2` extended 实测通过；纯 CSS 不需要 Sass，因此标准版 Hugo 同样可用）。
-- 构建站点不需要 Node.js、npm 或 Go 工具链。
+- **Hugo ≥ 0.166.0**（`theme.toml` 中声明 `min_version = "0.166.0"`）。**extended（扩展版）与 standard（标准版）均可**——主题使用纯 CSS 与 Hugo 内置 Chroma 高亮，不跑 Sass/SCSS 流水线。开发与测试基于 `hugo v0.173.2` extended，并已在 `hugo v0.166.0` standard 实测通过。
+  - 最低版本定为 0.166.0 的原因：主题 partial 模板使用了 `return <值>` 语法返回字符串/切片，该语法自 Hugo v0.166.0 起支持。
+- **构建站点本身**：不需要 Node.js、npm、Python 或 Sass。
+- **仅「方式一：Hugo Modules」额外需要**：`hugo mod init`、`hugo mod get` 等命令底层会调用 Go 工具链和 `git`，因此**执行模块拉取的机器上需安装 Go（≥ 1.12）与 git**（之后构建不再需要 Go，除非你更新模块；也可执行一次 `hugo mod vendor` 提交 `_vendor` 彻底摆脱依赖）。若服务器没有 Go，直接用方式二或方式三即可。
+
+## 安装
+
+> **仓库地址占位说明：** 下文所有 `github.com/<OWNER>/<REPO>`（即 `<OWNER>/<REPO>`）均为占位符。仓库正式建仓后，请把 `<OWNER>/<REPO>` 替换为真实的 GitHub 用户名/组织名与仓库名。若把主题目录克隆为 `themes/cactus`，记得把站点配置里的 `theme` 改成 `"cactus"`。
+
+### 方式一：Hugo Modules（适合已使用 Hugo Modules 的站点）
+
+在你的 Hugo 站点根目录执行（执行机器需有 Go 与 git）：
+
+```bash
+# 仅当站点还没有 go.mod 时执行一次：
+hugo mod init github.com/your-username/your-site
+
+hugo mod get -u github.com/<OWNER>/<REPO>
+```
+
+在站点 `hugo.toml` 中加入模块导入（使用模块时**不要**再写 `theme = …`，`module.imports` 会替代它）：
+
+```toml
+[module]
+  [[module.imports]]
+    path = "github.com/<OWNER>/<REPO>"
+```
+
+可选：把主题 vendor 到本地 `_vendor` 目录并提交，之后构建不再访问网络也不需要 Go：
+
+```bash
+hugo mod vendor
+```
+
+### 方式二：Git clone 到 `themes/`（最通用，推荐新手）
+
+在你的 Hugo 站点根目录执行：
+
+```bash
+git clone https://github.com/<OWNER>/<REPO>.git themes/hugo-theme-cactus
+```
+
+然后在站点 `hugo.toml` 中设置 `theme = "hugo-theme-cactus"`（完整配置见下方「快速开始」）。以后升级只需运行 `git -C themes/hugo-theme-cactus pull`。
+
+### 方式三：手动下载 Release 或 ZIP
+
+1. 从 `https://github.com/<OWNER>/<REPO>` 下载 Release 压缩包或仓库 ZIP（Code → Download ZIP）。
+2. 解压后将主题文件夹移动到站点的 `themes/hugo-theme-cactus` 目录，确保存在 `themes/hugo-theme-cactus/theme.toml`。
+3. 在站点 `hugo.toml` 中设置 `theme = "hugo-theme-cactus"`。
 
 ## 快速开始
 
-### 方式一：直接跑示例站（最省心）
+### 立即体验内置示例站
 
-在仓库根目录执行：
-
-```bash
-hugo -s exampleSite server
-```
-
-打开终端提示的地址（默认 `http://localhost:1313/`）。示例站默认中文在 `/`、英文在 `/en/`，内置 13 篇中文示例（含外链、更新日期、6 张本地相册图、长文五种代码块等）和 3 篇英文示例。
-
-> 示例站 `hugo.toml` 中 `themesDir = "../.."` 与 `theme = "hugo-theme-cactus"` 约定主题文件夹名为 `hugo-theme-cactus`。如果你把主题文件夹改成了别的名字，请在命令行加上 `--themesDir <主题父目录> --theme <主题文件夹名>`。
-
-### 方式二：装进你自己的 Hugo 站点
-
-把本仓库放到站点的 `themes/hugo-theme-cactus`：
+克隆或解压本仓库，并确保主题文件夹名为 `hugo-theme-cactus`（示例站 `hugo.toml` 写了 `themesDir = "../.."` 与 `theme = "hugo-theme-cactus"`，即约定目录结构为 `<父目录>/hugo-theme-cactus/exampleSite`）：
 
 ```bash
-git clone <你的仓库地址> themes/hugo-theme-cactus
+git clone https://github.com/<OWNER>/<REPO>.git hugo-theme-cactus
+cd hugo-theme-cactus
+hugo -s exampleSite server -D
 ```
 
-在你的站点 `hugo.toml` 中加入下面这段配置。**这里有个 Hugo 机制必须知道**：Hugo 只会自动合并主题 `hugo.toml` 里的 `[params]`，`outputs`、`outputFormats`、`mediaTypes` 和 `markup` **不会**从主题配置合并，必须写在站点自己的 `hugo.toml` 里：
+打开终端输出的地址（默认 `http://localhost:1313/`）。示例站为双语站（中文在 `/`，英文在 `/en/`），包含文章、归档、搜索、标签、分类、相册、外链文章和全语法 Markdown 演示。若你修改了主题文件夹名，在命令行显式指定即可，例如：`hugo -s exampleSite server -D --themesDir .. --theme .`（或 `--themesDir <主题父目录> --theme <主题文件夹名>`）。
+
+### 接入你自己的 Hugo 站点
+
+如果还没有站点，先新建一个（`hugo new site my-blog --format toml`，然后 `cd my-blog`），并用上面三种方式之一安装主题。
+
+**重要提醒——以下配置 Hugo 不会从主题自动合并！** Hugo 只会自动深度合并主题 `hugo.toml` 中的 `[params]`。`outputs`、`outputFormats`、`mediaTypes` 和 `markup` 属于站点级配置，**必须写进你自己站点的 `hugo.toml`**（或对应的 `hugo.yaml`）。漏掉 `outputs.home` 里的 `SEARCHINDEX` 或 `markup.highlight` 里的 `noClasses = false`，本地搜索和代码高亮颜色就会失效。
+
+把下面这段完整复制到站点 `hugo.toml`（如果文件里已经有 `baseURL`、`theme` 或 `paginate`，请直接改原有那一行的值、不要重复写同名键；`themes/` 方式安装保留 `theme = "hugo-theme-cactus"`，用 Hugo Modules 安装时请删掉 `theme` 这一行）：
 
 ```toml
-theme = "hugo-theme-cactus"
+baseURL = "https://example.com/"
+theme = "hugo-theme-cactus" # 使用 Hugo Modules [module.imports] 时省略此行
 
 # 分页大小（也可写 [pagination] pagerSize = 10）
 paginate = 10
 
-# 首页输出里加入 SEARCHINDEX，生成搜索用的 searchindex.json
+# 1. 本地搜索索引输出（本地搜索必需）
 [outputs]
   home = ["HTML", "RSS", "SEARCHINDEX"]
 
@@ -76,148 +116,388 @@ paginate = 10
     isPlainText = true
     notAlternative = true
 
+# 2. Chroma 服务端高亮与目录（代码块着色必需）
 [markup]
   [markup.highlight]
     codeFences = true
-    lineNumbers = false          # 需要行号的代码块单独写 ```go {linenos=table}
+    lineNumbers = false          # 单个代码块加 {linenos=table} 即可显示行号
     lineNumbersInTable = true
-    noClasses = false            # 必须为 false：让 Chroma 输出 CSS class
+    noClasses = false            # 必须为 false：让 Chroma 输出 CSS class，套用主题高亮配色
+    style = "monokai"
+    tabWidth = 4
     wrapperClass = "highlight"
   [markup.tableOfContents]
     startLevel = 1
     endLevel = 4
+  [markup.goldmark.renderer]
+    unsafe = true                # 可选：允许 Markdown 内嵌原生 HTML（从 Hexo 迁移旧文时很实用）
 
+# 3. 分类标签与特殊页面路由
 [taxonomies]
   tag = "tags"
   category = "categories"
 
-# 如果你像下方一样用 content/tags.md、content/categories.md 占据 /tags/、/categories/ 路径，
-# 开启下面这行可以避免 Hugo 自带 taxonomy 索引页路径冲突（/tags/<具体标签>/ 词条页不受影响）：
+# 推荐：当你用 content/tags.md 和 content/categories.md 作为 Cactus 标签云页/分类页时开启，
+# 避免与 Hugo 默认 taxonomy 索引页的 /tags/、/categories/ 路径冲突（/tags/<标签>/ 词条页不受影响）：
 disableKinds = ["taxonomy"]
 ```
 
-推荐的内容目录约定：
+再补充 `[params]` 站点信息与导航（全部参数说明见下方「配置对照表」）：
 
-```text
-content/
-├── posts/             # 博文（默认 section 为 posts，属于博文）
-├── archives/_index.md # front matter 写 title = "归档", type = "archives"
-├── about.md           # 普通页面
-├── search.md          # front matter 写 title = "搜索", type = "search", search = true
-├── tags.md            # front matter 写 title = "标签", type = "tags"（配合 disableKinds）
-└── categories.md      # front matter 写 title = "分类", type = "categories"
+```toml
+[params]
+  author = "你的名字"
+  description = "在喧嚣的世界里留一片安静的绿洲。" # 首页简介，支持 Markdown
+  colorscheme = "dark"
+  date_format = "Jan 2, 2006"
+  tags_overview = true
+
+  [[params.social_links]]
+    icon = "github"
+    link = "https://github.com/your-username"
+  [[params.social_links]]
+    icon = "mail"
+    label = "cactus@example.com"
+    link = "mailto:cactus@example.com"
+
+# 导航写法 A：Hugo 标准菜单（推荐，支持多语言分别配置）
+[[menus.main]]
+  identifier = "home"
+  name = "首页"
+  url = "/"
+  weight = 10
+[[menus.main]]
+  identifier = "about"
+  name = "关于"
+  url = "/about/"
+  weight = 20
+[[menus.main]]
+  identifier = "articles"
+  name = "归档"
+  url = "/archives/"
+  weight = 30
 ```
 
-多语言站点推荐直接用文件名后缀（例如 `posts/my-post.en.md`、`about.en.md`、`archives/_index.en.md`），配合 `[languages.en]` 即可——参考 `exampleSite/` 的实际写法。
+创建对应的内容文件：
 
-新建文章可复制 `exampleSite/content/posts/markdown-syntax-showcase.md` 作为全语法模板：它覆盖了 Hugo Goldmark 默认支持的常用标记（标题层级、强调、列表与任务列表、引用、表格、多语言带行号代码块、脚注、原生 HTML、公式及不支持扩展说明），图片与站内链接均使用子路径部署友好的相对路径。
+```bash
+# 普通博文放在 content/posts/ 下
+hugo new content posts/my-first-post.md
+```
+
+特殊页面的 front matter 写法如下（也可直接从 `exampleSite/content/` 复制现成文件）：
+
+| 站点文件路径 | Front matter（TOML 写法，放在 `+++` 之间） |
+| --- | --- |
+| `content/archives/_index.md` | `title = "归档"`、`type = "archives"` |
+| `content/search.md` | `title = "搜索"`、`type = "search"`、`comments = false` |
+| `content/tags.md` | `title = "标签"`、`type = "tags"`、`comments = false` |
+| `content/categories.md` | `title = "分类"`、`type = "categories"`、`comments = false` |
+| `content/about.md` | `title = "关于"`（普通页面，无需 `type`） |
+
+> 如果你更想用 Hugo 自带的 `/tags/`、`/categories/` taxonomy 列表页，而不是自定义标签云/分类列表页：删掉 `disableKinds = ["taxonomy"]`，并且不要创建 `content/tags.md` 与 `content/categories.md` 即可。具体标签词条页 `/tags/<标签>/` 无论哪种方式都正常工作。
+
+启动本地预览（`-D` 表示包含草稿）：
+
+```bash
+hugo server -D
+```
+
+### 新建文章：Markdown 全语法模板
+
+直接复制仓库里的 `exampleSite/content/posts/markdown-syntax-showcase.md` 到你站点的 `content/posts/` 目录，就能以一篇全语法模板开始写作。它覆盖标题（H1–H6 与自动目录）、强调、有序/无序/任务列表、引用、表格、多语言围栏代码块（含 `{linenos=table}` 行号用法）、脚注、原生 HTML、Emoji 与 MathJax 公式，并说明了哪些扩展语法不受 Goldmark 原生支持。复制后记得修改 `title` 和 `date`。
+
+### 首页项目列表（`data/projects.yaml`）
+
+在站点 `data/projects.yaml` 中配置首页 `#projects` 区块。支持直接写列表，也支持顶层 `projects:` 键包一层列表：
+
+```yaml
+- name: my-project
+  url: https://github.com/your-username/my-project
+  desc: 一句简短的 **Markdown** 项目介绍。
+- name: another-project
+  url: https://example.com
+  desc: 另一个项目介绍。
+```
 
 ## 配置对照表（Hexo `_config.yml` ↔ Hugo `params`）
 
-除特别说明外，下列键都放在站点 `hugo.toml` 的 `[params]` 下。`exampleSite/hugo.toml` 里有每个键的中文注释和完整示例。
+除特别说明外，所有参数都放在站点 `hugo.toml` 的 `[params]` 下。主题默认值在主题根目录 `hugo.toml` 中，会自动深度合并；带完整中文注释的示例配置见 `exampleSite/hugo.toml`。
+
+### 站点与外观参数
 
 | Hexo Cactus 配置项 | Hugo 配置键 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `projects_url` | `params.projects_url` | 空（回退 `/`） | 首页 Projects 标题链接地址 |
-| `direction` | `params.direction` | `"ltr"` | `"rtl"` 时 `<body>` 加 `rtl` 类并在样式包中加入 `rtl.css`（Vazir 字体） |
-| `nav` | `[[menus.main]]` 或 `params.nav` | — | 菜单文案优先取 `i18n "nav.<identifier>"`，缺失时用菜单 `name`；`params.nav` 兼容 Hexo map 写法和列表写法 |
-| `social_links` | `params.social_links` | — | 每项 `{icon, link, label}`：`mail` 用信封图标和 `u-email`，`rss` 用 `rss`，其余用品牌图标与 `u-url`、`rel="noopener me"`；`label` 缺省取 `icon` |
-| `tags_overview` | `params.tags_overview` | `false` | 首页 `#writing` 是否显示标签云和“最新发布”小标题 |
-| `posts_overview.show_all_posts` | `params.posts_overview.show_all_posts` | `false` | 开启后首页分页显示全部文章，底部带 `.pagination` |
+| 站点标题 / 描述 | 顶层 `title` / `params.description` | — / `""` | 站点标题；`params.description` 作为首页 `#about` 简介并以 Markdown 渲染（未设置时回退页面/站点描述） |
+| `author` | `params.author` | 页脚回退 `.Site.Title` | 文章页署名与页脚默认作者名；可按语言或单篇文章覆盖 |
+| `colorscheme` | `params.colorscheme` | `"dark"` | `dark` / `light` / `classic` / `white`，或站点 `assets/css/palettes/` 下的自定义文件名 |
+| `direction` | `params.direction` | `"ltr"` | `"rtl"` 加 `rtl` body 类并合并 `rtl.css`（Vazir 字体）；语言为 `ar`/`fa`/`he`/`ur` 也会自动启用 |
+| `highlight` | `params.highlight` | `""`（随配色默认） | 20 种内置高亮主题之一（见「自定义」）；填错名字只警告并回退，不会构建失败 |
+| `page_width` | `params.page_width` | `48` | 页面最大宽度，单位 `rem`（`--cactus-page-width`） |
+| `nav` | `menus.main` 或 `params.nav` | — | 导航菜单，详见下方「导航配置」 |
+| `social_links` | `params.social_links` | — | 列表项 `{icon, link, label}`：`icon = "mail"` 用信封图标并带 `u-email` 类，`"rss"` 用 RSS 图标，其余按图标名渲染并带 `u-url`、`rel="noopener me"`；`label` 缺省取 `icon` 作为悬停提示 |
+| `projects_url` | `params.projects_url` | `""`（回退 `/`） | 首页 `#projects` 标题链接指向的地址 |
+| `tags_overview` | `params.tags_overview` | `false` | 首页 `#writing` 内是否显示标签云与“最新发布”小标题 |
+| `posts_overview.show_all_posts` | `params.posts_overview.show_all_posts` | `false` | `true` 首页分页显示全部文章；`false` 只显示最近 `post_count` 篇 |
 | `posts_overview.post_count` | `params.posts_overview.post_count` | `5` | 首页文章列表条数（`show_all_posts = false` 时生效） |
-| `posts_overview.sort_updated` | `params.posts_overview.sort_updated` | `false` | 按 `lastmod` 排序并在列表显示更新日期 |
-| `archive.sort_updated` | `params.archive.sort_updated` | `false` | 归档按 `lastmod` 年份分组与排序 |
-| `post.show_updated` | `params.post.show_updated` | `false` | 文章页 `lastmod` 不同于 `date` 时显示 `(Updated: …)`（原版文案） |
-| `copyright.start_year / end_year` | `params.copyright.start_year / end_year` | `2016` / `0` | `end_year = 0` 自动取今年；起止相同只显示一年 |
-| `error_404.*` | `params.error_404.{enabled,title,description}` | 开启 | 控制 `404.html` 标题和说明文案 |
-| `logo.*` | `params.logo.{enabled,width,height,url,gravatar,grayout}` | 50×50 `/images/logo.png` | `width`/`height` 注入 `--cactus-logo-w/h`；`grayout` 控制 `<body>` 的 `logo-grayout` 类 |
-| `favicon.*` | `params.favicon.{desktop,android,apple}.{url,gravatar}` | 原版三档图标 | `gravatar = true` 时改用 Gravatar 头像（`?s=48/192/180`） |
-| `gravatar.*` | `params.gravatar.{email,hash}` | 空 | 优先用 `hash`，否则对 `email` 去空格转小写后算 MD5 |
-| `highlight` | `params.highlight` | 空（随配色默认） | 20 种内置高亮主题之一；填错名字只会 `warnf` 并回退，不会让构建崩掉 |
-| `colorscheme` | `params.colorscheme` | `"dark"` | `dark`/`light`/`classic`/`white` 或站点自定义调色板文件名 |
-| `page_width` | `params.page_width` | `48` | 页面最大宽度（单位 `rem`） |
-| `date_format` | `params.date_format` | `"Jan 2, 2006"` | Go 时间格式（如 `"2006-01-02"`），同时兼容 `YYYY-MM-DD` 写法 |
-| `rss` | `params.rss` | `true` | `true` 输出站点 RSS 链接；字符串指定自定义 RSS 地址；`false` 不输出 |
-| `open_graph.*` | `params.open_graph.{fb_app_id,fb_admins,twitter_id}` | 空 | 输出 OG/Twitter 卡片 meta，`twitter_id` 自动补 `@` |
-| `mathjax.enabled` | `params.mathjax.enabled` | `false` | 异步加载 MathJax v3（`tex-chtml.js`）；可用 `params.mathjax.src` 换 CDN |
-| `disqus.{enabled,shortname}` | `params.disqus.*` | `false` | 进入视口懒加载 `#disqus_thread` |
-| `utterances.*` | `params.utterances.{enabled,repo,issue_term,label,theme}` | `false` | 懒加载到 `#utterances_thread`，script 属性与原版一致 |
-| `google_analytics.*` | `params.google_analytics.{enabled,id}` | `false` | `async` 加载 `gtag.js`，配置队列在外部打包 JS 中完成 |
-| `baidu_analytics.*` | `params.baidu_analytics.{enabled,id}` | `false` | `async` 加载 `hm.js` |
-| `cloudflare_analytics.*` | `params.cloudflare_analytics.{enabled,id}` | `false` | `defer` 加载 `beacon.min.js` 并带 `data-cf-beacon` |
-| `umami_analytics.*` | `params.umami_analytics.{enabled,id,host,script_name}` | `false` | `async defer` 加载 Umami 脚本 |
+| `posts_overview.sort_updated` | `params.posts_overview.sort_updated` | `false` | 首页按 `lastmod` 排序并显示更新日期 |
+| `archive.sort_updated` | `params.archive.sort_updated` | `false` | 归档页按 `lastmod` 年份分组与排序 |
+| `post.show_updated` | `params.post.show_updated` | `false` | 当 `lastmod` 不同于 `date` 时，在文章页显示 `(Updated: …)` |
+| `date_format` | `params.date_format` | `"Jan 2, 2006"` | Go 时间格式（如 `"2006-01-02"`），同时兼容 `YYYY-MM-DD` 记号自动转换 |
+| — | `params.search` | `true` | 主题默认参数（注意：页面是否显示搜索框由该页的 `type = "search"` 或页面级 `search = true` 控制，与全局 `params.search` 无关） |
+| `copyright.start_year / end_year` | `params.copyright.start_year / end_year` | `2016` / `0` | `end_year = 0` 自动取当前年份；起止相同只显示一年 |
+| `error_404.*` | `params.error_404.{enabled,title,description}` | 开启 | 404 页面标题与说明文案 |
+| `logo.*` | `params.logo.{enabled,width,height,url,gravatar,grayout}` | 50×50 `/images/logo.png` | `gravatar = true` 使用 Gravatar 头像；`grayout = true` 平时灰度、悬停变彩色 |
+| `favicon.*` | `params.favicon.{desktop,android,apple}.{url,gravatar}` | `/images/favicon.ico`、`favicon-192x192.png`、`apple-touch-icon.png` | `gravatar = true` 改用 Gravatar 头像（`?s=48/192/180`） |
+| `gravatar.*` | `params.gravatar.{email,hash}` | 空 | 优先用 `hash`（MD5），否则本地计算去空格转小写后的 `email` 的 MD5；只会向 Gravatar 请求哈希 URL，不发送明文邮箱 |
+| `rss` | `params.rss` | `true` | `true` 链接站点 RSS；字符串指定自定义 RSS 地址；`false` 不输出 RSS `<link>` |
+| `open_graph.*` | `params.open_graph.{fb_app_id,fb_admins,twitter_id}` | 空 | 输出 Open Graph 与 Twitter Card 元数据，`twitter_id` 自动补 `@` |
 
-### Front Matter（文章头信息）字段
+### 第三方服务（默认全部关闭）
+
+| Hexo 配置项 | Hugo 配置键 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `mathjax.enabled` | `params.mathjax.enabled`（另支持 `src`） | `false` | 异步加载 MathJax v3（`tex-chtml.js`）；`src` 可换自定义 CDN；仍受单篇 `math` front matter 控制 |
+| `disqus.*` | `params.disqus.{enabled,shortname}` | `false` | 滚动进入视口时才懒加载 Disqus 到 `#disqus_thread` |
+| `utterances.*` | `params.utterances.{enabled,repo,issue_term,label,theme}` | `false`（`issue_term = "pathname"`，`theme = "github-dark"`） | 懒加载 Utterances，`repo` 格式为 `"owner/repo"` |
+| `google_analytics.*` | `params.google_analytics.{enabled,id}` | `false` | `async` 加载 `gtag.js`（例如 `id = "G-XXXXXXXXXX"`） |
+| `baidu_analytics.*` | `params.baidu_analytics.{enabled,id}` | `false` | `async` 加载百度 `hm.js` |
+| `cloudflare_analytics.*` | `params.cloudflare_analytics.{enabled,id}` | `false` | `defer` 加载 `beacon.min.js` 并带 `data-cf-beacon` |
+| `umami_analytics.*` | `params.umami_analytics.{enabled,id,host,script_name}` | `false`（`script_name = "umami.js"`） | 从 `host` 加载 Umami 脚本并带 `data-website-id` |
+
+### 导航配置（`menus.main` 与 `params.nav`）
+
+只要 `menus.main` 有内容，就优先使用 Hugo 菜单。菜单文案优先取当前语言 `i18n` 里的 `nav.<identifier>` 翻译（比如 `identifier = "home"` 会自动随语言显示「首页 / Home」），找不到翻译时回退到 `name`。
+
+**写法 A：Hugo 标准菜单 `menus.main`（推荐）**
+
+```toml
+[[menus.main]]
+  identifier = "home"
+  name = "首页"
+  url = "/"
+  weight = 10
+[[menus.main]]
+  identifier = "about"
+  name = "关于"
+  url = "/about/"
+  weight = 20
+[[menus.main]]
+  identifier = "articles"
+  name = "归档"
+  url = "/archives/"
+  weight = 30
+```
+
+多语言站点请用每种语言自己的菜单（如 `[[languages.en.menus.main]]`、`[[languages.zh-CN.menus.main]]`，参考 `exampleSite/hugo.toml`）。菜单 URL 由 Hugo 处理，会自动适配 `baseURL` 子路径。
+
+**写法 B：`params.nav`（兼容 Hexo 的兜底写法）**
+
+Map 写法（优先按 `home`、`about`、`articles`、`projects`、`search` 顺序，其余键按字母序排列）：
+
+```toml
+[params.nav]
+  home = "/"
+  about = "/about/"
+  articles = "/archives/"
+  projects = "https://github.com/<OWNER>/<REPO>"
+```
+
+或列表写法（支持 `identifier`/`name`/`label` 与 `url`/`link`）：
+
+```toml
+[[params.nav]]
+  name = "首页"
+  url = "/"
+[[params.nav]]
+  name = "关于"
+  url = "/about/"
+```
+
+### 社交链接图标名
+
+`params.social_links` 的 `icon` 可直接使用以下 45 个内置图标名：
+
+`android`、`angle-left`、`angle-right`、`apple`、`archive`、`arrow-up`、`bars`、`bilibili`、`chevron-left`、`chevron-right`、`chevron-up`、`clone`、`digg`、`discord`、`docker`、`douban`、`envelope`、`facebook`、`get-pocket`、`github`、`gitlab`、`hacker-news`、`instagram`、`keybase`、`linkedin`、`list`、`mastodon`、`medium`、`npm`、`pinterest`、`reddit`、`rss`、`share-alt`、`slack`、`stack-overflow`、`steam`、`stumbleupon`、`tag`、`telegram`、`tumblr`、`twitter`、`weibo`、`x-twitter`、`youtube`、`zhihu`。
+
+特殊别名：`icon = "mail"` 自动映射为 `envelope`（信封图标）；`icon = "rss"` 使用 RSS 图标。放在你站点 `assets/icons/<名字>.svg` 的自定义图标同样可以直接写 `icon = "<名字>"`（例如 `wechat.svg` 对应 `icon = "wechat"`）。
+
+### 多语言与 RTL
+
+主题在 `i18n/` 内置 18 种界面语言：
+
+`ar`、`ca`、`de`、`en`、`es`、`fa`、`fr`、`it`、`ko`、`nl`、`pl`、`pt-BR`、`ru`、`tr`、`uk`、`vi`、`zh-CN`、`zh-TW`。
+
+只切换界面语言：修改 `defaultContentLanguage` 并显式声明 `[languages.<语言代码>]`（`zh-CN` 这类带大写字母的代码尤其要显式声明）。做多语言站点示例：
+
+```toml
+defaultContentLanguage = "zh-CN"
+defaultContentLanguageInSubdir = false
+
+[languages.zh-CN]
+  label = "简体中文"
+  title = "我的博客"
+[languages.en]
+  label = "English"
+  title = "My Blog"
+```
+
+然后内容文件用语言后缀区分（如 `posts/hello.en.md`、`about.en.md`、`archives/_index.en.md`），并配置各语言的 `[[languages.<语言>.menus.main]]` 与 `[languages.<语言>.params]`。直接参考 `exampleSite/hugo.toml` 和 `exampleSite/content/` 目录结构最省事。
+
+## Front Matter（文章头信息）字段
+
+```toml
++++
+title = "文章标题"
+date = 2026-12-29T12:00:00+08:00
+lastmod = 2026-12-30T09:00:00+08:00
+draft = false
+description = "一句话摘要，用于 SEO 描述与预览。"
+author = "特约作者"
+tags = ["Hugo", "Cactus"]
+categories = ["随笔"]
+comments = true
+math = false
++++
+```
 
 | 字段 | 类型 | 作用 |
 | --- | --- | --- |
-| `link` | 字符串 | 外链文章：列表中的标题直接指向外链，`target="_blank" rel="noopener"` |
-| `author` | 字符串 | 覆盖文章页顶部的作者名（默认取 `params.author`） |
-| `date` / `lastmod` | 日期 | 发布时间 / 更新时间，输出 ISO 8601 `<time datetime>` |
-| `photos` | 数组 | 相册图片列表，支持 `"/demo/a.jpg"` 字符串或 `{src, width, height}`；渲染 `.article-gallery` |
-| `comments` | 布尔值 | 文章默认 `true`；显式写 `comments: false` 则这篇文章不输出任何评论容器 |
-| `math` | 布尔值 | 开启 `params.mathjax.enabled` 后默认启用；写 `math: false` 可让单篇不加载 MathJax |
-| `images` / `thumbnail` / `banner` | 数组 / 字符串 | OG/Twitter 分享缩略图（优先 `thumbnail`/`banner`，再取 `images` 第一张） |
+| `title` | 字符串 | 文章/页面标题（H1 与 `<title>`） |
+| `date` | 日期 | 发布日期，显示在文章列表与文章头部（ISO 8601 `<time datetime>`） |
+| `lastmod` | 日期 | 更新时间；开启 `sort_updated` 或 `post.show_updated` 时使用 |
+| `draft` | 布尔值 | Hugo 内置草稿标记。正式构建不输出草稿；本地用 `hugo server -D` 预览草稿 |
+| `description` | 字符串 | 用作 `<meta name="description">`（缺省依次回退 `.Summary`、`params.description`） |
+| `author` | 字符串 | 覆盖 `params.author`，作为本文顶部署名 |
+| `link` | 字符串 | 外链文章：列表中的标题直接指向该 URL，带 `target="_blank" rel="noopener"` |
+| `photos` | 数组 | 正文上方照片画廊（`.article-gallery`）。元素可为字符串 `"/images/a.jpg"` 或 map `{src = "/images/a.jpg", width = 1200, height = 800}` |
+| `comments` | 布尔值 | 默认 `true`；写 `comments = false` 则单篇不输出 Disqus/Utterances 容器 |
+| `math` | 布尔值 | 当站点开启 `params.mathjax.enabled = true` 时默认加载 MathJax；写 `math = false` 可让本页跳过。只有全局 `mathjax.enabled = true` 才会真正加载脚本 |
+| `meta` | 字符串数组或 map | 自定义 `<head>` `<meta>` 标签。字符串写法：`'name="robots";content="index,follow"'`；map 写法：`{name = "robots", content = "index,follow"}` 或 `{property = "og:locale", content = "zh_CN"}`。只输出 `name`/`property`/`http-equiv` 与 `content` 且自动 HTML 转义 |
+| `images` / `thumbnail` / `banner` | 数组 / 字符串 | OG/Twitter 分享缩略图（优先 `thumbnail` 或 `banner`，再取 `images` 第一张） |
 | `type` | 字符串 | 特殊页面类型：`search`、`tags`、`categories`；归档 section 写 `archives` |
-| `search` | 布尔值 | 普通页设 `search: true` 也会渲染搜索框（对齐上游 `page.search`） |
-| `meta` | 字符串数组或 map | 自定义 `<meta>`：如 `'name="robots";content="index,follow"'` 或 `{name = "robots", content = "..."}`（只允许 `name`/`property`/`http-equiv` 与 `content` 且自动转义，防 XSS） |
+| `search` | 布尔值 | 普通页面设 `search = true` 也会渲染本地搜索框 |
+| `tags` / `categories` | 数组 | Hugo 分类法字段，渲染文章标签/分类链接、标签云和分类列表 |
 
 ## 不改主题文件做自定义
 
-利用 Hugo 的资源与多语言挂载优先级，**放在你自己站点同名目录下的文件会优先于主题文件**。
+利用 Hugo 的资源挂载优先级：**放在你自己站点 `assets/` 下的同名文件会优先于主题文件**。所有自定义都放在站点目录里，升级主题时不会覆盖你的修改。
 
 ### 自定义配色
 
-在**你的站点**新建 `assets/css/palettes/sepia.css`，在 `:root` 下定义 `--cactus-*` 变量（直接复制主题的 `assets/css/palettes/dark.css` 改色最省事），然后把 `params.colorscheme = "sepia"`。需要定义的变量共 22 个：
-`--cactus-bg`、`--cactus-bg-code`、`--cactus-fm1`、`--cactus-fm2`、`--cactus-border`、`--cactus-scrollbar`、`--cactus-meta`、`--cactus-meta-code`、`--cactus-link`、`--cactus-text`、`--cactus-accent-1`、`--cactus-accent-2`、`--cactus-accent-3`、`--cactus-quote`、`--cactus-derived-0` 到 `--cactus-derived-4`、`--cactus-highlight-bg`、`--cactus-highlight-fg`。
+在**你的站点**新建 `assets/css/palettes/sepia.css`，在 `:root` 下定义全套 `--cactus-*` 变量（直接复制主题 `assets/css/palettes/dark.css` 改色最稳妥）：
 
-如果你想加几条全局覆盖样式，也可以在站点放 `assets/css/custom.css`，主题检测到后会自动拼进压缩包。
-
-### 自定义或覆盖图标
-
-在**你的站点**放 `assets/icons/<名字>.svg` 即可，图标 partial 会直接内联这个 SVG 文件（外层套一个自动缩放到 `1em` 的 `.icon-custom` 容器）：
-
-- 与内置图标同名（如 `assets/icons/github.svg`）：**全站覆盖**那个图标；
-- 新名字（如 `assets/icons/wechat.svg`）：立即可在 `social_links` 里写 `icon = "wechat"` 使用，或用 `partial "icon.html" (dict "name" "wechat")` 调用。
-
-### 代码高亮配色
-
-内置 20 套高亮配色（位于 `assets/css/highlight/`）：
-`rainbow`、`github`、`atelier-cave-light`、`monokai`、`monokai-sublime`、`solarized-dark`、`solarized-light`、`tomorrow`、`tomorrow-night`、`tomorrow-night-blue`、`tomorrow-night-bright`、`tomorrow-night-eighties`、`vs`、`xcode`、`zenburn`、`hybrid`、`gruvbox-dark`、`paraiso-dark`、`paraiso-light`、`ascetic`。
-
-未设置 `params.highlight` 时随调色板默认：`dark` → `rainbow`、`white` → `atelier-cave-light`、`light`/`classic` → `github`。新增自己的高亮配色只需在站点放 `assets/css/highlight/<名字>.css`（写 Chroma 类名如 `.highlight .k`），再设 `params.highlight = "<名字>"`。
-
-## 实测性能数据（不喊口号，只报实测）
-
-由 `python3 scripts/benchmark.py` 在本机构建环境实测（Hugo v0.173.2 extended，1,000 篇带 Go 代码块/标签/分类的文章，连续 3 次清理目标目录并启动全新 Hugo 进程计时）：
-
-- **构建耗时与吞吐**：中位耗时 **2,715.95 ms**（3 次范围 2,499–2,756 ms），实际产出 **1,535 个 HTML 页面**（含文章、标签/分类词条页、归档分页页），吞吐 **565.2 页/秒**。对排序后的文章集合使用 `partialCached` 后，消除了约 20 万次分页器重复遍历。
-- **CSS+JS 文件字节（严格同口径）**：本主题 **40,221 B**（压缩后 gzip 约 **9,873 B**）对比上游 jQuery + clipboard.js + Font Awesome CSS + justifiedGallery JS/CSS + 原版 `main.js`/`search.js` 合计 **231,773 B**（gzip 约 **64,825 B**）——原始体积小 **5.76 倍**，gzip 后小 **6.56 倍**。上游这个数字还**没有算** highlight.js 客户端库，浏览器端真实差距只会更大。
-- **字体体积**：Meslo LG WOFF2 为 **157,160 B**（上游原版 TTF 为 **636,152 B**）；内联 SVG 精灵替代了三个 Font Awesome WOFF2 字体（合计 **283,092 B**）的额外网络请求。
-
-不同 CPU/磁盘跑分会有浮动，请在自己机器上跑 `python3 scripts/benchmark.py` 获得可复现数据。
-
-## 测试与基准
-
-```bash
-# 构建、配色、子路径 0 死链、分流、i18n、安全与指纹测试（仅标准库 unittest）
-python3 tests/test_theme.py
-
-# 真实 Chromium 交互测试（单浏览器串行、finally 必关闭）
-/usr/bin/python3 tests/test_browser.py
-
-# 1000 篇构建基准与上游 source/lib/ 资产字节对比
-python3 scripts/benchmark.py
+```css
+:root {
+  --cactus-bg: #f5efe0;
+  --cactus-bg-code: #ebe3d0;
+  --cactus-fm1: #ebe3d0;
+  --cactus-fm2: #ddd2ba;
+  --cactus-border: #b0a58e;
+  --cactus-scrollbar: #b0a58e;
+  --cactus-meta: #7a705d;
+  --cactus-meta-code: #7a705d;
+  --cactus-link: #9c4221;
+  --cactus-text: #3d352b;
+  --cactus-accent-1: #2f855a;
+  --cactus-accent-2: #3d352b;
+  --cactus-accent-3: #5c5042;
+  --cactus-quote: #276749;
+  --cactus-derived-0: #8c8270;
+  --cactus-derived-1: #8c8270;
+  --cactus-derived-2: #9e9583;
+  --cactus-derived-3: #6e6556;
+  --cactus-derived-4: #6e6556;
+  --cactus-highlight-bg: #e2d7be;
+  --cactus-highlight-fg: #3d352b;
+}
 ```
 
-可用环境变量：`HUGO_BIN`（指定 Hugo 路径）、`CHROMIUM_BIN`（默认 `/usr/bin/chromium`）。只有浏览器测试需要 Python 包 `playwright`。
+然后把站点配置里的 `params.colorscheme` 设为 `"sepia"`。找不到配色文件时主题会打印警告并回退到 `dark`。
 
-## 上游同步与二次维护
+如果只想微调几条样式，在**你的站点**新建 `assets/css/custom.css`，主题检测到后会自动拼进压缩后的 CSS 包。
 
-当 Hexo Cactus 上游发布新版本时，运行 `python3 scripts/sync_from_hexo.py --upstream /path/to/hexo-theme-cactus` 可以重新生成基础 CSS、调色板、高亮、RTL、字体和 i18n（它会在系统临时目录安装 Stylus，不会把 `node_modules` 留在主题里）。但它**不会**替你合并 `.ejs` 模板逻辑改动——具体的文件对照表、`diff` 命令和核对清单请阅读 [docs/MAINTAINING.md](docs/MAINTAINING.md)。
+### 覆盖或新增图标
 
-## 许可与致谢
+在**你的站点**放 `assets/icons/<名字>.svg`（内容为完整的 `<svg …>…</svg>`）。图标 partial 会直接内联文件内容（外层套自动缩放到 `1em` 的 `.icon-custom` 容器）：
 
-- 主题代码：**MIT License**（见 [LICENSE](LICENSE)），包含上游 Hexo Cactus 作者 Pieter Robberechts 的原始版权。
-- 内联 SVG 图标路径：Font Awesome Free 6.x（图标部分 **CC BY 4.0**，版权 Fonticons, Inc.）；`douban` 图标来自 Simple Icons（**CC0 1.0**）。
-- 字体：Meslo LG 与 Vazir，请遵循各自上游仓库声明的开放字体许可。
+- **与内置图标同名**（如 `assets/icons/github.svg`）：全站覆盖该内置图标。
+- **新名字**（如 `assets/icons/wechat.svg`）：立即可在 `params.social_links` 里写 `icon = "wechat"` 使用，或在自定义模板里调用 `{{ partial "icon.html" (dict "name" "wechat") }}`。
+
+### 自定义代码高亮配色
+
+`assets/css/highlight/` 内置 20 套高亮配色：
+
+`ascetic`、`atelier-cave-light`、`github`、`gruvbox-dark`、`hybrid`、`monokai`、`monokai-sublime`、`paraiso-dark`、`paraiso-light`、`rainbow`、`solarized-dark`、`solarized-light`、`tomorrow`、`tomorrow-night`、`tomorrow-night-blue`、`tomorrow-night-bright`、`tomorrow-night-eighties`、`vs`、`xcode`、`zenburn`。
+
+未设置 `params.highlight`（留空 `""`）时按调色板默认映射：
+- `dark` → `rainbow`
+- `white` → `atelier-cave-light`
+- `light` / `classic` → `github`
+
+指定全局高亮主题例如写 `params.highlight = "monokai"`。想加自己的高亮主题，在**你的站点**放 `assets/css/highlight/mytheme.css`（编写 Chroma 类样式，例如 `.highlight .k { color: #...; }`），再设置 `params.highlight = "mytheme"`。填了不存在的名字只会警告并回退到默认高亮配色。
+
+### 覆盖模板文件
+
+这是标准 Hugo 主题：任何 `layouts/` 下的模板都可以通过在**你的站点**同名路径放置文件来覆盖（例如站点 `layouts/partials/header.html` 覆盖主题同名 partial）。
+
+## 子路径部署
+
+Cactus 支持部署在子路径下，例如 `https://example.com/blog/`：
+
+1. 站点 `hugo.toml` 里设置 `baseURL = "https://example.com/blog/"`——**末尾斜杠请保留**。
+2. CSS/JS 资源、Logo、favicon、导航链接与 `searchindex.json` 都通过 Hugo `relURL`/菜单 URL 机制生成，会自动带上 `/blog/` 前缀。
+3. 执行 `hugo` 构建，或本地用 `hugo server --baseURL https://example.com/blog/` 验证子路径访问。
+
+## 实测性能数据
+
+在开发机上用 **Hugo v0.173.2 extended** 实测：生成 **1,000 篇**带 Go 代码块、标签和分类的合成文章，连续 3 次清理输出目录并启动全新 Hugo 进程构建，取中位数：
+
+- **构建耗时与吞吐**：中位耗时 **2,715.95 ms**（3 次范围 2,499–2,756 ms），共产出 **1,535 个 HTML 页面**（含文章、标签/分类词条页、归档分页页），吞吐约 **565.2 页/秒**。
+- **CSS + JS 体积**：合并压缩后每页 **40,221 B**（gzip 约 **9,873 B**）；对比上游 Hexo Cactus 前端资源栈（jQuery + clipboard.js + Font Awesome CSS + justifiedGallery JS/CSS + 原版 `main.js`/`search.js`）合计 **231,773 B**（gzip 约 **64,825 B**），原始体积小 **5.76 倍**、gzip 后小 **6.56 倍**。上游数字还**未计入** highlight.js 客户端库及其 CSS，算上代码高亮后浏览器端差距更大。
+- **字体与图标**：Meslo LG WOFF2 为 **157,160 B**（上游 TTF 为 **636,152 B**）；内联 SVG 精灵替代了三个 Font Awesome WOFF2 文件（合计 **283,092 B**），首次访问省去约 283 KB 字体下载。
+
+不同 CPU/磁盘下构建耗时会浮动；静态资源字节数只取决于主题自带文件本身。
+
+## 已知限制与常见问题（FAQ）
+
+### 已知限制
+
+- **只支持 Hugo Goldmark 原生语法**：Hugo 默认 Markdown 引擎是 Goldmark，**不原生渲染 Mermaid 图表、MDX（Markdown 中写 JSX 组件）、Admonitions 提示框（`:::note` 或 GitHub `> [!NOTE]`）、Obsidian `[[维基链接]]` 与 `==高亮==`**。这些需求请用 Hugo 短代码（shortcodes）、自定义 render hook，或配合 `[markup.goldmark.renderer] unsafe = true` 写原生 HTML。
+- **不用客户端 highlight.js**：代码高亮全部在构建期由 Chroma 完成。务必在站点配置 `noClasses = false`，否则代码块没有颜色。
+- **无内置评论后端**：评论依赖第三方服务（Disqus 或 Utterances），需在 `[params]` 中配置启用。
+
+### FAQ
+
+**Q：代码块没有颜色，或者搜索页搜不到任何内容？**
+检查**你自己站点**的 `hugo.toml` 是否写了 `[markup.highlight] noClasses = false` 和 `[outputs] home = ["HTML", "RSS", "SEARCHINDEX"]`（以及配套的 `mediaTypes`、`outputFormats` 段）。Hugo 不会从主题继承这几段。另外确认站点根路径下确实生成了 `searchindex.json`。
+
+**Q：`/tags/`、`/categories/` 不是 Cactus 的标签云/分类页，或者提示路径冲突？**
+按「快速开始」创建 `content/tags.md`（`type = "tags"`）、`content/categories.md`（`type = "categories"`）并设置 `disableKinds = ["taxonomy"]`。`/tags/<标签>/` 等词条页不受影响。
+
+**Q：设置 `defaultContentLanguage = "zh-CN"` 后报错 `language name must be all lower case`？**
+部分 Hugo 版本在未显式声明语言表时会严格校验原始语言名大小写。请在 `hugo.toml` 中显式加上 `[languages.zh-CN]` 表（参考 `exampleSite/hugo.toml` 的写法）即可。
+
+**Q：怎么换 favicon 或用 Gravatar 当头像/图标？**
+- 自定义图标文件：把图标放进站点 `static/images/`（如 `favicon.ico`、`favicon-192x192.png`、`apple-touch-icon.png`），并把 `params.favicon.*.url` 指向它们（以 `/` 开头的路径会被 Cactus 用 `relURL` 处理，子路径部署也能正确带前缀）。
+- Gravatar：设置 `params.gravatar.email = "cactus@example.com"`（或预先算好的 `hash`），再打开 `params.logo.gravatar = true` 和/或 `params.favicon.desktop.gravatar = true`（以及 `android`/`apple`）。主题只把 MD5 哈希发给 Gravatar，不会发送明文邮箱。
+
+**Q：如何切换 RTL 或界面语言？**
+设置 `params.direction = "rtl"`（会加上 `rtl` body 类和 `dir="rtl"`，并合并 Vazir 字体与 RTL 样式）。当站点语言为 `ar`、`fa`、`he`、`ur` 时也会自动开启 RTL。切换语言请改 `defaultContentLanguage` 并声明 `[languages.<代码>]`（支持上文列出的 18 种 `i18n` 语言）。
+
+**Q：默认情况下页面加载会请求第三方统计、评论或 MathJax 服务吗？**
+不会。它们默认全部 `enabled = false`，默认站点零第三方请求。开启后脚本也都用 `async`/`defer` 加载，Disqus 和 Utterances 只在滚动接近视口时才懒加载。
+
+**Q：服务器没装 Go，能用 Hugo Modules 安装吗？**
+不能直接用 `hugo mod get`（它会调用 `go` 命令）。你可以任选其一：在拉取模块的机器上装 Go；先在有 Go 的机器上执行 `hugo mod vendor` 并把 `_vendor` 一起部署/提交；或者直接改用方式二（`git clone` 到 `themes/`）或方式三（下载 ZIP）。只要主题已在 `themes/` 或 `_vendor` 中，构建站点完全不需要 Go、Node、npm 或 Python。
+
+**Q：遇到问题去哪反馈？**
+到 GitHub 仓库提 Issue（`https://github.com/<OWNER>/<REPO>/issues`，建仓后将 `<OWNER>/<REPO>` 替换为真实路径）。附上 `hugo version` 输出、安装方式和最小可复现配置。
+
+## 贡献与许可致谢
+
+欢迎通过 Pull Request 提交问题修复、翻译改进与文档改进。请保持主题零前端构建依赖（不引入 Node/npm 构建步骤、jQuery 或客户端 CSS 框架），并保持对原版四套配色与布局结构的忠实还原。
+
+- **主题代码**：[MIT License](LICENSE)，包含上游 [Hexo Cactus](https://github.com/probberechts/hexo-theme-cactus) 作者 Pieter Robberechts 及配色贡献者（Gabriela Thumé、Natalya Kosenko）的原始版权。
+- **内联 SVG 图标路径**：Font Awesome Free 6.x 图标遵循 **CC BY 4.0**（© Fonticons, Inc.，https://fontawesome.com/license/free）；`douban` 图标来自 Simple Icons，遵循 **CC0 1.0**。
+- **字体**：Meslo LG 与 Vazir 按各自上游开放字体许可再分发。
