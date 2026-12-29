@@ -10,7 +10,7 @@
 
 {{- $um := $p.umami_analytics | default dict -}}
 {{- if and $um.enabled $um.id $um.host -}}
-{{- $host := strings.TrimSuffix $um.host "/" -}}
+{{- $host := strings.TrimSuffix "/" $um.host -}}
 <script async defer data-website-id="{{ $um.id }}" src="{{ $host }}/{{ $um.script_name | default "umami.js" }}"></script>
 {{- end -}}
 

@@ -389,6 +389,7 @@ class ThemeBuildTests(unittest.TestCase):
                 "utterances": {"enabled": True, "repo": "example/cactus-comments", "issue_term": "pathname", "label": "Comment", "theme": "github-dark"},
                 "mathjax": {"enabled": True},
                 "google_analytics": {"enabled": True, "id": "G-EXAMPLE1"},
+                "umami_analytics": {"enabled": True, "id": "umami-test-id", "host": "https://umami.example.com/", "script_name": "custom-umami.js"},
             }
         }
         out = self.build_tmp(overrides=overrides, mutate_site=add_special_posts)
@@ -399,6 +400,7 @@ class ThemeBuildTests(unittest.TestCase):
         self.assertIn('data-repo="example/cactus-comments"', post)
         self.assertIn('id="cactus-mathjax"', post)
         self.assertIn("googletagmanager.com/gtag/js?id=G-EXAMPLE1", post)
+        self.assertIn('src="https://umami.example.com/custom-umami.js"', post)
 
         off = self.read_html(out, "posts/no-comments/index.html")
         self.assertNotIn('id="disqus_thread"', off)
