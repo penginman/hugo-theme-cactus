@@ -1,0 +1,28 @@
+/* 代码高亮主题：tomorrow（源自 Hexo Cactus _highlight/tomorrow.styl，1:1 映射到 Hugo Chroma 类名） */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs {
+  color: #8e908c;
+}
+.highlight .nv, .highlight .nt, .highlight .na, .highlight .nn, .highlight .nc, .highlight .sr, .highlight .gd {
+  color: #c82829;
+}
+.highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo, .highlight .il, .highlight .nb, .highlight .bp, .highlight .kc, .highlight .ld, .highlight .kt, .highlight .n, .highlight .cp, .highlight .sx {
+  color: #f5871f;
+}
+.highlight .na {
+  color: #eab700;
+}
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .sh, .highlight .ss, .highlight .no, .highlight .w, .highlight .gi {
+  color: #718c00;
+}
+.highlight .nf, .highlight .ms {
+  color: #4271ae;
+}
+.highlight .k, .highlight .kd, .highlight .kg, .highlight .kp, .highlight .kr, .highlight .nt {
+  color: #8959a8;
+}
+.highlight .em {
+  font-style: italic;
+}
+.highlight .strong {
+  font-weight: bold;
+}

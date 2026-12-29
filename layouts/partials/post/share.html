@@ -1,0 +1,22 @@
+{{- /*
+  分享链接列表（对应 _partial/post/share.ejs 的全部 11 个平台，链接参数经 querify 正确编码）。
+  参数（dict）：page、size（图标尺寸，桌面端 ""，移动底栏 "lg"）。
+*/ -}}
+{{- $p := .page -}}
+{{- $u := $p.Permalink -}}
+{{- $title := $p.Title -}}
+{{- $summary := $p.Summary | plainify | truncate 160 -}}
+{{- $size := .size | default "" -}}
+<ul>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://www.facebook.com/sharer.php?{{ querify "u" $u }}" aria-label="Facebook">{{ partial "icon.html" (dict "name" "facebook" "size" $size) }}</a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?{{ querify "url" $u "text" $title }}" aria-label="Twitter">{{ partial "icon.html" (dict "name" "twitter" "size" $size) }}</a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://www.linkedin.com/shareArticle?{{ querify "url" $u "title" $title }}" aria-label="LinkedIn">{{ partial "icon.html" (dict "name" "linkedin" "size" $size) }}</a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?{{ querify "url" $u "is_video" "false" "description" $title }}" aria-label="Pinterest">{{ partial "icon.html" (dict "name" "pinterest" "size" $size) }}</a></li>
+  <li><a class="icon" href="mailto:?{{ querify "subject" $title "body" (printf "Check out this article: %s" $u) }}" aria-label="Email">{{ partial "icon.html" (dict "name" "envelope" "size" $size) }}</a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?{{ querify "url" $u "title" $title }}" aria-label="Pocket">{{ partial "icon.html" (dict "name" "get-pocket" "size" $size) }}</a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://reddit.com/submit?{{ querify "url" $u "title" $title }}" aria-label="Reddit">{{ partial "icon.html" (dict "name" "reddit" "size" $size) }}</a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://www.stumbleupon.com/submit?{{ querify "url" $u "title" $title }}" aria-label="StumbleUpon">{{ partial "icon.html" (dict "name" "stumbleupon" "size" $size) }}</a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://digg.com/submit?{{ querify "url" $u "title" $title }}" aria-label="Digg">{{ partial "icon.html" (dict "name" "digg" "size" $size) }}</a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://www.tumblr.com/share/link?{{ querify "url" $u "name" $title "description" $summary }}" aria-label="Tumblr">{{ partial "icon.html" (dict "name" "tumblr" "size" $size) }}</a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?{{ querify "u" $u "t" $title }}" aria-label="Hacker News">{{ partial "icon.html" (dict "name" "hacker-news" "size" $size) }}</a></li>
+</ul>

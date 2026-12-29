@@ -1,0 +1,62 @@
+/*
+ * 零依赖运行时模块的少量补充样式：等高行照片画廊、Hugo TableOfContents 映射、分享外链新窗口提示。
+ * 颜色全部引用调色板变量（--cactus-*），自动适配 4 套配色与用户自定义配色。
+ */
+
+/* 照片画廊（由 gallery.js 计算等高行宽度与行高，无 JS 时也可优雅流式排列） */
+.article-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin: 0 0 1rem;
+}
+.article-gallery .gallery-item {
+  display: block;
+  max-width: calc(100% - 8px);
+  overflow: hidden;
+  background: var(--cactus-bg-code);
+  border-radius: 3px;
+}
+.article-gallery .gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* Hugo .TableOfContents 输出的 <ol> 结构：清除默认内边距与编号圆点（字号颜色由 #toc .toc-level-* 原版规则接管） */
+#toc ol,
+#toc-footer ol {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+#toc-footer ol {
+  padding-left: 20px;
+}
+#toc li,
+#toc-footer li {
+  margin: 0;
+}
+#toc a.toc-link,
+#toc-footer a.toc-link {
+  background-image: none;
+  text-decoration: none;
+}
+
+/* 分享面板中的外部链接：原版在 .post 外，不继承 .content 下划线，保持干净 */
+#share a.icon,
+#share-footer a.icon {
+  display: inline-block;
+  color: var(--cactus-text);
+  background: none;
+}
+#share a.icon:hover,
+#share-footer a.icon:hover {
+  color: var(--cactus-link);
+}
+#share-footer a.icon {
+  color: var(--cactus-accent-1);
+}

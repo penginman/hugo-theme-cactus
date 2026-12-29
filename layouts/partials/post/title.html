@@ -1,0 +1,17 @@
+{{- /*
+  文章标题（对应 _partial/post/title.ejs）。
+  参数（dict）：page（文章 Page）、index（true=列表 <a>，false=正文页 <h1>）、class（外层 class）。
+  外链文章 front matter link：列表标题直接指向外链并新开窗口。
+*/ -}}
+{{- $p := .page -}}
+{{- $cls := .class | default "" -}}
+{{- $title := $p.Title | default "Untitled" -}}
+{{- if .index -}}
+  {{- if $p.Params.link -}}
+    <a class="{{ $cls }}" href="{{ partial "href.html" $p.Params.link }}" target="_blank" rel="noopener" itemprop="url">{{ $title }}</a>
+  {{- else -}}
+    <a class="{{ $cls }}" href="{{ $p.RelPermalink }}">{{ $title }}</a>
+  {{- end -}}
+{{- else -}}
+  <h1 class="{{ $cls }} p-name" itemprop="name headline">{{ $title }}</h1>
+{{- end -}}

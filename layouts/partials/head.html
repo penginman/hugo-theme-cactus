@@ -1,0 +1,72 @@
+{{- /* <head>：基础 meta、Open Graph/Twitter、自定义 meta、favicon（Gravatar 可选）、标题、RSS 与合并压缩指纹样式 */ -}}
+{{- $p := site.Params -}}
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="HandheldFriendly" content="True">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+
+  {{- /* page_title.js 对齐：文章/普通页用自身 title，归档用 nav.articles，分类/标签加前缀 */ -}}
+  {{- $title := .Title | default .Site.Title -}}
+  {{- $pageType := lower (.Type | default "") -}}
+  {{- $plural := "" -}}
+  {{- with .Data }}{{ $plural = index . "Plural" | default "" }}{{ end -}}
+  {{- if or (eq $pageType "archives") (eq .Section "archives") -}}
+    {{- $title = i18n "nav.articles" -}}
+  {{- else if and (eq .Kind "term") (in $plural "categor") -}}
+    {{- $title = printf "%s: %s" (i18n "nav.category") .Title -}}
+  {{- else if and (eq .Kind "term") $plural -}}
+    {{- $title = printf "%s: %s" (i18n "nav.tag") .Title -}}
+  {{- end -}}
+  <title>{{ $title }}</title>
+
+  {{- $desc := .Params.description | default .Description -}}
+  {{- if not $desc }}{{ $desc = .Summary | plainify | strings.TrimSpace | truncate 160 }}{{ end -}}
+  {{- if not $desc }}{{ $desc = .Site.Params.description }}{{ end -}}
+  {{- if $desc }}<meta name="description" content="{{ $desc }}">{{ end -}}
+  <link rel="canonical" href="{{ .Permalink }}">
+
+  {{- partial "opengraph.html" . -}}
+  {{- with .Params.meta }}{{ partial "custom_meta.html" . }}{{ end -}}
+
+  {{- /* favicon：desktop / android / apple 三档，支持 gravatar（hash 或 email 任一存在即可） */ -}}
+  {{- $fav := $p.favicon | default dict -}}
+  {{- $gBase := partial "gravatar_base.html" $p.gravatar -}}
+  {{- with $fav.desktop -}}
+    {{- if and $gBase (eq .gravatar true) -}}
+      <link rel="shortcut icon" href="{{ $gBase }}?s=48">
+    {{- else -}}
+      <link rel="shortcut icon" href="{{ partial "href.html" (.url | default "/images/favicon.ico") }}">
+    {{- end -}}
+  {{- end -}}
+  {{- with $fav.android -}}
+    {{- if and $gBase (eq .gravatar true) -}}
+      <link rel="icon" type="image/png" href="{{ $gBase }}?s=192" sizes="192x192">
+    {{- else -}}
+      <link rel="icon" type="image/png" href="{{ partial "href.html" (.url | default "/images/favicon-192x192.png") }}" sizes="192x192">
+    {{- end -}}
+  {{- end -}}
+  {{- with $fav.apple -}}
+    {{- if and $gBase (eq .gravatar true) -}}
+      <link rel="apple-touch-icon" sizes="180x180" href="{{ $gBase }}?s=180">
+    {{- else -}}
+      <link rel="apple-touch-icon" sizes="180x180" href="{{ partial "href.html" (.url | default "/images/apple-touch-icon.png") }}">
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* RSS：params.rss 为字符串时直接用该地址；为 true 时用站点 RSS 输出；false 不输出 */ -}}
+  {{- $rss := $p.rss -}}
+  {{- if $rss -}}
+    {{- $rssHref := "" -}}
+    {{- if eq (printf "%T" $rss) "string" -}}
+      {{- $rssHref = partial "href.html" $rss -}}
+    {{- else -}}
+      {{- with .OutputFormats.Get "RSS" }}{{ $rssHref = .RelPermalink }}{{ end -}}
+      {{- if not $rssHref }}{{ with .Site.Home.OutputFormats.Get "RSS" }}{{ $rssHref = .RelPermalink }}{{ end }}{{ end -}}
+    {{- end -}}
+    {{- if $rssHref }}<link rel="alternate" href="{{ $rssHref }}" title="{{ .Site.Title }}" type="application/atom+xml">{{ end -}}
+  {{- end -}}
+
+  {{- partial "analytics.html" . -}}
+  {{- partial "styles.html" . -}}
+</head>

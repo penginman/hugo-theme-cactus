@@ -1,0 +1,22 @@
+/* 代码高亮主题：monokai（源自 Hexo Cactus _highlight/monokai.styl，1:1 映射到 Hugo Chroma 类名） */
+.highlight .nt, .highlight .k, .highlight .kd, .highlight .kg, .highlight .kp, .highlight .kr, .highlight .kc, .highlight .ld, .highlight .strong, .highlight .na {
+  color: #f92672;
+}
+.highlight .n {
+  color: #66d9ef;
+}
+.highlight .class .nf {
+  color: #fff;
+}
+.highlight .na, .highlight .no, .highlight .sr, .highlight .sx {
+  color: #bf79db;
+}
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .sh, .highlight .ss, .highlight .w, .highlight .no, .highlight .nf, .highlight .ms, .highlight .em, .highlight .kt, .highlight .nb, .highlight .bp, .highlight .na, .highlight .gi, .highlight .nv, .highlight .template-tag {
+  color: #a6e22e;
+}
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .gd, .highlight .cp {
+  color: #75715e;
+}
+.highlight .k, .highlight .kd, .highlight .kg, .highlight .kp, .highlight .kr, .highlight .nt, .highlight .kc, .highlight .ld, .highlight .cs, .highlight .cp, .highlight .nf, .highlight .ms, .highlight .kt, .highlight .nn {
+  font-weight: bold;
+}

@@ -1,0 +1,20 @@
+{{- /*
+  当前语言站点的全部博文集合，按日期或更新日期倒序排列（纯站点级数据，调用方用 partialCached 缓存）。
+  参数（dict）：page（当前 Page，用于读取 .Site 的当前语言页面集合）、sortUpdated（bool）。
+*/ -}}
+{{- $pg := . -}}
+{{- $sortUpdated := false -}}
+{{- if and (reflect.IsMap .) (isset . "sortUpdated") -}}
+  {{- $pg = .page -}}
+  {{- $sortUpdated = .sortUpdated -}}
+{{- end -}}
+{{- $all := where $pg.Site.RegularPages "Section" "in" $pg.Site.MainSections -}}
+{{- $posts := slice -}}
+{{- range $p := $all -}}
+  {{- if partial "is_post.html" $p -}}
+    {{- $posts = $posts | append $p -}}
+  {{- end -}}
+{{- end -}}
+{{- $key := "Date" -}}
+{{- if $sortUpdated }}{{ $key = "Lastmod" }}{{ end -}}
+{{- return (sort $posts $key "desc") -}}

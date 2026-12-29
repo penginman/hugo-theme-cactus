@@ -1,0 +1,92 @@
+{{- /* 首页（对应 index.ejs）：#about 简介与枚举社交链接、#writing 最新文章（可选标签云与分页）、#projects 项目列表 */ -}}
+{{- define "main" -}}
+{{- $p := site.Params -}}
+<section id="about" class="p-note">
+  {{- $desc := $p.description | default .Description -}}
+  {{- if $desc -}}
+    <div>{{ $desc | markdownify }}</div>
+  {{- end -}}
+  {{- with $p.social_links -}}
+    {{- if gt (len .) 0 -}}
+      {{- $links := . -}}
+      {{- $n := len $links -}}
+      <p>{{ i18n "index.find_me_on" }}<!--
+      -->{{- range $i, $s := $links -}}
+        {{- $rawIcon := $s.icon | default "link" -}}
+        {{- $title := $s.label | default $rawIcon -}}
+        {{- $href := partial "href.html" $s.link -}}
+        {{- $sep := "." -}}
+        {{- if lt $i (sub $n 1) -}}
+          {{- if eq $i (sub $n 2) -}}
+            {{- $sep = printf " %s " (i18n "index.enum_and") -}}
+          {{- else -}}
+            {{- $sep = printf "%s " (i18n "index.enum_comma") -}}
+          {{- end -}}
+        {{- end -}}
+        {{- if eq $rawIcon "mail" -}}
+          <a class="icon u-email" target="_blank" rel="noopener" href="{{ $href }}" aria-label="{{ $title }}" title="{{ $title }}">{{ partial "icon.html" (dict "name" "envelope") }}</a><!--
+        -->{{- else if eq $rawIcon "rss" -}}
+          <a class="icon" target="_blank" rel="noopener" href="{{ $href }}" aria-label="{{ $title }}" title="{{ $title }}">{{ partial "icon.html" (dict "name" "rss") }}</a><!--
+        -->{{- else -}}
+          <a class="icon u-url" target="_blank" rel="noopener me" href="{{ $href }}" aria-label="{{ $title }}" title="{{ $title }}">{{ partial "icon.html" (dict "name" $rawIcon) }}</a><!--
+        -->{{- end -}}
+        {{- $sep -}}
+      {{- end -}}
+      </p>
+    {{- end -}}
+  {{- end -}}
+</section>
+
+<section id="writing">
+  {{- $navItems := partial "nav_items.html" . -}}
+  {{- $articlesURL := partial "href.html" "/archives/" -}}
+  {{- range $navItems }}{{ if eq .id "articles" }}{{ $articlesURL = .url }}{{ end }}{{ end -}}
+  <span class="h1"><a href="{{ $articlesURL }}">{{ i18n "index.articles" }}</a></span>
+  {{- $po := $p.posts_overview | default dict -}}
+  {{- $sortUpdated := false -}}
+  {{- if $po.sort_updated }}{{ $sortUpdated = true }}{{ end -}}
+  {{- $tagTax := index .Site.Taxonomies "tags" | default dict -}}
+  {{- $hasTags := gt (len $tagTax) 0 -}}
+  {{- if and $p.tags_overview $hasTags -}}
+  <span class="h2">{{ i18n "index.topics" }}</span>
+  <span class="widget tagcloud">
+    {{- partial "tag_cloud_links.html" (dict "page" . "taxonomy" "tags" "minFont" 12 "maxFont" 22 "amount" 50) -}}
+  </span>
+  <span class="h2">{{ i18n "index.most_recent" }}</span>
+  {{- end -}}
+  {{- $posts := partialCached "post_collection.html" (dict "page" . "sortUpdated" $sortUpdated) (printf "post-collection-%s-%t" .Site.Language.Lang $sortUpdated) -}}
+  {{- if eq $po.show_all_posts true -}}
+    {{- $pager := .Paginate $posts -}}
+    <ul class="post-list">
+      {{- range $pItem := $pager.Pages -}}
+        {{- partial "post/item.html" (dict "page" $pItem "sortUpdated" $sortUpdated) -}}
+      {{- end -}}
+    </ul>
+    {{- partial "pagination.html" . -}}
+  {{- else -}}
+    {{- $count := $po.post_count | default 5 -}}
+    <ul class="post-list">
+      {{- range $pItem := first $count $posts -}}
+        {{- partial "post/item.html" (dict "page" $pItem "sortUpdated" $sortUpdated) -}}
+      {{- end -}}
+    </ul>
+  {{- end -}}
+</section>
+
+{{- $projData := hugo.Data.projects -}}
+{{- if $projData -}}
+  {{- $projs := $projData -}}
+  {{- if and (reflect.IsMap $projs) (reflect.IsSlice (index $projs "projects")) }}{{ $projs = index $projs "projects" }}{{ end -}}
+  <section id="projects">
+    <span class="h1"><a href="{{ partial "href.html" ($p.projects_url | default "/") }}">{{ i18n "index.projects" }}</a></span>
+    <ul class="project-list">
+      {{- range $k, $obj := $projs -}}
+        {{- $url := $obj.url | default $obj.link -}}
+        <li class="project-item">
+          <a href="{{ partial "href.html" $url }}">{{ $obj.name }}</a>: {{ $obj.desc | markdownify }}
+        </li>
+      {{- end -}}
+    </ul>
+  </section>
+{{- end -}}
+{{- end -}}

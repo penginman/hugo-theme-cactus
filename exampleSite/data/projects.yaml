@@ -1,0 +1,9 @@
+- name: cactus-hugo
+  url: https://github.com/example/cactus-hugo
+  desc: 忠实移植 Hexo Cactus 3.0.0 的 Hugo 主题 —— **纯 CSS 调色板**、零前端框架、18 种语言开箱即用。
+- name: desert-notes
+  url: https://github.com/example/desert-notes
+  desc: 一个用 Go 编写的轻量静态笔记生成器，支持 Markdown 全文索引与本地标签云。
+- name: oasis-ui
+  url: https://github.com/example/oasis-ui
+  desc: 极简、无障碍优先的原生 Web Components 组件集，零运行时依赖。

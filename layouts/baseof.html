@@ -1,0 +1,33 @@
+{{- /*
+  Cactus 基础骨架（对齐上游 layout.ejs）：
+  非文章页渲染 #header，文章页渲染 #header-post（桌面/平板侧栏）与 #footer-post（移动端底栏），共享 SVG 精灵。
+*/ -}}
+{{- $p := site.Params -}}
+{{- $isPost := partial "is_post.html" . -}}
+{{- $dir := $p.direction | default "ltr" -}}
+{{- $lang := lower (.Site.Language.Lang | default "en") -}}
+{{- $isRTL := or (eq $dir "rtl") (in (slice "ar" "fa" "he" "ur") (substr $lang 0 2)) -}}
+{{- $logoCfg := $p.logo | default dict -}}
+{{- $grayout := true -}}
+{{- if isset $logoCfg "grayout" }}{{ $grayout = $logoCfg.grayout }}{{ end -}}
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}" dir="{{ if $isRTL }}rtl{{ else }}ltr{{ end }}">
+{{- partial "head.html" . -}}
+<body class="max-width mx-auto px3 {{ if $isRTL }}rtl{{ else }}ltr{{ end }}{{ if $grayout }} logo-grayout{{ end }}" data-copy-tip="{{ i18n "tooltip.copy_tip" }}" data-copied-tip="{{ i18n "tooltip.copied" }}">
+  {{- partialCached "icons/sprite.html" . "cactus-sprite" -}}
+  {{- if $isPost -}}
+    {{- partial "post/actions_desktop.html" . -}}
+  {{- end -}}
+  <div class="content index py4{{ if .IsHome }} h-card{{ end }}">
+    {{- if not $isPost -}}
+      {{- partialCached "header.html" . (printf "header-%s" .Site.Language.Lang) -}}
+    {{- end -}}
+    {{- block "main" . }}{{ end -}}
+    {{- if $isPost -}}
+      {{- partial "post/actions_mobile.html" . -}}
+    {{- end -}}
+    {{- partialCached "footer.html" . (printf "footer-%s-%d" .Site.Language.Lang now.Year) -}}
+  </div>
+  {{- partial "scripts.html" . -}}
+</body>
+</html>

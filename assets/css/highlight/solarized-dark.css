@@ -1,0 +1,31 @@
+/* 代码高亮主题：solarized-dark（源自 Hexo Cactus _highlight/solarized-dark.styl，1:1 映射到 Hugo Chroma 类名） */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs {
+  color: #586e75;
+}
+.highlight .k, .highlight .kd, .highlight .kg, .highlight .kp, .highlight .kr, .highlight .nt, .highlight .gi {
+  color: #859900;
+}
+.highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo, .highlight .il, .highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .sh, .highlight .ss, .highlight .cp .s, .highlight .kc, .highlight .ld, .highlight .cs, .highlight .cp, .highlight .sr {
+  color: #2aa198;
+}
+.highlight .nf, .highlight .ms, .highlight .na, .highlight .nt, .highlight .nn, .highlight .nc {
+  color: #268bd2;
+}
+.highlight .na, .highlight .nv, .highlight .class .nf, .highlight .kt {
+  color: #b58900;
+}
+.highlight .no, .highlight .w, .highlight .cp, .highlight .cp .k, .highlight .cp .kd, .highlight .cp .kg, .highlight .cp .kp, .highlight .cp .kr, .highlight .na, .highlight .sx {
+  color: #cb4b16;
+}
+.highlight .nb, .highlight .gd {
+  color: #dc322f;
+}
+.highlight .m {
+  background: #073642;
+}
+.highlight .em {
+  font-style: italic;
+}
+.highlight .strong {
+  font-weight: bold;
+}

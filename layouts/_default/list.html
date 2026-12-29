@@ -1,0 +1,10 @@
+{{- /* 通用列表页：归档/文章 section 渲染 Cactus archive 版式；若用户把特殊 type 设为列表首页则走普通页版式。 */ -}}
+{{- define "main" -}}
+  {{- $pageType := lower (.Type | default "") -}}
+  {{- if in (slice "search" "tags" "categories") $pageType -}}
+    {{- partial "post/page.html" . -}}
+  {{- else -}}
+    {{- $posts := partialCached "post_collection.html" (dict "page" . "sortUpdated" (eq site.Params.archive.sort_updated true)) (printf "post-collection-%s-%t" .Site.Language.Lang (eq site.Params.archive.sort_updated true)) -}}
+    {{- partial "archive.html" (dict "page" . "pages" $posts "sortUpdated" (eq site.Params.archive.sort_updated true)) -}}
+  {{- end -}}
+{{- end -}}

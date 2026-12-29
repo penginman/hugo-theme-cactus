@@ -1,0 +1,25 @@
+/* 代码高亮主题：paraiso-light（源自 Hexo Cactus _highlight/paraiso-light.styl，1:1 映射到 Hugo Chroma 类名） */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs {
+  color: #776e71;
+}
+.highlight .nv, .highlight .nt, .highlight .na, .highlight .nn, .highlight .nc, .highlight .sr, .highlight .sx, .highlight .cp {
+  color: #ef6155;
+}
+.highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo, .highlight .il, .highlight .nb, .highlight .bp, .highlight .kc, .highlight .ld, .highlight .kt, .highlight .n, .highlight .gd {
+  color: #f99b15;
+}
+.highlight .nf, .highlight .ms, .highlight .na {
+  color: #fec418;
+}
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .sh, .highlight .ss, .highlight .no, .highlight .w, .highlight .gi {
+  color: #48b685;
+}
+.highlight .k, .highlight .kd, .highlight .kg, .highlight .kp, .highlight .kr, .highlight .nt {
+  color: #815ba4;
+}
+.highlight .em {
+  font-style: italic;
+}
+.highlight .strong {
+  font-weight: bold;
+}

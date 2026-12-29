@@ -1,0 +1,17 @@
+{{- /*
+  脚本装配：全部本地原生 JS 模块 Concat → Minify → Fingerprint 一次 defer 加载。
+  搜索、复制、画廊、评论、统计等模块各自检测 DOM 钩子，不存在对应 DOM 时立即 no-op，无需按页拼接内联脚本。
+*/ -}}
+{{- $names := slice "nav.js" "actions.js" "code-copy.js" "gallery.js" "search.js" "comments.js" "analytics.js" "mathjax.js" -}}
+{{- $files := slice -}}
+{{- range $names -}}
+  {{- with resources.Get (printf "js/%s" .) }}{{ $files = $files | append . }}{{ end -}}
+{{- end -}}
+{{- $bundle := resources.Concat "js/cactus.js" $files | resources.Minify | resources.Fingerprint -}}
+{{- $mathCfg := site.Params.mathjax | default dict -}}
+{{- $mathPage := true -}}
+{{- if isset .Params "math" }}{{ $mathPage = .Params.math }}{{ end -}}
+{{- if and $mathCfg.enabled $mathPage -}}
+<div id="cactus-mathjax" data-src="{{ $mathCfg.src | default "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" }}" hidden></div>
+{{- end -}}
+<script defer src="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}"></script>

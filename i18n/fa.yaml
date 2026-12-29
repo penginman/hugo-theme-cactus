@@ -1,0 +1,24 @@
+# Cactus i18n（译自 Hexo Cactus 官方 languages 文件）
+comments.no_js: برای مشاهده دیدگاه‌ها، لطفا جاوااسکریپت را فعال کنید.
+footer.copyright: حق‌کپی
+index.articles: نوشته‌ها
+index.enum_and: و
+index.enum_comma: ،
+index.find_me_on: مرا در این شبکه‌ها دنبال کنید
+index.projects: پروژه‌ها
+nav.about: درباره
+nav.articles: نوشته‌ها
+nav.home: خانه
+nav.projects: پروژه‌ها
+nav.search: جست‌وجو
+pagination.page: برگه %d از %d
+post.desktop.back_to_top: بازگشت به بالا
+post.desktop.next: پست یعدی
+post.desktop.previous: پست پیشین
+post.desktop.share: اشتراک‌گذاری
+post.mobile.back_to_top: بالا
+post.mobile.menu: منو
+post.mobile.share: اشتراک‌گذاری
+post.mobile.toc: محتوا
+search.no_results: نتیجه‌ای یافت نشد.
+search.search: جست‌وجو...

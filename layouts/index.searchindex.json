@@ -1,0 +1,9 @@
+{{- /* 搜索索引自定义 JSON 输出（layouts/index.searchindex.json → /searchindex.json）。纯文本截断至每篇 8000 字符以内（7950 字符留省略号余量）防超大索引。 */ -}}
+{{- $items := slice -}}
+{{- range .Site.RegularPages -}}
+  {{- if partial "is_post.html" . -}}
+    {{- $plain := .Plain | htmlUnescape | strings.TrimSpace -}}
+    {{- $items = $items | append (dict "title" (.Title | default "Untitled") "url" .RelPermalink "content" (truncate 7950 $plain)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $items | jsonify -}}

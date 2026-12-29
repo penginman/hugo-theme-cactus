@@ -1,0 +1,8 @@
+{{- /* Gravatar 基础 URL（无查询参数）：优先 hash，否则 email 的 md5。参数：gravatar 配置 dict。 */ -}}
+{{- $g := . | default dict -}}
+{{- $hash := $g.hash | default "" -}}
+{{- if and (not $hash) $g.email -}}
+  {{- $hash = md5 (strings.ToLower (strings.TrimSpace $g.email)) -}}
+{{- end -}}
+{{- if $hash -}}{{- return (printf "https://www.gravatar.com/avatar/%s" (lower $hash)) -}}{{- end -}}
+{{- return "" -}}

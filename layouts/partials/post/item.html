@@ -1,0 +1,8 @@
+{{- /*
+  单条文章列表项（对应 index/archive 共用的 .post-item 片段）。
+  参数（dict）：page、sortUpdated（bool，列表按更新日期显示与取值）。
+*/ -}}
+<li class="post-item">
+  {{- partial "post/date.html" (dict "page" .page "class" "meta" "isPost" false "sortUpdated" .sortUpdated) -}}
+  <span>{{ partial "post/title.html" (dict "page" .page "index" true "class" "") }}</span>
+</li>

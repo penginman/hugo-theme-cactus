@@ -1,0 +1,24 @@
+# Cactus i18n（译自 Hexo Cactus 官方 languages 文件）
+comments.no_js: Veuillez activer JavaScript pour voir les réactions.
+footer.copyright: Copyright
+index.articles: Articles
+index.enum_and: et
+index.enum_comma: ','
+index.find_me_on: Retrouve moi sur
+index.projects: Projets
+nav.about: A propos
+nav.articles: Archives
+nav.home: Accueil
+nav.projects: Projets
+nav.search: Rechercher
+pagination.page: Page %d sur %d
+post.desktop.back_to_top: Retour en haut
+post.desktop.next: Article suivant
+post.desktop.previous: Article précédent
+post.desktop.share: Partager
+post.mobile.back_to_top: Début
+post.mobile.menu: Menu
+post.mobile.share: Partager
+post.mobile.toc: Sections
+search.no_results: Aucun résultat trouvé.
+search.search: rechercher...

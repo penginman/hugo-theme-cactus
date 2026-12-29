@@ -1,0 +1,52 @@
+/*
+ * 内联 SVG 图标度量与 Tooltip/代码复制微调。
+ * 度量与 Font Awesome 一致：1em 边长、基线偏移 -.125em；fa-lg = 1.333em，fa-2x = 2em。
+ * 本文件随 Hugo Pipes 与其他样式合并、压缩并指纹，不单独发网络请求。
+ */
+.icon-svg {
+  display: inline-block;
+  vertical-align: -0.125em;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+.icon-lg {
+  font-size: 1.333em;
+}
+.icon-2x {
+  font-size: 2em;
+}
+.icon-custom {
+  display: inline-block;
+  vertical-align: -0.125em;
+  line-height: 1;
+}
+.icon-custom > svg {
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+}
+.icon-custom.icon-lg {
+  font-size: 1.333em;
+}
+.icon-custom.icon-2x {
+  font-size: 2em;
+}
+/* 原版 <i class="fa-..."> 是行内元素；SVG 替换后保持链接内对齐 */
+#header-post a .icon-svg,
+#header-post a .icon-custom,
+#footer-post a .icon-svg,
+#footer-post a .icon-custom {
+  vertical-align: -0.125em;
+}
+/* Chroma 代码块复制按钮：在原版 .highlight .btn-copy 基础上补充光标与内边距 */
+.highlight {
+  position: relative;
+}
+.highlight .btn-copy {
+  top: 6px;
+  cursor: pointer;
+  padding: 0 0.3em;
+  line-height: 1.4;
+  user-select: none;
+}

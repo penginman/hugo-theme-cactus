@@ -1,0 +1,3 @@
+{{- /* 标签/分类词条页正文（供 layouts/term/list.html 与 _default/term.html 共用，避免重复代码）。 */ -}}
+{{- $sortUpdated := eq site.Params.archive.sort_updated true -}}
+{{- partial "archive.html" (dict "page" . "pages" .Pages "sortUpdated" $sortUpdated) -}}

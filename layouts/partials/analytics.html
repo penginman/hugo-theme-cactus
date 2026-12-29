@@ -1,0 +1,25 @@
+{{- /*
+  统计脚本：仅当各自 enabled 且 id（Umami 还需 host）非空时输出。
+  GA 配置队列由外部 analytics.js 完成；Baidu/Cloudflare/Umami 直接用 async/defer script 标签引入。
+*/ -}}
+{{- $p := site.Params -}}
+{{- $ga := $p.google_analytics | default dict -}}
+{{- if and $ga.enabled $ga.id -}}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ $ga.id }}"></script>
+{{- end -}}
+
+{{- $um := $p.umami_analytics | default dict -}}
+{{- if and $um.enabled $um.id $um.host -}}
+{{- $host := strings.TrimSuffix $um.host "/" -}}
+<script async defer data-website-id="{{ $um.id }}" src="{{ $host }}/{{ $um.script_name | default "umami.js" }}"></script>
+{{- end -}}
+
+{{- $bd := $p.baidu_analytics | default dict -}}
+{{- if and $bd.enabled $bd.id -}}
+<script async src="https://hm.baidu.com/hm.js?{{ $bd.id }}"></script>
+{{- end -}}
+
+{{- $cf := $p.cloudflare_analytics | default dict -}}
+{{- if and $cf.enabled $cf.id -}}
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{{ dict "token" $cf.id | jsonify }}"></script>
+{{- end -}}

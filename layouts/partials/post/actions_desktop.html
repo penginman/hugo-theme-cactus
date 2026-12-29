@@ -1,0 +1,44 @@
+{{- /*
+  桌面/平板文章侧边栏（对应 _partial/post/actions_desktop.ejs）。参数：文章 Page 上下文。
+  保留全部原版 id/class；显隐、tooltip、回顶、分享切换均由外部原生 JS 事件绑定完成。
+*/ -}}
+{{- $navItems := partial "nav_items.html" . -}}
+{{- $toc := partial "post/toc.html" . -}}
+<div id="header-post">
+  <a id="menu-icon" href="#menu" aria-label="{{ i18n "icons.menu" }}">{{ partial "icon.html" (dict "name" "bars" "size" "lg") }}</a>
+  <a id="menu-icon-tablet" href="#menu" aria-label="{{ i18n "icons.menu" }}">{{ partial "icon.html" (dict "name" "bars" "size" "lg") }}</a>
+  <a id="top-icon-tablet" href="#top" data-scroll-top aria-label="{{ i18n "icons.top" }}" style="display:none;">{{ partial "icon.html" (dict "name" "chevron-up" "size" "lg") }}</a>
+  <span id="menu">
+    <span id="nav">
+      <ul>
+        {{- range $navItems -}}
+          <li><a href="{{ .url }}">{{ .label }}</a></li>
+        {{- end -}}
+      </ul>
+    </span>
+    <br>
+    <span id="actions">
+      <ul>
+        {{- with .PrevInSection -}}
+        <li><a class="icon" aria-label="{{ i18n "post.desktop.previous" }}" href="{{ .RelPermalink }}" data-tip="i-prev">{{ partial "icon.html" (dict "name" "chevron-left") }}</a></li>
+        {{- end -}}
+        {{- with .NextInSection -}}
+        <li><a class="icon" aria-label="{{ i18n "post.desktop.next" }}" href="{{ .RelPermalink }}" data-tip="i-next">{{ partial "icon.html" (dict "name" "chevron-right") }}</a></li>
+        {{- end -}}
+        <li><a class="icon" aria-label="{{ i18n "post.desktop.back_to_top" }}" href="#top" data-scroll-top data-tip="i-top">{{ partial "icon.html" (dict "name" "chevron-up") }}</a></li>
+        <li><a class="icon" aria-label="{{ i18n "post.desktop.share" }}" href="#share" data-share-toggle data-tip="i-share">{{ partial "icon.html" (dict "name" "share-alt") }}</a></li>
+      </ul>
+      <span id="i-prev" class="info" style="display:none;">{{ i18n "post.desktop.previous" }}</span>
+      <span id="i-next" class="info" style="display:none;">{{ i18n "post.desktop.next" }}</span>
+      <span id="i-top" class="info" style="display:none;">{{ i18n "post.desktop.back_to_top" }}</span>
+      <span id="i-share" class="info" style="display:none;">{{ i18n "post.desktop.share" }}</span>
+    </span>
+    <br>
+    <div id="share" style="display: none">
+      {{- partial "post/share.html" (dict "page" . "size" "") -}}
+    </div>
+    {{- with $toc -}}
+      <div id="toc">{{ . | safeHTML }}</div>
+    {{- end -}}
+  </span>
+</div>

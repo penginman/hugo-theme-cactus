@@ -1,0 +1,24 @@
+/* Cactus 配色方案：classic（对应 Hexo Cactus _colors/classic.styl） */
+:root {
+  --cactus-bg: #fafafa;
+  --cactus-bg-code: #f5f5f5;
+  --cactus-fm1: #f5f5f5;
+  --cactus-fm2: #e1e1e1;
+  --cactus-border: #666;
+  --cactus-scrollbar: #aaa;
+  --cactus-meta: #666;
+  --cactus-meta-code: #757575;
+  --cactus-link: rgba(86,124,119,0.4);
+  --cactus-text: #22272a;
+  --cactus-accent-1: #cc2a41;
+  --cactus-accent-2: rgba(86,124,119,0.8);
+  --cactus-accent-3: #666;
+  --cactus-quote: #cc2a41;
+  --cactus-derived-0: #525252;
+  --cactus-derived-1: #888;
+  --cactus-derived-2: #777;
+  --cactus-derived-3: #858585;
+  --cactus-derived-4: #919191;
+  --cactus-highlight-bg: #f8f8f8;
+  --cactus-highlight-fg: #333;
+}

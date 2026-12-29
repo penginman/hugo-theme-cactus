@@ -1,0 +1,6 @@
+{{- /* 归档 section 专用入口（layouts/archives/list.html），复用统一的 archive 版式 partial。 */ -}}
+{{- define "main" -}}
+  {{- $sortUpdated := eq site.Params.archive.sort_updated true -}}
+  {{- $posts := partialCached "post_collection.html" (dict "page" . "sortUpdated" $sortUpdated) (printf "post-collection-%s-%t" .Site.Language.Lang $sortUpdated) -}}
+  {{- partial "archive.html" (dict "page" . "pages" $posts "sortUpdated" $sortUpdated) -}}
+{{- end -}}

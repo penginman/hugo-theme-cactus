@@ -1,0 +1,28 @@
+/* 代码高亮主题：vs（源自 Hexo Cactus _highlight/vs.styl，1:1 映射到 Hugo Chroma 类名） */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .nv {
+  color: #008000;
+}
+.highlight .k, .highlight .kd, .highlight .kg, .highlight .kp, .highlight .kr, .highlight .nt, .highlight .nb, .highlight .na {
+  color: #00f;
+}
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .sh, .highlight .ss, .highlight .nf, .highlight .ms, .highlight .na, .highlight .kc, .highlight .ld, .highlight .template-tag, .highlight .nv, .highlight .kt, .highlight .gi {
+  color: #a31515;
+}
+.highlight .gd, .highlight .na, .highlight .cp {
+  color: #2b91af;
+}
+.highlight .cs, .highlight .cp {
+  color: #808080;
+}
+.highlight .na {
+  color: #f00;
+}
+.highlight .no, .highlight .w, .highlight .sx {
+  color: #00b0e8;
+}
+.highlight .em {
+  font-style: italic;
+}
+.highlight .strong {
+  font-weight: bold;
+}

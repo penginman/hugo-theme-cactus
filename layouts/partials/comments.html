@@ -1,0 +1,29 @@
+{{- /*
+  评论区容器（对应 _partial/comments.ejs）：front matter comments 默认 true（显式 comments: false 不加载）。
+  脚本注入由外部 comments.js 懒加载完成，data-* 传递公开配置。
+*/ -}}
+{{- $commentsOn := true -}}
+{{- if isset .Params "comments" }}{{ $commentsOn = .Params.comments }}{{ end -}}
+{{- $p := site.Params -}}
+{{- if and $commentsOn (eq .Kind "page") -}}
+  {{- $disqus := $p.disqus | default dict -}}
+  {{- if and $disqus.enabled $disqus.shortname -}}
+    <div class="blog-post-comments">
+      <div id="disqus_thread" data-shortname="{{ $disqus.shortname }}" data-page-url="{{ .Permalink }}" data-page-id="{{ .File.UniqueID | default .RelPermalink }}">
+        <noscript>{{ i18n "comments.no_js" }}</noscript>
+      </div>
+    </div>
+  {{- end -}}
+  {{- $ut := $p.utterances | default dict -}}
+  {{- if and $ut.enabled $ut.repo -}}
+    <div class="blog-post-comments">
+      <div id="utterances_thread"
+           data-repo="{{ $ut.repo }}"
+           data-issue-term="{{ $ut.issue_term | default "pathname" }}"
+           data-label="{{ $ut.label | default "Comment" }}"
+           data-theme="{{ $ut.theme | default "github-dark" }}">
+        <noscript>{{ i18n "comments.no_js" }}</noscript>
+      </div>
+    </div>
+  {{- end -}}
+{{- end -}}

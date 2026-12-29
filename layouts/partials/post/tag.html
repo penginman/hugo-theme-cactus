@@ -1,0 +1,11 @@
+{{- /* 文章标签（对应 _partial/post/tag.ejs）：tag-link + p-category，原版 CSS 自动补 # 前缀。 */ -}}
+{{- $tags := .GetTerms "tags" -}}
+{{- if gt (len $tags) 0 -}}
+<div class="article-tag">
+  {{ partial "icon.html" (dict "name" "tag") }}
+  {{- range $i, $t := $tags -}}
+    {{- if $i }}, {{ end -}}
+    <a class="tag-link p-category" href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>
+  {{- end -}}
+</div>
+{{- end -}}

@@ -1,0 +1,55 @@
+/* 代码高亮主题：github（源自 Hexo Cactus _highlight/github.styl，1:1 映射到 Hugo Chroma 类名） */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs {
+  color: #998;
+  font-style: italic;
+}
+.highlight .k, .highlight .kd, .highlight .kg, .highlight .kp, .highlight .kr, .highlight .nt, .highlight .no {
+  color: #333;
+  font-weight: bold;
+}
+.highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo, .highlight .il, .highlight .kc, .highlight .ld, .highlight .nv, .highlight .nt .na {
+  color: #008080;
+}
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .sh, .highlight .ss, .highlight .cs, .highlight .cp {
+  color: #d14;
+}
+.highlight .nf, .highlight .ms, .highlight .nn {
+  color: #900;
+  font-weight: bold;
+}
+.highlight .no {
+  font-weight: normal;
+}
+.highlight .kt, .highlight .class .nf {
+  color: #458;
+  font-weight: bold;
+}
+.highlight .nt, .highlight .na {
+  color: #000080;
+  font-weight: normal;
+}
+.highlight .sr, .highlight .sx {
+  color: #009926;
+}
+.highlight .no, .highlight .w {
+  color: #990073;
+}
+.highlight .nb, .highlight .bp {
+  color: #0086b3;
+}
+.highlight .cp {
+  color: #999;
+  font-weight: bold;
+}
+.highlight .gd {
+  background: #fdd;
+}
+.highlight .gi {
+  background: #dfd;
+}
+.highlight .em {
+  font-style: italic;
+}
+.highlight .strong {
+  font-weight: bold;
+}

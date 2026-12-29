@@ -1,0 +1,28 @@
+/* 代码高亮主题：tomorrow-night-eighties（源自 Hexo Cactus _highlight/tomorrow-night-eighties.styl，1:1 映射到 Hugo Chroma 类名） */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs {
+  color: #999;
+}
+.highlight .nv, .highlight .nt, .highlight .na, .highlight .nn, .highlight .nc, .highlight .sr, .highlight .gd {
+  color: #f2777a;
+}
+.highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo, .highlight .il, .highlight .nb, .highlight .bp, .highlight .kc, .highlight .ld, .highlight .kt, .highlight .n, .highlight .cp, .highlight .sx {
+  color: #f99157;
+}
+.highlight .na {
+  color: #fc6;
+}
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .sh, .highlight .ss, .highlight .no, .highlight .w, .highlight .gi {
+  color: #9c9;
+}
+.highlight .nf, .highlight .ms {
+  color: #69c;
+}
+.highlight .k, .highlight .kd, .highlight .kg, .highlight .kp, .highlight .kr, .highlight .nt {
+  color: #c9c;
+}
+.highlight .em {
+  font-style: italic;
+}
+.highlight .strong {
+  font-weight: bold;
+}

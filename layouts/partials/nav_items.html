@@ -1,0 +1,50 @@
+{{- /*
+  统一解析导航菜单（.Site.Menus.main 优先，params.nav 的 map 或列表兜底），返回 [{label, url, id}]。
+  参数：Page 上下文（取当前语言菜单与站点参数）。
+*/ -}}
+{{- $page := . -}}
+{{- $items := slice -}}
+{{- $menus := slice -}}
+{{- with .Site.Menus.main }}{{ $menus = . }}{{ end -}}
+{{- if gt (len $menus) 0 -}}
+  {{- range $menus -}}
+    {{- $id := .Identifier | default .Name -}}
+    {{- $key := printf "nav.%s" $id -}}
+    {{- $tr := i18n $key -}}
+    {{- $label := .Name -}}
+    {{- if and $tr (ne $tr $key) }}{{ $label = $tr }}{{ end -}}
+    {{- /* MenuEntry.URL 已由 Hugo 解析好 baseURL 子路径，切勿二次拼接 */ -}}
+    {{- $u := .URL -}}
+    {{- if eq $u "/" }}{{ $u = $page.Site.Home.RelPermalink }}{{ end -}}
+    {{- $items = $items | append (dict "label" $label "url" $u "id" $id) -}}
+  {{- end -}}
+{{- else -}}
+  {{- $nav := site.Params.nav -}}
+  {{- if $nav -}}
+    {{- if reflect.IsMap $nav -}}
+      {{- /* Hexo nav 常为 map：优先按常见顺序输出核心键，其余键按字典序追加 */ -}}
+      {{- $keys := slice -}}
+      {{- $preferred := slice "home" "about" "articles" "projects" "search" -}}
+      {{- range $preferred }}{{ if isset $nav . }}{{ $keys = $keys | append . }}{{ end }}{{ end -}}
+      {{- range $k, $_ := $nav }}{{ if not (in $keys $k) }}{{ $keys = $keys | append $k }}{{ end }}{{ end -}}
+      {{- range $k := $keys -}}
+        {{- $key := printf "nav.%s" $k -}}
+        {{- $tr := i18n $key -}}
+        {{- $label := $k -}}
+        {{- if and $tr (ne $tr $key) }}{{ $label = $tr }}{{ end -}}
+        {{- $items = $items | append (dict "label" $label "url" (partial "href.html" (index $nav $k)) "id" $k) -}}
+      {{- end -}}
+    {{- else -}}
+      {{- range $nav -}}
+        {{- $id := .identifier | default (.name | default .label) -}}
+        {{- $label := .label | default .name | default $id -}}
+        {{- $key := printf "nav.%s" $id -}}
+        {{- $tr := i18n $key -}}
+        {{- if and $tr (ne $tr $key) }}{{ $label = $tr }}{{ end -}}
+        {{- $u := partial "href.html" (.url | default .link) -}}
+        {{- $items = $items | append (dict "label" $label "url" $u "id" $id) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $items -}}

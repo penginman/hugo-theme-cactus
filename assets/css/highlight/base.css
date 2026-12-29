@@ -1,0 +1,37 @@
+.highlight {
+  margin: 0px;
+  display: block;
+  overflow-x: auto;
+  padding: 15px 20px;
+  font-size: 14px;
+  font-family: "Menlo", "Meslo LG", monospace;
+  line-height: 24px;
+}
+.highlight table {
+  margin: 0;
+  width: auto;
+}
+.highlight table td {
+  border: none;
+}
+.highlight table td.code {
+  padding-right: 20px;
+}
+.highlight .gutter pre {
+  color: #666;
+  text-align: right;
+  padding-right: 20px;
+}
+.article-entry .highlight {
+  margin: 1.6em 0;
+}
+.article-entry .highlight .line {
+  height: 1.6em;
+}
+
+/* Hugo Chroma 表格结构适配（与原版 Hexo 高亮表格间距一致） */
+.highlight .lntable { border-collapse: collapse; width: auto; margin: 0; }
+.highlight .lntable td.lntd { border: none; padding: 0; vertical-align: top; }
+.highlight .lntable td.lntd:last-child { padding-left: 20px; }
+.highlight pre.chroma { margin: 0; padding: 0; background: transparent; }
+.highlight .lnt { display: inline-block; width: 100%; text-align: right; min-width: 2.5em; }

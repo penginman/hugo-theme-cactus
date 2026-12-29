@@ -1,0 +1,31 @@
+/* 代码高亮主题：hybrid（源自 Hexo Cactus _highlight/hybrid.styl，1:1 映射到 Hugo Chroma 类名） */
+.highlight .nf, .highlight .na, .highlight .nt {
+  color: #f0c674;
+}
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cp, .highlight .cp .k, .highlight .cp .kd, .highlight .cp .kg, .highlight .cp .kp, .highlight .cp .kr {
+  color: #707880;
+}
+.highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo, .highlight .il, .highlight .no, .highlight .kc, .highlight .ld, .highlight .gd, .highlight .sx {
+  color: #c66;
+}
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .sh, .highlight .ss, .highlight .cs, .highlight .cp, .highlight .gi, .highlight .sr, .highlight .na {
+  color: #b5bd68;
+}
+.highlight .na, .highlight .n, .highlight .nn {
+  color: #b294bb;
+}
+.highlight .k, .highlight .kd, .highlight .kg, .highlight .kp, .highlight .kr, .highlight .nt, .highlight .w {
+  color: #81a2be;
+}
+.highlight .no, .highlight .nv, .highlight .template-tag {
+  color: #8abeb7;
+}
+.highlight .kt, .highlight .nb, .highlight .bp, .highlight .cm, .highlight .ms, .highlight .nc {
+  color: #de935f;
+}
+.highlight .em {
+  font-style: italic;
+}
+.highlight .strong {
+  font-weight: bold;
+}

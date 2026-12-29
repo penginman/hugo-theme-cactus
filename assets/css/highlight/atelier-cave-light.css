@@ -1,0 +1,36 @@
+/* 代码高亮主题：atelier-cave-light（源自 Hexo Cactus _highlight/atelier-cave-light.styl，1:1 映射到 Hugo Chroma 类名） */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs {
+  color: #655f6d;
+}
+.highlight .nv, .highlight .na, .highlight .nt, .highlight .sr, .highlight .sx, .highlight .nn, .highlight .nc {
+  color: #be4678;
+}
+.highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo, .highlight .il, .highlight .cp, .highlight .nb, .highlight .bp, .highlight .kc, .highlight .ld, .highlight .kt, .highlight .n {
+  color: #aa573c;
+}
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .sh, .highlight .ss, .highlight .no, .highlight .w {
+  color: #2a9292;
+}
+.highlight .nf, .highlight .ms {
+  color: #576ddb;
+}
+.highlight .k, .highlight .kd, .highlight .kg, .highlight .kp, .highlight .kr, .highlight .nt {
+  color: #955ae7;
+}
+.highlight .gd, .highlight .gi {
+  color: #19171c;
+  display: inline-block;
+  width: 100%;
+}
+.highlight .gd {
+  background-color: #be4678;
+}
+.highlight .gi {
+  background-color: #2a9292;
+}
+.highlight .em {
+  font-style: italic;
+}
+.highlight .strong {
+  font-weight: bold;
+}

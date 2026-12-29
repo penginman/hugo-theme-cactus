@@ -1,0 +1,8 @@
+{{- /* 单页分流：博文走 post/article.html，其余（搜索/标签/分类/关于页等）走 post/page.html。 */ -}}
+{{- define "main" -}}
+  {{- if partial "is_post.html" . -}}
+    {{- partial "post/article.html" . -}}
+  {{- else -}}
+    {{- partial "post/page.html" . -}}
+  {{- end -}}
+{{- end -}}

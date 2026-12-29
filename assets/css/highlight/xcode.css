@@ -1,0 +1,47 @@
+/* 代码高亮主题：xcode（源自 Hexo Cactus _highlight/xcode.styl，1:1 映射到 Hugo Chroma 类名） */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs {
+  color: #006a00;
+}
+.highlight .k, .highlight .kd, .highlight .kg, .highlight .kp, .highlight .kr, .highlight .nt, .highlight .kc, .highlight .ld {
+  color: #aa0d91;
+}
+.highlight .na, .highlight .nt {
+  color: #008;
+}
+.highlight .nv {
+  color: #660;
+}
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .sh, .highlight .ss {
+  color: #c41a16;
+}
+.highlight .sr, .highlight .sx {
+  color: #080;
+}
+.highlight .nf, .highlight .nt, .highlight .no, .highlight .w, .highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo, .highlight .il, .highlight .cp {
+  color: #1c00cf;
+}
+.highlight .ms, .highlight .class .nf, .highlight .kt, .highlight .na, .highlight .nb, .highlight .bp, .highlight .n {
+  color: #5c2699;
+}
+.highlight .na, .highlight .no {
+  color: #000;
+}
+.highlight .m {
+  background-color: #eee;
+  font-style: italic;
+}
+.highlight .gi {
+  background-color: #baeeba;
+}
+.highlight .gd {
+  background-color: #ffc8bd;
+}
+.highlight .nn, .highlight .nc {
+  color: #9b703f;
+}
+.highlight .cs, .highlight .cp, .highlight .strong {
+  font-weight: bold;
+}
+.highlight .em {
+  font-style: italic;
+}

@@ -1,0 +1,8 @@
+{{- /*
+  提取 Hugo .TableOfContents 并去掉外层 <nav id="TableOfContents"> 包装（页面同时渲染桌面/移动两份 TOC，避免重复 id）。
+  参数：文章 Page 上下文。返回清理后的 HTML 字符串（无目录条目时返回空串）。
+*/ -}}
+{{- $toc := .TableOfContents | replaceRE "</?nav[^>]*>" "" | strings.TrimSpace -}}
+{{- if not (strings.Contains $toc "<li>") }}{{ return "" }}{{ end -}}
+{{- $toc = replace (replace $toc "<ul>" "<ol>") "</ul>" "</ol>" -}}
+{{- return $toc -}}

@@ -1,0 +1,21 @@
+{{- /*
+  文章页正文版式（对应 post.ejs）。参数：文章 Page 上下文。
+*/ -}}
+<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+  <header>
+    {{- partial "post/title.html" (dict "page" . "index" false "class" "posttitle") -}}
+    <div class="meta">
+      <span class="author p-author h-card" itemprop="author" itemscope itemtype="http://schema.org/Person">
+        <span class="p-name" itemprop="name">{{ .Params.author | default site.Params.author }}</span>
+      </span>
+      {{- partial "post/date.html" (dict "page" . "class" "postdate" "isPost" true "sortUpdated" false) -}}
+      {{- partial "post/category.html" . -}}
+      {{- partial "post/tag.html" . -}}
+    </div>
+  </header>
+  {{- partial "post/gallery.html" . -}}
+  <div class="content e-content" itemprop="articleBody">
+    {{ .Content }}
+  </div>
+</article>
+{{- partial "comments.html" . -}}

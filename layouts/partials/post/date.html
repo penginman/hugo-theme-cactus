@@ -1,0 +1,24 @@
+{{- /*
+  日期块（对应 _partial/post/date.ejs）。
+  参数（dict）：page、class（meta / postdate）、isPost（bool）、sortUpdated（bool，列表页按更新日期显示）。
+  params.date_format 支持 Go layout（默认 "Jan 2, 2006"），同时兼容 Hexo 常用 YYYY-MM-DD 写法。
+*/ -}}
+{{- $p := .page -}}
+{{- $fmt := (site.Params.date_format | default "Jan 2, 2006") -}}
+{{- if or (strings.Contains $fmt "YYYY") (strings.Contains $fmt "MM") (strings.Contains $fmt "DD") -}}
+  {{- $fmt = replace (replace (replace $fmt "YYYY" "2006") "MM" "01") "DD" "02" -}}
+{{- end -}}
+<div class="{{ .class | default "meta" }}">
+  {{- if .isPost -}}
+    <time datetime="{{ $p.Date.Format "2006-01-02T15:04:05Z07:00" }}" class="dt-published" itemprop="datePublished">{{ $p.Date.Format $fmt }}</time>
+    {{- if and (index (site.Params.post | default dict) "show_updated") (ne $p.Lastmod.Unix $p.Date.Unix) -}}
+      (Updated: <time datetime="{{ $p.Lastmod.Format "2006-01-02T15:04:05Z07:00" }}" class="dt-updated" itemprop="dateModified">{{ $p.Lastmod.Format $fmt }}</time>)
+    {{- end -}}
+  {{- else -}}
+    {{- if .sortUpdated -}}
+      <time datetime="{{ $p.Lastmod.Format "2006-01-02T15:04:05Z07:00" }}" class="dt-updated" itemprop="dateModified">{{ $p.Lastmod.Format $fmt }}</time>
+    {{- else -}}
+      <time datetime="{{ $p.Date.Format "2006-01-02T15:04:05Z07:00" }}" class="dt-published" itemprop="datePublished">{{ $p.Date.Format $fmt }}</time>
+    {{- end -}}
+  {{- end -}}
+</div>

@@ -1,0 +1,34 @@
+{{- /*
+  移动端底部文章操作栏（对应 _partial/post/actions_mobile.ejs）。参数：文章 Page 上下文。
+  保留全部原版 id/class；交互由 nav.js 与 actions.js 接管。
+*/ -}}
+{{- $navItems := partial "nav_items.html" . -}}
+{{- $toc := partial "post/toc.html" . -}}
+<div id="footer-post-container">
+  <div id="footer-post">
+    <div id="nav-footer" style="display: none">
+      <ul>
+        {{- range $navItems -}}
+          <li><a href="{{ .url }}">{{ .label }}</a></li>
+        {{- end -}}
+      </ul>
+    </div>
+
+    {{- with $toc -}}
+      <div id="toc-footer" style="display: none">{{ . | safeHTML }}</div>
+    {{- end -}}
+
+    <div id="share-footer" style="display: none">
+      {{- partial "post/share.html" (dict "page" . "size" "lg") -}}
+    </div>
+
+    <div id="actions-footer">
+        <a id="menu" class="icon" href="#nav-footer">{{ partial "icon.html" (dict "name" "bars" "size" "lg") }} {{ i18n "post.mobile.menu" }}</a>
+        {{- if $toc -}}
+          <a id="toc" class="icon" href="#toc-footer">{{ partial "icon.html" (dict "name" "list" "size" "lg") }} {{ i18n "post.mobile.toc" }}</a>
+        {{- end -}}
+        <a id="share" class="icon" href="#share-footer">{{ partial "icon.html" (dict "name" "share-alt" "size" "lg") }} {{ i18n "post.mobile.share" }}</a>
+        <a id="top" style="display:none" class="icon" href="#top" data-scroll-top>{{ partial "icon.html" (dict "name" "chevron-up" "size" "lg") }} {{ i18n "post.mobile.back_to_top" }}</a>
+    </div>
+  </div>
+</div>

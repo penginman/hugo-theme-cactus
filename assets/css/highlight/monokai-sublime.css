@@ -1,0 +1,34 @@
+/* 代码高亮主题：monokai-sublime（源自 Hexo Cactus _highlight/monokai-sublime.styl，1:1 映射到 Hugo Chroma 类名） */
+.highlight .highlight, .highlight .nt, .highlight .no {
+  color: #f8f8f2;
+}
+.highlight .strong, .highlight .em {
+  color: #a8a8a2;
+}
+.highlight .w, .highlight .cm, .highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo, .highlight .il, .highlight .sr, .highlight .kc, .highlight .ld, .highlight .sx {
+  color: #ae81ff;
+}
+.highlight .n, .highlight .nf, .highlight .ms, .highlight .nc {
+  color: #a6e22e;
+}
+.highlight .strong {
+  font-weight: bold;
+}
+.highlight .em {
+  font-style: italic;
+}
+.highlight .k, .highlight .kd, .highlight .kg, .highlight .kp, .highlight .kr, .highlight .nt, .highlight .na {
+  color: #f92672;
+}
+.highlight .no, .highlight .na {
+  color: #66d9ef;
+}
+.highlight .n, .highlight .class .nf {
+  color: #f8f8f2;
+}
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .sh, .highlight .ss, .highlight .kt, .highlight .nb, .highlight .bp, .highlight .nn, .highlight .na, .highlight .gi, .highlight .nv {
+  color: #e6db74;
+}
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .gd, .highlight .cp {
+  color: #75715e;
+}

@@ -1,0 +1,8 @@
+{{- /*
+  判定是否为博文 post（决定侧栏/底栏菜单与 post 版式）。参数：Page 上下文（`.`）。
+  规则：Kind == "page" 且属于 site.MainSections（或 Type 为 post/posts），且非 search/tags/categories/archives 特殊页。
+*/ -}}
+{{- $t := lower (.Type | default "") -}}
+{{- $special := in (slice "search" "tags" "categories" "archives") $t -}}
+{{- $isPost := and (eq .Kind "page") (not $special) (not (eq .Params.search true)) (or (in .Site.MainSections .Section) (in (slice "post" "posts") $t)) -}}
+{{- return $isPost -}}

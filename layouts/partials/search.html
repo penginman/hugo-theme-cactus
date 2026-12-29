@@ -1,0 +1,8 @@
+{{- /* 搜索框（对应 _partial/search.ejs）：索引地址通过 data-index-url 传给原生 JS，零内联脚本 */ -}}
+<section id="search" data-index-url="{{ "searchindex.json" | partial "href.html" }}">
+  <form>
+    <input type="text" class="search-input" id="search-input" placeholder="{{ i18n "search.search" }}" aria-label="{{ i18n "search.search" }}">
+  </form>
+  <div id="search-result"></div>
+  <p class="search-no-result">{{ i18n "search.no_results" }}</p>
+</section>

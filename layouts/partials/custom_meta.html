@@ -1,0 +1,32 @@
+{{- /*
+  自定义 meta 标签：兼容上游字符串数组（如 'name="author";content="Alice"'）与 map（{name, content}）。
+  只输出 name/property/http-equiv + content 固定属性对，由模板引擎自动转义，零属性注入风险。
+*/ -}}
+{{- $metas := . | default slice -}}
+{{- if reflect.IsMap $metas }}{{ $metas = slice $metas }}{{ end -}}
+{{- range $m := $metas -}}
+  {{- $keyAttr := "name" -}}
+  {{- $keyVal := "" -}}
+  {{- $content := "" -}}
+  {{- if reflect.IsMap $m -}}
+    {{- $keyVal = $m.name | default "" -}}
+    {{- if $m.property }}{{ $keyAttr = "property" }}{{ $keyVal = $m.property }}{{ end -}}
+    {{- $he := index $m "http-equiv" -}}
+    {{- if $he }}{{ $keyAttr = "http-equiv" }}{{ $keyVal = $he }}{{ end -}}
+    {{- $content = $m.content | default "" -}}
+  {{- else -}}
+    {{- $str := strings.TrimSpace (printf "%v" $m) -}}
+    {{- range strings.Split $str ";" -}}
+      {{- $pair := strings.Split . "=" -}}
+      {{- if ge (len $pair) 2 -}}
+        {{- $k := strings.Trim (strings.TrimSpace (index $pair 0)) "\"' " -}}
+        {{- $v := strings.Trim (strings.TrimSpace (delimit (after 1 $pair) "=")) "\"' " -}}
+        {{- if in (slice "name" "property" "http-equiv") $k }}{{ $keyAttr = $k }}{{ $keyVal = $v }}{{ end -}}
+        {{- if eq $k "content" }}{{ $content = $v }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if and $keyVal $content -}}
+    <meta {{ $keyAttr }}="{{ $keyVal }}" content="{{ $content }}">
+  {{- end -}}
+{{- end -}}

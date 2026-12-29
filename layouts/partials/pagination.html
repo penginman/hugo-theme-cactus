@@ -1,0 +1,13 @@
+{{- /* 分页条（对应 pagination.ejs）：参数为带 .Paginator 的 Page 上下文；文案取 i18n pagination.page（含两个 %d）。 */ -}}
+{{- $pager := .Paginator -}}
+{{- if gt $pager.TotalPages 1 -}}
+<div class="pagination">
+  {{- with $pager.Prev -}}
+    <a href="{{ .URL }}">{{ partial "icon.html" (dict "name" "angle-left") }}</a>
+  {{- end -}}
+  <span class="page-number">{{ printf (i18n "pagination.page") $pager.PageNumber $pager.TotalPages }}</span>
+  {{- with $pager.Next -}}
+    <a href="{{ .URL }}">{{ partial "icon.html" (dict "name" "angle-right") }}</a>
+  {{- end -}}
+</div>
+{{- end -}}

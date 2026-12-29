@@ -1,0 +1,14 @@
+{{- /*
+  渲染单个 SVG 图标：站点或主题 assets/icons/<name>.svg 优先（直接内联自定义 SVG），否则用内联精灵。
+  参数（dict）：name（图标名，可带 fa- 前缀）、cls（附加 class，可选）、size（"lg" 或 "2x"，可选）。
+*/ -}}
+{{- $name := .name | default "envelope" | strings.TrimPrefix "fa-" -}}
+{{- $cls := .cls | default "" -}}
+{{- $sizeCls := "" -}}
+{{- if eq .size "lg" }}{{ $sizeCls = " icon-lg" }}{{ else if eq .size "2x" }}{{ $sizeCls = " icon-2x" }}{{ end -}}
+{{- $custom := resources.Get (printf "icons/%s.svg" $name) -}}
+{{- if $custom -}}
+  <span class="icon-custom{{ $sizeCls }}{{ with $cls }} {{ . }}{{ end }}">{{ $custom.Content | safeHTML }}</span>
+{{- else -}}
+  <svg class="icon-svg{{ $sizeCls }}{{ with $cls }} {{ . }}{{ end }}" aria-hidden="true" focusable="false"><use href="#icon-{{ $name }}"></use></svg>
+{{- end -}}

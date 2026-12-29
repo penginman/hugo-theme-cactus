@@ -1,0 +1,92 @@
+# 主题默认参数（Hugo 会自动深度合并主题配置中的 [params]，站点同名参数优先）
+# 注意：markup.highlight（noClasses=false 等）、outputs.home（含 SEARCHINDEX）与自定义媒体格式属于站点级配置，
+# Hugo 不从主题配置合并这些段落——新建站点时请从 README「快速开始」或 exampleSite/hugo.toml 复制对应配置块。
+
+[params]
+  colorscheme = "dark"
+  direction = "ltr"
+  page_width = 48
+  tags_overview = false
+  search = true
+  rss = true
+  date_format = "Jan 2, 2006"
+
+  [params.posts_overview]
+    show_all_posts = false
+    post_count = 5
+    sort_updated = false
+
+  [params.archive]
+    sort_updated = false
+
+  [params.post]
+    show_updated = false
+
+  [params.copyright]
+    start_year = 2016
+    end_year = 0
+
+  [params.error_404]
+    enabled = true
+    title = "404 Page Not Found"
+    description = "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable."
+
+  [params.logo]
+    enabled = true
+    width = 50
+    height = 50
+    url = "/images/logo.png"
+    gravatar = false
+    grayout = true
+
+  [params.favicon]
+    [params.favicon.desktop]
+      url = "/images/favicon.ico"
+      gravatar = false
+    [params.favicon.android]
+      url = "/images/favicon-192x192.png"
+      gravatar = false
+    [params.favicon.apple]
+      url = "/images/apple-touch-icon.png"
+      gravatar = false
+
+  [params.gravatar]
+    email = ""
+    hash = ""
+
+  [params.open_graph]
+    fb_app_id = ""
+    fb_admins = ""
+    twitter_id = ""
+
+  [params.mathjax]
+    enabled = false
+
+  [params.disqus]
+    enabled = false
+    shortname = ""
+
+  [params.utterances]
+    enabled = false
+    repo = ""
+    issue_term = "pathname"
+    label = "Comment"
+    theme = "github-dark"
+
+  [params.google_analytics]
+    enabled = false
+    id = ""
+
+  [params.baidu_analytics]
+    enabled = false
+    id = ""
+
+  [params.cloudflare_analytics]
+    enabled = false
+    id = ""
+
+  [params.umami_analytics]
+    enabled = false
+    id = ""
+    host = ""
+    script_name = "umami.js"

@@ -1,0 +1,59 @@
+{{- /*
+  样式装配（参数：Page 上下文）：调色板+原版布局+高亮基座/配色+图标/兼容补充+可选站点 custom.css，
+  经 Hugo Pipes Concat → Minify → Fingerprint 输出带 integrity 的单文件。支持站点同名覆盖 palettes/highlight。
+*/ -}}
+{{- $p := site.Params -}}
+{{- $scheme := $p.colorscheme | default "dark" -}}
+{{- $palette := resources.Get (printf "css/palettes/%s.css" $scheme) -}}
+{{- if not $palette -}}
+  {{- warnf "Cactus: 找不到配色方案 palettes/%s.css，回退到 dark" $scheme -}}
+  {{- $scheme = "dark" -}}
+  {{- $palette = resources.Get "css/palettes/dark.css" -}}
+{{- end -}}
+
+{{- /* 高亮主题：用户显式配置优先；未配置时按调色板默认（dark→rainbow, white→atelier-cave-light, 其余→github） */ -}}
+{{- $defaults := dict "dark" "rainbow" "white" "atelier-cave-light" "light" "github" "classic" "github" -}}
+{{- $hlName := $p.highlight | default (index $defaults $scheme) | default "github" -}}
+{{- $hlCSS := resources.Get (printf "css/highlight/%s.css" $hlName) -}}
+{{- if not $hlCSS -}}
+  {{- warnf "Cactus: 找不到高亮配色 highlight/%s.css，回退到默认高亮主题" $hlName -}}
+  {{- $hlName = index $defaults $scheme | default "github" -}}
+  {{- $hlCSS = resources.Get (printf "css/highlight/%s.css" $hlName) -}}
+{{- end -}}
+
+{{- $parts := slice -}}
+{{- if $palette }}{{ $parts = $parts | append $palette }}{{ end -}}
+{{- $mainCSS := resources.Get "css/main.css" -}}
+{{- if $mainCSS }}{{ $parts = $parts | append $mainCSS }}{{ end -}}
+{{- $baseHL := resources.Get "css/highlight/base.css" -}}
+{{- if $baseHL }}{{ $parts = $parts | append $baseHL }}{{ end -}}
+{{- if $hlCSS }}{{ $parts = $parts | append $hlCSS }}{{ end -}}
+{{- range (slice "css/icons.css" "css/compat.css") -}}
+  {{- with resources.Get . }}{{ $parts = $parts | append . }}{{ end -}}
+{{- end -}}
+
+{{- /* RTL：direction = "rtl" 或语言为阿拉伯语/波斯语/希伯来语/乌尔都语时并入 rtl.css（字体在 ../fonts/，同目录层级解析不变） */ -}}
+{{- $dir := $p.direction | default "ltr" -}}
+{{- $langCode := substr (lower (.Site.Language.Lang | default "en")) 0 2 -}}
+{{- $isRTL := or (eq $dir "rtl") (in (slice "ar" "fa" "he" "ur") $langCode) -}}
+{{- if $isRTL -}}
+  {{- with resources.Get "css/rtl.css" }}{{ $parts = $parts | append . }}{{ end -}}
+{{- end -}}
+
+{{- /* 站点可选自定义 CSS（assets/css/custom.css），存在才并入 */ -}}
+{{- with resources.Get "css/custom.css" }}{{ $parts = $parts | append . }}{{ end -}}
+
+{{- $bundle := resources.Concat "css/cactus.css" $parts | resources.Minify | resources.Fingerprint -}}
+<link rel="stylesheet" href="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}">
+
+{{- /* 仅运行时尺寸变量由参数注入：--cactus-page-width / --cactus-logo-w/h（默认值与 main.css 回退值一致） */ -}}
+{{- $pageWidth := $p.page_width | default 48 -}}
+{{- $logoW := $p.logo.width | default 50 -}}
+{{- $logoH := $p.logo.height | default 50 -}}
+<style>
+:root {
+  --cactus-page-width: {{ $pageWidth }}rem;
+  --cactus-logo-w: {{ $logoW }}px;
+  --cactus-logo-h: {{ $logoH }}px;
+}
+</style>

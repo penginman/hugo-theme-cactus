@@ -1,0 +1,22 @@
+{{- /*
+  照片画廊容器（对应 _partial/post/gallery.ejs）：front matter photos 数组渲染 .article-gallery。
+  支持元素为路径字符串或 {src, width, height}；实际等高行排版由零依赖 gallery.js 完成。
+*/ -}}
+{{- $photos := .Params.photos -}}
+{{- if and $photos (gt (len $photos) 0) -}}
+<div class="article-gallery">
+  {{- $gid := substr (md5 .RelPermalink) 0 8 -}}
+  {{- range $photo := $photos -}}
+    {{- $src := $photo -}}
+    {{- $w := 0 -}}{{- $h := 0 -}}
+    {{- if reflect.IsMap $photo -}}
+      {{- $src = $photo.src | default $photo.url -}}
+      {{- $w = int ($photo.width | default 0) -}}
+      {{- $h = int ($photo.height | default 0) -}}
+    {{- end -}}
+    <a class="gallery-item" href="{{ partial "href.html" $src }}" rel="gallery_{{ $gid }}">
+      <img src="{{ partial "href.html" $src }}" itemprop="image" loading="lazy" decoding="async"{{ if and (gt $w 0) (gt $h 0) }} width="{{ $w }}" height="{{ $h }}"{{ end }}>
+    </a>
+  {{- end -}}
+</div>
+{{- end -}}

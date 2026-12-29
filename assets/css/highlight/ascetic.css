@@ -1,0 +1,13 @@
+/* 代码高亮主题：ascetic（源自 Hexo Cactus _highlight/ascetic.styl，1:1 映射到 Hugo Chroma 类名） */
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .sh, .highlight .ss, .highlight .nv, .highlight .no, .highlight .w, .highlight .ms, .highlight .gi, .highlight .na, .highlight .sx {
+  color: #888;
+}
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cp, .highlight .gd {
+  color: #ccc;
+}
+.highlight .k, .highlight .kd, .highlight .kg, .highlight .kp, .highlight .kr, .highlight .nt, .highlight .ms, .highlight .na, .highlight .kt, .highlight .strong {
+  font-weight: bold;
+}
+.highlight .em {
+  font-style: italic;
+}

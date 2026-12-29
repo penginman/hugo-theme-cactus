@@ -1,0 +1,31 @@
+{{- /* 分类法索引页兜底（当用户未禁用 taxonomy kind 时启用 /tags/ 索引）：复用原版 #tag-cloud / #categories 结构。 */ -}}
+{{- define "main" -}}
+  {{- $plural := "tags" -}}
+  {{- with .Data }}{{ $plural = index . "Plural" | default "tags" }}{{ end -}}
+  {{- $tax := index .Site.Taxonomies $plural | default dict -}}
+  <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+    <div class="content" itemprop="articleBody">
+      {{- if eq $plural "categories" -}}
+        <div id="categories">
+          <div class="category-list-title">{{ i18n "nav.category" }} ({{ len $tax }})</div>
+          <div class="category-list">
+            <ul class="category-list">
+              {{- range $name, $items := $tax -}}
+                {{- with $.Site.GetPage (printf "/%s/%s" $plural $name) -}}
+                  <li class="category-list-item"><a class="category-list-link" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a><span class="category-list-count">{{ len $items }}</span></li>
+                {{- end -}}
+              {{- end -}}
+            </ul>
+          </div>
+        </div>
+      {{- else -}}
+        <div id="tag-cloud">
+          <div class="tag-cloud-title">{{ i18n "index.topics" }} ({{ len $tax }})</div>
+          <div class="tag-cloud-tags">
+            {{- partial "tag_cloud_links.html" (dict "page" . "taxonomy" $plural "minFont" 12 "maxFont" 30 "amount" 300) -}}
+          </div>
+        </div>
+      {{- end -}}
+    </div>
+  </article>
+{{- end -}}

@@ -1,0 +1,16 @@
+# theme.toml — Hugo 原生主题元数据（仅元数据，参数默认值放主题根 hugo.toml）
+name = "Cactus"
+license = "MIT"
+licenselink = "https://github.com/probberechts/hexo-theme-cactus/blob/master/LICENSE"
+description = "A clean, responsive and minimal Hugo theme, faithfully ported from Hexo Cactus 3.0.0."
+homepage = "https://github.com/probberechts/hexo-theme-cactus"
+min_version = "0.158.0"
+features = ["4 color schemes", "dark", "light", "classic", "white", "RTL", "18 languages", "local search", "photo gallery", "Chroma highlighting", "TOC", "Disqus", "Utterances", "MathJax"]
+tags = ["blog", "personal", "minimal", "clean", "cactus", "responsive", "dark"]
+
+[author]
+  name = "Hugo Cactus Contributors"
+
+[original]
+  name = "Pieter Robberechts"
+  homepage = "https://github.com/probberechts/hexo-theme-cactus"

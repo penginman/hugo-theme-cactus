@@ -1,0 +1,36 @@
+{{- /* 站点顶栏：Logo（支持 Gravatar）+ 标题 + 导航（含移动端汉堡按钮）。纯静态于语言维度，调用方可用 partialCached 缓存 */ -}}
+{{- $p := site.Params -}}
+{{- $logo := $p.logo | default dict -}}
+{{- $logoEnabled := true -}}
+{{- if isset $logo "enabled" }}{{ $logoEnabled = $logo.enabled }}{{ end -}}
+{{- $gURL := "" -}}
+{{- if eq ($logo.gravatar | default false) true -}}
+  {{- $gURL = partial "gravatar_base.html" $p.gravatar -}}
+{{- end -}}
+<header id="header">
+  <a class="u-url u-uid" href="{{ .Site.Home.RelPermalink }}">
+    {{- if $logoEnabled -}}
+      {{- if $gURL -}}
+        <img id="logo" alt="" class="u-logo"
+             srcset="{{ $gURL }}?s={{ $logo.width | default 50 }} 1x, {{ $gURL }}?s={{ mul ($logo.width | default 50) 1.5 | int }} 1.5x, {{ $gURL }}?s={{ mul ($logo.width | default 50) 2 | int }} 2x"
+             src="{{ $gURL }}?s={{ $logo.width | default 50 }}">
+      {{- else -}}
+        <img id="logo" alt="" class="u-logo" src="{{ partial "href.html" ($logo.url | default "/images/logo.png") }}">
+      {{- end -}}
+    {{- end -}}
+    <div id="title">
+      <h1 class="p-name">{{ .Site.Title }}</h1>
+    </div>
+  </a>
+  <div id="nav">
+    <ul>
+      <li class="icon">
+        <a href="#" aria-label="{{ i18n "icons.menu" }}">{{ partial "icon.html" (dict "name" "bars" "size" "2x") }}</a>
+      </li>
+      {{- $navItems := partial "nav_items.html" . -}}
+      {{- range $navItems -}}
+        <li><a href="{{ .url }}">{{ .label }}</a></li>
+      {{- end -}}
+    </ul>
+  </div>
+</header>

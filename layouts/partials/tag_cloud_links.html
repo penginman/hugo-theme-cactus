@@ -1,0 +1,32 @@
+{{- /*
+  标签云链接：按文章数线性映射 minFont–maxFont 字号（12–30px），按文章数降序，最多 amount 个（默认 300）。
+  参数（dict）：page（当前 Page，用于取当前语言分类法）、taxonomy（复数名，默认 "tags"）、minFont、maxFont、amount。
+*/ -}}
+{{- $pg := .page -}}
+{{- $plural := .taxonomy | default "tags" -}}
+{{- $minFont := int (.minFont | default 12) -}}
+{{- $maxFont := int (.maxFont | default 30) -}}
+{{- $amount := int (.amount | default 300) -}}
+{{- $tax := index $pg.Site.Taxonomies $plural | default dict -}}
+{{- $list := slice -}}
+{{- $minCount := 0 -}}
+{{- $maxCount := 0 -}}
+{{- range $name, $items := $tax -}}
+  {{- $count := len $items -}}
+  {{- if gt $count 0 -}}
+    {{- if or (eq $minCount 0) (lt $count $minCount) }}{{ $minCount = $count }}{{ end -}}
+    {{- if gt $count $maxCount }}{{ $maxCount = $count }}{{ end -}}
+    {{- with $pg.Site.GetPage (printf "/%s/%s" $plural $name) -}}
+      {{- $list = $list | append (dict "title" .LinkTitle "url" .RelPermalink "count" $count) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $sorted := first $amount (sort $list "count" "desc") -}}
+{{- range $i, $item := $sorted -}}
+  {{- $size := $minFont -}}
+  {{- if and (gt $maxCount $minCount) (gt $maxFont $minFont) -}}
+    {{- $size = add $minFont (int (div (mul (sub $item.count $minCount) (sub $maxFont $minFont)) (sub $maxCount $minCount))) -}}
+  {{- end -}}
+  {{- if $i }} {{ end -}}
+  <a href="{{ $item.url }}" style="font-size: {{ $size }}px;">{{ $item.title }}</a>
+{{- end -}}

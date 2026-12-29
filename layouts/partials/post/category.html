@@ -1,0 +1,11 @@
+{{- /* 文章分类（对应 _partial/post/category.ejs），链接类名 category-link 保留以命中原版下划线样式。 */ -}}
+{{- $cats := .GetTerms "categories" -}}
+{{- if gt (len $cats) 0 -}}
+<div class="article-category">
+  {{ partial "icon.html" (dict "name" "archive") }}
+  {{- range $i, $c := $cats -}}
+    {{- if $i }} › {{ end -}}
+    <a class="category-link" href="{{ $c.RelPermalink }}">{{ $c.LinkTitle }}</a>
+  {{- end -}}
+</div>
+{{- end -}}

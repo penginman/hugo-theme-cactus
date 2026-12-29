@@ -1,0 +1,13 @@
+{{- /* 404 页（对应 404.ejs）。参数由 Hugo 404 渲染上下文提供。 */ -}}
+{{- define "main" -}}
+{{- $e404 := site.Params.error_404 | default dict -}}
+<article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+  {{- partial "post/gallery.html" . -}}
+  <div class="content" itemprop="articleBody">
+    {{- if and (ne $e404.enabled false) $e404.title $e404.description -}}
+      <h1>{{ $e404.title }}</h1>
+      <p>{{ $e404.description }}</p>
+    {{- end -}}
+  </div>
+</article>
+{{- end -}}

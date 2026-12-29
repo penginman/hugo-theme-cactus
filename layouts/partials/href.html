@@ -1,0 +1,9 @@
+{{- /*
+  将站点内路径（含以 / 开头的根路径）转换为带 baseURL 子路径前缀的相对 URL；外链、mailto、锚点原样保留。
+  参数：URL 字符串。
+*/ -}}
+{{- $u := . | default "" -}}
+{{- if or (hasPrefix $u "http://") (hasPrefix $u "https://") (hasPrefix $u "mailto:") (hasPrefix $u "tel:") (hasPrefix $u "#") -}}
+  {{- return $u -}}
+{{- end -}}
+{{- return ($u | strings.TrimPrefix "/" | relURL) -}}

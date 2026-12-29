@@ -1,0 +1,24 @@
+# Cactus i18n（译自 Hexo Cactus 官方 languages 文件）
+comments.no_js: Si us plau, activa JavaScript per poder veure el contingut.
+footer.copyright: Copyright
+index.articles: Articles
+index.enum_and: i
+index.enum_comma: ','
+index.find_me_on: Trobem a
+index.projects: Projectes
+nav.about: Qui som
+nav.articles: Articles
+nav.home: Inici
+nav.projects: Projectes
+nav.search: Buscar
+pagination.page: Pàgina %d de %d
+post.desktop.back_to_top: Adalt
+post.desktop.next: Post Següent
+post.desktop.previous: Post Anterior
+post.desktop.share: Compartir Post
+post.mobile.back_to_top: Cap amunt
+post.mobile.menu: Menú
+post.mobile.share: Compartir
+post.mobile.toc: TOC
+search.no_results: No s'han trobat resultats.
+search.search: Buscar...

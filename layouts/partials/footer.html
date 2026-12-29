@@ -1,0 +1,24 @@
+{{- /* 页脚：版权年份区间 + 作者/站点名 + 导航链接（与顶栏共用 nav_items 解析）。 */ -}}
+{{- $p := site.Params -}}
+{{- $cr := $p.copyright | default dict -}}
+{{- $endYear := $cr.end_year | default now.Year -}}
+{{- $startYear := $cr.start_year | default now.Year -}}
+{{- $yearText := printf "%d" $endYear -}}
+{{- if lt $startYear $endYear }}{{ $yearText = printf "%d-%d" $startYear $endYear }}{{ end -}}
+<footer id="footer">
+  <div class="footer-left">
+    {{ i18n "footer.copyright" }} &copy;
+    {{ $yearText }}
+    {{ $p.author | default .Site.Title }}
+  </div>
+  <div class="footer-right">
+    <nav>
+      <ul>
+        {{- $navItems := partial "nav_items.html" . -}}
+        {{- range $navItems -}}
+          <li><a href="{{ .url }}">{{ .label }}</a></li>
+        {{- end -}}
+      </ul>
+    </nav>
+  </div>
+</footer>

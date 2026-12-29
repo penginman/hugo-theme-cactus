@@ -1,0 +1,42 @@
+# Cactus i18n（译自 Hexo Cactus 官方 languages 文件）
+comments.no_js: Please enable JavaScript to view the comments.
+counter.archive_posts.one: ''
+counter.archive_posts.other: ''
+counter.archive_posts.zero: No posts.
+counter.categories.one: ''
+counter.categories.other: ''
+counter.categories.zero: No categories
+counter.tag_cloud.one: ''
+counter.tag_cloud.other: ''
+counter.tag_cloud.zero: No tags
+footer.copyright: Copyright
+icons.menu: Menu
+icons.top: Top
+index.articles: Writing
+index.enum_and: and
+index.enum_comma: ','
+index.find_me_on: Find me on
+index.most_recent: Most recent
+index.projects: Projects
+index.topics: Topics
+nav.about: About
+nav.articles: Writing
+nav.category: Category
+nav.home: Home
+nav.projects: Projects
+nav.search: Search
+nav.tag: Tag
+pagination.page: Page %d of %d
+post.desktop.back_to_top: Back to top
+post.desktop.next: Next post
+post.desktop.previous: Previous post
+post.desktop.share: Share post
+post.mobile.back_to_top: Top
+post.mobile.menu: Menu
+post.mobile.share: Share
+post.mobile.toc: TOC
+search.no_results: No results found.
+search.search: Search...
+tag_cloud.zero: No tags
+tooltip.copied: Copied!
+tooltip.copy_tip: Copy to clipboard!

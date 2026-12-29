@@ -1,0 +1,25 @@
+{{- /*
+  归档/标签/分类词条列表版式（对应 archive.ejs）：按年份倒序插入 <li class="post-year"><h2>YYYY</h2></li>。
+  参数（dict）：page（当前 Page，提供 Paginator 与分页上下文）、pages（待分页的 Page slice）、sortUpdated（bool）。
+*/ -}}
+{{- $pg := .page -}}
+{{- $sortUpdated := .sortUpdated -}}
+{{- $sorted := sort .pages "Date" "desc" -}}
+{{- if $sortUpdated }}{{ $sorted = sort .pages "Lastmod" "desc" }}{{ end -}}
+{{- $pager := $pg.Paginate $sorted -}}
+<div id="archive">
+  <ul class="post-list">
+    {{- $year := "" -}}
+    {{- range $p := $pager.Pages -}}
+      {{- $d := $p.Date -}}
+      {{- if $sortUpdated }}{{ $d = $p.Lastmod }}{{ end -}}
+      {{- $itemYear := $d.Format "2006" -}}
+      {{- if ne $year $itemYear -}}
+        {{- $year = $itemYear -}}
+        <li class="post-year"><h2>{{ $year }}</h2></li>
+      {{- end -}}
+      {{- partial "post/item.html" (dict "page" $p "sortUpdated" $sortUpdated) -}}
+    {{- end -}}
+  </ul>
+  {{- partial "pagination.html" $pg -}}
+</div>

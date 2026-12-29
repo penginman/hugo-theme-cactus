@@ -1,0 +1,37 @@
+/* 代码高亮主题：zenburn（源自 Hexo Cactus _highlight/zenburn.styl，1:1 映射到 Hugo Chroma 类名） */
+.highlight .k, .highlight .kd, .highlight .kg, .highlight .kp, .highlight .kr, .highlight .nt {
+  color: #e3ceab;
+}
+.highlight .template-tag {
+  color: #dcdcdc;
+}
+.highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo, .highlight .il {
+  color: #8cd0d3;
+}
+.highlight .nv, .highlight .na {
+  color: #efdcbc;
+}
+.highlight .kc, .highlight .ld {
+  color: #efefaf;
+}
+.highlight .no {
+  color: #8f8f8f;
+}
+.highlight .nf, .highlight .na, .highlight .nt, .highlight .nn, .highlight .nc, .highlight .ms, .highlight .kt {
+  color: #efef8f;
+}
+.highlight .no, .highlight .w, .highlight .sx {
+  color: #dca3a3;
+}
+.highlight .gd, .highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .sh, .highlight .ss, .highlight .nb, .highlight .bp {
+  color: #cc9393;
+}
+.highlight .gi, .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cp {
+  color: #7f9f7f;
+}
+.highlight .em {
+  font-style: italic;
+}
+.highlight .strong {
+  font-weight: bold;
+}

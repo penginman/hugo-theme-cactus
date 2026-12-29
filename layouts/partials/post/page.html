@@ -1,0 +1,53 @@
+{{- /*
+  普通页版式（对应 page.ejs）：按 type/search 参数分流为搜索框、标签云、分类列表或普通 Markdown 内容。
+  参数：Page 上下文（非博文 Kind == "page"）。
+*/ -}}
+{{- $pageType := lower (.Type | default "") -}}
+<article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+  {{- partial "post/gallery.html" . -}}
+  <div class="content" itemprop="articleBody">
+    {{- if or (eq $pageType "search") (eq .Params.search true) -}}
+      {{- partial "search.html" . -}}
+    {{- else if eq $pageType "tags" -}}
+      {{- $tagTax := index .Site.Taxonomies "tags" | default dict -}}
+      {{- $visible := 0 -}}
+      {{- range $name, $items := $tagTax }}{{ if gt (len $items) 0 }}{{ $visible = add $visible 1 }}{{ end }}{{ end -}}
+      <div id="tag-cloud">
+        <div class="tag-cloud-title">{{ i18n "index.topics" }} ({{ $visible }})</div>
+        <div class="tag-cloud-tags">
+          {{- if gt $visible 0 -}}
+            {{- partial "tag_cloud_links.html" (dict "page" . "taxonomy" "tags" "minFont" 12 "maxFont" 30 "amount" 300) -}}
+          {{- else -}}
+            {{ i18n "counter.tag_cloud.zero" }}
+          {{- end -}}
+        </div>
+      </div>
+    {{- else if eq $pageType "categories" -}}
+      {{- $catTax := index .Site.Taxonomies "categories" | default dict -}}
+      {{- $catList := slice -}}
+      {{- range $name, $items := $catTax -}}
+        {{- if gt (len $items) 0 -}}
+          {{- with $.Site.GetPage (printf "/categories/%s" $name) -}}
+            {{- $catList = $catList | append (dict "title" .LinkTitle "url" .RelPermalink "count" (len $items)) -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+      <div id="categories">
+        <div class="category-list-title">{{ i18n "nav.category" }} ({{ len $catList }})</div>
+        <div class="category-list">
+          {{- if gt (len $catList) 0 -}}
+            <ul class="category-list">
+              {{- range sort $catList "title" "asc" -}}
+                <li class="category-list-item">
+                  <a class="category-list-link" href="{{ .url }}">{{ .title }}</a><span class="category-list-count">{{ .count }}</span>
+                </li>
+              {{- end -}}
+            </ul>
+          {{- end -}}
+        </div>
+      </div>
+    {{- else -}}
+      {{ .Content }}
+    {{- end -}}
+  </div>
+</article>

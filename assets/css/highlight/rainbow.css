@@ -1,0 +1,38 @@
+/* 代码高亮主题：rainbow（源自 Hexo Cactus _highlight/rainbow.styl，1:1 映射到 Hugo Chroma 类名） */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs {
+  color: #969896;
+  font-style: italic;
+}
+.highlight .k, .highlight .kd, .highlight .kg, .highlight .kp, .highlight .kr, .highlight .nt, .highlight .kc, .highlight .ld, .highlight .kt, .highlight .gi {
+  color: #c9c;
+}
+.highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo, .highlight .il, .highlight .na {
+  color: #f99157;
+}
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .sh, .highlight .ss, .highlight .cs, .highlight .cp, .highlight .sr {
+  color: #8abeb7;
+}
+.highlight .nf, .highlight .na, .highlight .nt, .highlight .ms, .highlight .nb {
+  color: #b5bd68;
+}
+.highlight .nv, .highlight .nn, .highlight .class .nf {
+  color: #fc6;
+}
+.highlight .ms, .highlight .na, .highlight .nt, .highlight .strong {
+  font-weight: bold;
+}
+.highlight .no, .highlight .w, .highlight .cp, .highlight .sx {
+  color: #f99157;
+}
+.highlight .gd {
+  color: #dc322f;
+}
+.highlight .m {
+  background: #eee8d5;
+}
+.highlight .na {
+  color: #81a2be;
+}
+.highlight .em {
+  font-style: italic;
+}

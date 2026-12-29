@@ -1,0 +1,236 @@
+# ============================================================================
+# Hugo Cactus 示例站点配置（开箱即跑：在 exampleSite 目录执行 hugo server 即可）
+# 所有示例外链与邮箱均为 example.com 假地址，请替换为自己的真实信息。
+# ============================================================================
+
+baseURL = "https://example.com/"          # 生产域名；部署在子路径时写成 https://example.com/blog/ 并保留末尾斜杠
+theme = "hugo-theme-cactus"               # 主题目录名（themesDir = "../.." 指向父目录中的 hugo-theme-cactus）
+themesDir = "../.."
+defaultContentLanguage = "zh-CN"          # 默认语言（中文）
+defaultContentLanguageInSubdir = false    # 默认语言内容直接放在根路径 /，英文放在 /en/
+timeZone = "Asia/Shanghai"
+
+# paginate 分页大小（首页 show_all_posts=true 与归档页分页共用）
+[pagination]
+  pagerSize = 10
+
+# 示例站用 content/tags.md、content/categories.md 提供 Cactus 原版标签云/分类页，
+# 禁用 Hugo 默认的 taxonomy 索引页可避免与 /tags/、/categories/ 路径冲突（不影响 /tags/<标签>/ 词条页）。
+disableKinds = ["taxonomy"]
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+# ----------------------------------------------------------------------------
+# 构建与高亮必需配置（Hugo 只自动合并主题 hugo.toml 的 [params]，因此以下段落在站点配置中显式声明）
+# ----------------------------------------------------------------------------
+[outputs]
+  home = ["HTML", "RSS", "SEARCHINDEX"]
+
+[mediaTypes]
+  [mediaTypes."application/vnd.cactus.search+json"]
+    suffixes = ["json"]
+
+[outputFormats]
+  [outputFormats.SEARCHINDEX]
+    mediaType = "application/vnd.cactus.search+json"
+    baseName = "searchindex"
+    isPlainText = true
+    notAlternative = true
+
+[markup]
+  [markup.tableOfContents]
+    startLevel = 1
+    endLevel = 4
+  [markup.highlight]
+    codeFences = true
+    lineNumbers = false
+    lineNumbersInTable = true
+    noClasses = false
+    style = "monokai"
+    tabWidth = 4
+    wrapperClass = "highlight"
+  [markup.goldmark.renderer]
+    unsafe = true   # 兼容从 Hexo 迁移来的含原生 HTML 的旧文章
+
+# ----------------------------------------------------------------------------
+# 主题参数（对应 Hexo Cactus 的 theme_config / _config.yml）
+# ----------------------------------------------------------------------------
+[params]
+  author = "Cactus 园丁"
+  colorscheme = "dark"          # 配色：dark / light / classic / white；也支持站点自定义 palettes/<name>.css
+  direction = "ltr"             # 方向：ltr 或 rtl（rtl 自动加载 Vazir 字体与 rtl.css）
+  page_width = 48               # 页面最大宽度（rem）
+  highlight = ""                # 代码高亮主题（20 个内置配色之一，留空则随配色自动选择：dark→rainbow 等）
+  projects_url = "https://github.com/example" # 首页 Projects 标题链接指向的项目总览地址
+  tags_overview = true          # 首页 #writing 是否显示标签云与“最新发布”小标题
+  rss = true                    # true 使用站点 RSS；也可填自定义 RSS 路径字符串；false 不输出 RSS link
+  search = true
+  date_format = "Jan 2, 2006"   # 日期格式（Go layout；兼容 YYYY-MM-DD 写法）
+
+  # 原版 Hexo nav 配置兜底示例（使用 [[languages.<lang>.menus.main]] 时优先用 Hugo 菜单）：
+  # [params.nav]
+  #   home = "/"
+  #   about = "/about/"
+  #   articles = "/archives/"
+  #   projects = "https://github.com/example"
+
+  # 社交链接：icon 支持精灵内 45+ 图标名（github/mastodon/rss 等）、mail（信封）、或站点 assets/icons/<icon>.svg 自定义图标
+  [[params.social_links]]
+    icon = "github"
+    link = "https://github.com/example"
+  [[params.social_links]]
+    icon = "twitter"
+    link = "https://twitter.com/example"
+  [[params.social_links]]
+    icon = "facebook"
+    label = "facebook.com/example"
+    link = "https://facebook.com/example"
+  [[params.social_links]]
+    icon = "mail"
+    label = "cactus@example.com"
+    link = "mailto:cactus@example.com"
+  [[params.social_links]]
+    icon = "mastodon"
+    label = "mastodon.social"
+    link = "https://mastodon.social/@example"
+
+  [params.posts_overview]       # 首页文章列表：show_all_posts=true 时分页显示全部文章
+    show_all_posts = false
+    post_count = 6
+    sort_updated = false        # true 按 lastmod 排序与显示日期
+
+  [params.archive]
+    sort_updated = false        # 归档页按更新日期分组排序
+
+  [params.post]
+    show_updated = true         # 文章页在发布日期后显示 (Updated: ...)（仅当 lastmod 与 date 不同）
+
+  [params.copyright]
+    start_year = 2016
+    end_year = 0                # 0 表示自动取当前年份
+
+  [params.error_404]
+    enabled = true
+    title = "404 Page Not Found"
+    description = "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable."
+
+  [params.logo]
+    enabled = true
+    width = 50
+    height = 50
+    url = "/images/logo.png"
+    gravatar = false            # true 时改用 gravatar.email / gravatar.hash 头像作为 Logo
+    grayout = true              # true 时 Logo 平时灰度、悬停恢复彩色（body 带 logo-grayout 类）
+
+  [params.favicon]
+    [params.favicon.desktop]
+      url = "/images/favicon.ico"
+      gravatar = false
+    [params.favicon.android]
+      url = "/images/favicon-192x192.png"
+      gravatar = false
+    [params.favicon.apple]
+      url = "/images/apple-touch-icon.png"
+      gravatar = false
+
+  [params.gravatar]
+    email = ""                  # 示例：cactus@example.com（主题只对 md5 哈希发请求）
+    hash = ""
+
+  [params.open_graph]
+    fb_app_id = ""
+    fb_admins = ""
+    twitter_id = "cactus_demo"
+
+  # 第三方插件（默认全部关闭，保证离线零外部请求；启用时均为 async/defer）
+  [params.mathjax]
+    enabled = false             # true 时默认在所有博文/页面加载 MathJax v3；单篇 front matter 可写 math = false 关闭
+  [params.disqus]
+    enabled = false
+    shortname = ""
+  [params.utterances]
+    enabled = false
+    repo = ""                   # 例如 "owner/repo"
+    issue_term = "pathname"
+    label = "Comment"
+    theme = "github-dark"
+  [params.google_analytics]
+    enabled = false
+    id = ""                     # 例如 "G-XXXXXXXXXX"
+  [params.baidu_analytics]
+    enabled = false
+    id = ""
+  [params.cloudflare_analytics]
+    enabled = false
+    id = ""
+  [params.umami_analytics]
+    enabled = false
+    id = ""
+    host = ""                   # 例如 "https://analytics.example.com"
+    script_name = "umami.js"
+
+# ----------------------------------------------------------------------------
+# 中文（默认语言）
+# ----------------------------------------------------------------------------
+[languages.zh-CN]
+  label = "简体中文"
+  title = "Cactus 主题演示"
+  description = "在喧嚣的世界里留一片安静的绿洲。**Hexo Cactus 3.0.0** 的原汁原味 Hugo 移植：纯 CSS、零前端框架、原生 Go template。"
+  [languages.zh-CN.params]
+    author = "Cactus 园丁"
+    description = "在喧嚣的世界里留一片安静的绿洲。**Hexo Cactus 3.0.0** 的原汁原味 Hugo 移植：纯 CSS、零前端框架、原生 Go template。"
+
+[[languages.zh-CN.menus.main]]
+  identifier = "home"
+  name = "首页"
+  url = "/"
+  weight = 10
+[[languages.zh-CN.menus.main]]
+  identifier = "about"
+  name = "关于"
+  url = "/about/"
+  weight = 20
+[[languages.zh-CN.menus.main]]
+  identifier = "articles"
+  name = "归档"
+  url = "/archives/"
+  weight = 30
+[[languages.zh-CN.menus.main]]
+  identifier = "projects"
+  name = "项目"
+  url = "https://github.com/example"
+  weight = 40
+
+# ----------------------------------------------------------------------------
+# 英文语言（使用 content/**/*.en.md 文件后缀，URL 自动带 /en/ 前缀）
+# ----------------------------------------------------------------------------
+[languages.en]
+  label = "English"
+  title = "Cactus Hugo Theme"
+  description = "A quiet, minimal place on the web. **Cactus 3.0.0** faithfully ported to Hugo — pure CSS, zero JS frameworks, native Go templates."
+  [languages.en.params]
+    author = "Cactus Gardener"
+    description = "A quiet, minimal place on the web. **Cactus 3.0.0** faithfully ported to Hugo — pure CSS, zero JS frameworks, native Go templates."
+
+[[languages.en.menus.main]]
+  identifier = "home"
+  name = "Home"
+  url = "/"
+  weight = 10
+[[languages.en.menus.main]]
+  identifier = "about"
+  name = "About"
+  url = "/en/about/"
+  weight = 20
+[[languages.en.menus.main]]
+  identifier = "articles"
+  name = "Writing"
+  url = "/en/archives/"
+  weight = 30
+[[languages.en.menus.main]]
+  identifier = "projects"
+  name = "Projects"
+  url = "https://github.com/example"
+  weight = 40
