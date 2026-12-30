@@ -17,7 +17,7 @@ Pure CSS + Hugo Go templates + zero-dependency vanilla JavaScript. No Node.js bu
 - **Local search, zero plugins**: Hugo custom output format emits `searchindex.json`; a small vanilla-JS search builds results safely with `textContent`.
 - **Posts experience**: Hugo `.TableOfContents` on desktop and mobile, one-click code copy (strips line numbers), 11 share targets, and an equal-height photo gallery (`photos` front matter).
 - **45 inline SVG icons**: Font Awesome Free 6.x paths plus Simple Icons douban. Zero icon font files or icon CSS requests. Site-level `assets/icons/<name>.svg` overrides or extends them.
-- **Optional integrations (all off by default)**: lazy-loaded Disqus & Utterances comments, Google Analytics, Baidu Analytics, Cloudflare Web Analytics, Umami, and MathJax v3. Built-in Open Graph, Twitter Cards, canonical URLs, RSS, and a custom 404 page.
+- **Optional integrations (all off by default)**: lazy-loaded Disqus, Utterances & Twikoo comments, Google Analytics, Baidu Analytics, Cloudflare Web Analytics, Umami, and MathJax v3. Built-in Open Graph, Twitter Cards, canonical URLs, RSS, and a custom 404 page.
 - **Fast builds & delivery**: Hugo Pipes `Concat` → `Minify` → `Fingerprint` for CSS and JS (with SRI `integrity`), cached partials, server-side Chroma highlighting, and RTL auto-detection for `ar`, `fa`, `he`, and `ur`.
 
 ## Requirements
@@ -266,6 +266,7 @@ Unless noted otherwise, all keys go under `[params]` in your site's `hugo.toml`.
 | `mathjax.enabled` | `params.mathjax.enabled` (+ `src`) | `false` | Loads MathJax v3 (`tex-chtml.js`) asynchronously; `src` overrides CDN URL. Pages still respect front matter `math` |
 | `disqus.{enabled,shortname}` | `params.disqus.{enabled,shortname}` | `false` | Lazy-loads Disqus into `#disqus_thread` when scrolled into view |
 | `utterances.*` | `params.utterances.{enabled,repo,issue_term,label,theme}` | `false` (`issue_term = "pathname"`, `theme = "github-dark"`) | Lazy-loads Utterances; `repo` must be `"owner/repo"` |
+| `twikoo.*` | `params.twikoo.{enabled,envId,lang}` | `false` (`lang = "zh-CN"`) | Lazy-loads Twikoo (self-hosted comments); `envId` is the Tencent Cloud envId or a full Vercel URL |
 | `google_analytics.{enabled,id}` | `params.google_analytics.{enabled,id}` | `false` | Loads `gtag.js` asynchronously (e.g. `id = "G-XXXXXXXXXX"`) |
 | `baidu_analytics.{enabled,id}` | `params.baidu_analytics.{enabled,id}` | `false` | Loads Baidu `hm.js` asynchronously |
 | `cloudflare_analytics.{enabled,id}` | `params.cloudflare_analytics.{enabled,id}` | `false` | Loads `beacon.min.js` deferred with `data-cf-beacon` token |
@@ -379,7 +380,7 @@ math = false
 | `author` | string | Overrides `params.author` in the post header byline. |
 | `link` | string | External-link post: the post's title in lists points directly to this URL with `target="_blank" rel="noopener"`. |
 | `photos` | list | Gallery above the post body (`.article-gallery`). Items can be strings (`"/images/a.jpg"`) or maps (`{src = "/images/a.jpg", width = 1200, height = 800}`). |
-| `comments` | bool | Defaults to `true`. Set `comments = false` to disable Disqus/Utterances on that specific page. |
+| `comments` | bool | Defaults to `true`. Set `comments = false` to disable Disqus/Utterances/Twikoo on that specific page. |
 | `math` | bool | When `params.mathjax.enabled = true`, defaults to loading MathJax; set `math = false` to skip MathJax on that page. (MathJax only loads when `params.mathjax.enabled = true`.) |
 | `meta` | list of strings or maps | Custom `<meta>` tags in `<head>`. String example: `'name="robots";content="index,follow"'`. Map example: `{name = "robots", content = "index,follow"}` or `{property = "og:locale", content = "en_US"}`. Only `name`/`property`/`http-equiv` + `content` are emitted, HTML-escaped. |
 | `images` / `thumbnail` / `banner` | list / string | Social preview image for Open Graph / Twitter Cards (`thumbnail` or `banner` first, else first of `images`). |
@@ -473,7 +474,7 @@ Absolute timings vary with CPU and disk; asset byte sizes depend only on the bun
 
 - **Goldmark built-ins only**: Hugo's default Markdown engine is Goldmark. It does **not** natively render **Mermaid** diagrams, **MDX** (JSX components in Markdown), **Admonitions/Callouts** (`:::note` or `> [!NOTE]` GitHub alerts), Obsidian `[[wiki links]]`, or `==highlights==`. Use Hugo shortcodes, custom render hooks, or native HTML (with `[markup.goldmark.renderer] unsafe = true`) for those features.
 - **No client-side highlight.js**: code highlighting happens at build time via Chroma. Make sure `noClasses = false` is set in your site config or code blocks will render uncolored.
-- **No built-in comment system**: comments require an external provider (Disqus or Utterances) configured in `[params]`.
+- **No built-in comment system**: comments require an external provider (Disqus, Utterances, or Twikoo) configured in `[params]`.
 
 ### FAQ
 
@@ -494,7 +495,7 @@ When `defaultContentLanguage = "zh-CN"` is set without an explicit `[languages.z
 Set `params.direction = "rtl"` (applies `rtl` body class, `dir="rtl"`, and Vazir fonts/RTL CSS). Sites whose language is `ar`, `fa`, `he`, or `ur` enable RTL automatically. To switch interface language, change `defaultContentLanguage` and declare `[languages.<lang>]` using one of the 18 `i18n/` codes.
 
 **Q: Do analytics, comments, or MathJax make external requests on page load by default?**
-No. All of them are `enabled = false` by default, so a default site makes zero third-party requests. When enabled, scripts load with `async`/`defer`, and Disqus/Utterances load lazily only when scrolled near the viewport.
+No. All of them are `enabled = false` by default, so a default site makes zero third-party requests. When enabled, scripts load with `async`/`defer`, and Disqus/Utterances/Twikoo load lazily only when scrolled near the viewport.
 
 **Q: Does Hugo Modules installation work without Go installed?**
 Not directly — `hugo mod init` and `hugo mod get` shell out to `go`. Either install Go on the machine that fetches modules (or run `hugo mod vendor` once and commit `_vendor`), or install via Method 2 (`git clone` into `themes/`) / Method 3 (ZIP). Building a site that already has the theme in `themes/` or `_vendor` needs no Go, Node, npm, or Python.
