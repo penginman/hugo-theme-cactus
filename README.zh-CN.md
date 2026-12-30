@@ -29,7 +29,7 @@
 
 ## 安装
 
-> **仓库地址占位说明：** 下文所有 `github.com/<OWNER>/<REPO>`（即 `<OWNER>/<REPO>`）均为占位符。仓库正式建仓后，请把 `<OWNER>/<REPO>` 替换为真实的 GitHub 用户名/组织名与仓库名。若把主题目录克隆为 `themes/cactus`，记得把站点配置里的 `theme` 改成 `"cactus"`。
+> **仓库地址占位说明：** 下文所有 `github.com/penginman/hugo-theme-cactus`（即 `penginman/hugo-theme-cactus`）均为占位符。仓库正式建仓后，请把 `penginman/hugo-theme-cactus` 替换为真实的 GitHub 用户名/组织名与仓库名。若把主题目录克隆为 `themes/cactus`，记得把站点配置里的 `theme` 改成 `"cactus"`。
 
 ### 方式一：Hugo Modules（适合已使用 Hugo Modules 的站点）
 
@@ -39,7 +39,7 @@
 # 仅当站点还没有 go.mod 时执行一次：
 hugo mod init github.com/your-username/your-site
 
-hugo mod get -u github.com/<OWNER>/<REPO>
+hugo mod get -u github.com/penginman/hugo-theme-cactus
 ```
 
 在站点 `hugo.toml` 中加入模块导入（使用模块时**不要**再写 `theme = …`，`module.imports` 会替代它）：
@@ -47,7 +47,7 @@ hugo mod get -u github.com/<OWNER>/<REPO>
 ```toml
 [module]
   [[module.imports]]
-    path = "github.com/<OWNER>/<REPO>"
+    path = "github.com/penginman/hugo-theme-cactus"
 ```
 
 可选：把主题 vendor 到本地 `_vendor` 目录并提交，之后构建不再访问网络也不需要 Go：
@@ -61,14 +61,14 @@ hugo mod vendor
 在你的 Hugo 站点根目录执行：
 
 ```bash
-git clone https://github.com/<OWNER>/<REPO>.git themes/hugo-theme-cactus
+git clone https://github.com/penginman/hugo-theme-cactus.git themes/hugo-theme-cactus
 ```
 
 然后在站点 `hugo.toml` 中设置 `theme = "hugo-theme-cactus"`（完整配置见下方「快速开始」）。以后升级只需运行 `git -C themes/hugo-theme-cactus pull`。
 
 ### 方式三：手动下载 Release 或 ZIP
 
-1. 从 `https://github.com/<OWNER>/<REPO>` 下载 Release 压缩包或仓库 ZIP（Code → Download ZIP）。
+1. 从 `https://github.com/penginman/hugo-theme-cactus` 下载 Release 压缩包或仓库 ZIP（Code → Download ZIP）。
 2. 解压后将主题文件夹移动到站点的 `themes/hugo-theme-cactus` 目录，确保存在 `themes/hugo-theme-cactus/theme.toml`。
 3. 在站点 `hugo.toml` 中设置 `theme = "hugo-theme-cactus"`。
 
@@ -79,7 +79,7 @@ git clone https://github.com/<OWNER>/<REPO>.git themes/hugo-theme-cactus
 克隆或解压本仓库，并确保主题文件夹名为 `hugo-theme-cactus`（示例站 `hugo.toml` 写了 `themesDir = "../.."` 与 `theme = "hugo-theme-cactus"`，即约定目录结构为 `<父目录>/hugo-theme-cactus/exampleSite`）：
 
 ```bash
-git clone https://github.com/<OWNER>/<REPO>.git hugo-theme-cactus
+git clone https://github.com/penginman/hugo-theme-cactus.git hugo-theme-cactus
 cd hugo-theme-cactus
 hugo -s exampleSite server -D
 ```
@@ -300,7 +300,7 @@ Map 写法（优先按 `home`、`about`、`articles`、`projects`、`search` 顺
   home = "/"
   about = "/about/"
   articles = "/archives/"
-  projects = "https://github.com/<OWNER>/<REPO>"
+  projects = "https://github.com/penginman/hugo-theme-cactus"
 ```
 
 或列表写法（支持 `identifier`/`name`/`label` 与 `url`/`link`）：
@@ -492,7 +492,7 @@ Cactus 支持部署在子路径下，例如 `https://example.com/blog/`：
 不能直接用 `hugo mod get`（它会调用 `go` 命令）。你可以任选其一：在拉取模块的机器上装 Go；先在有 Go 的机器上执行 `hugo mod vendor` 并把 `_vendor` 一起部署/提交；或者直接改用方式二（`git clone` 到 `themes/`）或方式三（下载 ZIP）。只要主题已在 `themes/` 或 `_vendor` 中，构建站点完全不需要 Go、Node、npm 或 Python。
 
 **Q：遇到问题去哪反馈？**
-到 GitHub 仓库提 Issue（`https://github.com/<OWNER>/<REPO>/issues`，建仓后将 `<OWNER>/<REPO>` 替换为真实路径）。附上 `hugo version` 输出、安装方式和最小可复现配置。
+到 GitHub 仓库提 Issue（`https://github.com/penginman/hugo-theme-cactus/issues`，建仓后将 `penginman/hugo-theme-cactus` 替换为真实路径）。附上 `hugo version` 输出、安装方式和最小可复现配置。
 
 ## 贡献与许可致谢
 

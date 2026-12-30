@@ -29,7 +29,7 @@ Pure CSS + Hugo Go templates + zero-dependency vanilla JavaScript. No Node.js bu
 
 ## Installation
 
-> **Repo URL placeholder:** the examples below use `github.com/<OWNER>/<REPO>` (`<OWNER>/<REPO>`). Replace `<OWNER>/<REPO>` with the actual GitHub owner and repository name once the repository is published. If you clone into `themes/cactus` instead of `themes/hugo-theme-cactus`, set `theme = "cactus"` in your site config accordingly.
+> **Repo URL placeholder:** the examples below use `github.com/penginman/hugo-theme-cactus` (`penginman/hugo-theme-cactus`). Replace `penginman/hugo-theme-cactus` with the actual GitHub owner and repository name once the repository is published. If you clone into `themes/cactus` instead of `themes/hugo-theme-cactus`, set `theme = "cactus"` in your site config accordingly.
 
 ### Method 1: Hugo Modules (recommended for Hugo Modules sites)
 
@@ -39,7 +39,7 @@ Run inside your Hugo site's root directory (requires Go and git on that machine)
 # Only needed once if your site does not already have go.mod:
 hugo mod init github.com/your-username/your-site
 
-hugo mod get -u github.com/<OWNER>/<REPO>
+hugo mod get -u github.com/penginman/hugo-theme-cactus
 ```
 
 Add the module import to your site's `hugo.toml` (do **not** set `theme = …` at the same time — `module.imports` replaces `theme`):
@@ -47,7 +47,7 @@ Add the module import to your site's `hugo.toml` (do **not** set `theme = …` a
 ```toml
 [module]
   [[module.imports]]
-    path = "github.com/<OWNER>/<REPO>"
+    path = "github.com/penginman/hugo-theme-cactus"
 ```
 
 Optional: vendor the theme into `_vendor` so future builds do not need Go or network access:
@@ -61,14 +61,14 @@ hugo mod vendor
 From your Hugo site's root directory:
 
 ```bash
-git clone https://github.com/<OWNER>/<REPO>.git themes/hugo-theme-cactus
+git clone https://github.com/penginman/hugo-theme-cactus.git themes/hugo-theme-cactus
 ```
 
 Then set `theme = "hugo-theme-cactus"` in your site's `hugo.toml` (see Quick Start below). To update later: `git -C themes/hugo-theme-cactus pull`.
 
 ### Method 3: Download release or ZIP manually
 
-1. Download a release archive or the repository ZIP from `https://github.com/<OWNER>/<REPO>` (or your fork's Code → Download ZIP).
+1. Download a release archive or the repository ZIP from `https://github.com/penginman/hugo-theme-cactus` (or your fork's Code → Download ZIP).
 2. Unzip it and move the extracted folder to `themes/hugo-theme-cactus` inside your Hugo site, so that `themes/hugo-theme-cactus/theme.toml` exists.
 3. Set `theme = "hugo-theme-cactus"` in your site's `hugo.toml`.
 
@@ -79,7 +79,7 @@ Then set `theme = "hugo-theme-cactus"` in your site's `hugo.toml` (see Quick Sta
 Clone or download this repository so the theme folder is named `hugo-theme-cactus` (the example site's `hugo.toml` uses `themesDir = "../.."` and `theme = "hugo-theme-cactus"`, i.e. it expects `<parent-dir>/hugo-theme-cactus/exampleSite`), then run from the repository root:
 
 ```bash
-git clone https://github.com/<OWNER>/<REPO>.git hugo-theme-cactus
+git clone https://github.com/penginman/hugo-theme-cactus.git hugo-theme-cactus
 cd hugo-theme-cactus
 hugo -s exampleSite server -D
 ```
@@ -306,7 +306,7 @@ Map form (key order: `home`, `about`, `articles`, `projects`, `search` first, th
   home = "/"
   about = "/about/"
   articles = "/archives/"
-  projects = "https://github.com/<OWNER>/<REPO>"
+  projects = "https://github.com/penginman/hugo-theme-cactus"
 ```
 
 Or list form (`identifier`/`name`/`label` and `url`/`link` are accepted):
@@ -500,7 +500,7 @@ No. All of them are `enabled = false` by default, so a default site makes zero t
 Not directly — `hugo mod init` and `hugo mod get` shell out to `go`. Either install Go on the machine that fetches modules (or run `hugo mod vendor` once and commit `_vendor`), or install via Method 2 (`git clone` into `themes/`) / Method 3 (ZIP). Building a site that already has the theme in `themes/` or `_vendor` needs no Go, Node, npm, or Python.
 
 **Q: Where can I get help or report a bug?**
-Open an issue on the GitHub repository (`https://github.com/<OWNER>/<REPO>/issues`, replacing `<OWNER>/<REPO>` with the real repository path once published). Include your Hugo version (`hugo version`), installation method, and a minimal reproduction config.
+Open an issue on the GitHub repository (`https://github.com/penginman/hugo-theme-cactus/issues`, replacing `penginman/hugo-theme-cactus` with the real repository path once published). Include your Hugo version (`hugo version`), installation method, and a minimal reproduction config.
 
 ## Contributing & License
 
