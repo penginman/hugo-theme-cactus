@@ -74,6 +74,11 @@
     label = "Comment"
     theme = "github-dark"
 
+  [params.twikoo]
+    enabled = false
+    envId = ""   # 腾讯云环境填 envId；Vercel 自建填完整地址
+    lang = "zh-CN"
+
   [params.google_analytics]
     enabled = false
     id = ""

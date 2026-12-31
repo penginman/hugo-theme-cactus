@@ -20,7 +20,7 @@
   {{- end -}}
   <title>{{ $title }}</title>
 
-  {{- $desc := .Params.description | default .Description -}}
+  {{- $desc := .Description -}}
   {{- if not $desc }}{{ $desc = .Summary | plainify | strings.TrimSpace | truncate 160 }}{{ end -}}
   {{- if not $desc }}{{ $desc = .Site.Params.description }}{{ end -}}
   {{- if $desc }}<meta name="description" content="{{ $desc }}">{{ end -}}

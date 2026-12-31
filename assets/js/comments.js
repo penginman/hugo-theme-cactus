@@ -37,6 +37,25 @@
     box.appendChild(s);
   }
 
+  function loadTwikoo(box) {
+    if (box.getAttribute('data-loaded')) return;
+    var envId = box.getAttribute('data-env-id');
+    if (!envId) return;
+    box.setAttribute('data-loaded', '1');
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/twikoo/dist/twikoo.all.min.js';
+    s.async = true;
+    s.onload = function () {
+      if (!window.twikoo) return;
+      window.twikoo.init({
+        envId: envId, // 腾讯云环境填 envId；Vercel 环境填完整地址
+        el: box, // 容器元素
+        lang: box.getAttribute('data-lang') || 'zh-CN'
+      });
+    };
+    (document.head || document.body).appendChild(s);
+  }
+
   function watch(el, fn) {
     if (typeof window.IntersectionObserver !== 'function') {
       fn(el);
@@ -57,4 +76,6 @@
   if (disqus) watch(disqus, loadDisqus);
   var utterances = document.getElementById('utterances_thread');
   if (utterances) watch(utterances, loadUtterances);
+  var twikoo = document.getElementById('twikoo_container');
+  if (twikoo) watch(twikoo, loadTwikoo);
 })();

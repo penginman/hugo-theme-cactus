@@ -4,7 +4,7 @@
 {{- $p := site.Params -}}
 {{- $og := $p.open_graph | default dict -}}
 {{- $isPost := partial "is_post.html" . -}}
-{{- $desc := .Params.description | default .Description -}}
+{{- $desc := .Description -}}
 {{- if not $desc }}{{ $desc = .Summary | plainify | strings.TrimSpace | truncate 200 }}{{ end -}}
 {{- if not $desc }}{{ $desc = .Site.Params.description }}{{ end -}}
 

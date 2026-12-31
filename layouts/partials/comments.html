@@ -26,4 +26,12 @@
       </div>
     </div>
   {{- end -}}
+  {{- $tw := $p.twikoo | default dict -}}
+  {{- if and $tw.enabled $tw.envId -}}
+    <div class="blog-post-comments">
+      <div id="twikoo_container" data-env-id="{{ $tw.envId }}" data-lang="{{ $tw.lang | default "zh-CN" }}">
+        <noscript>{{ i18n "comments.no_js" }}</noscript>
+      </div>
+    </div>
+  {{- end -}}
 {{- end -}}

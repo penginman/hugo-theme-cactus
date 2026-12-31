@@ -17,7 +17,7 @@
 - **零插件本地搜索 + 顶栏搜索弹层**：Hugo 自定义输出格式生成 `searchindex.json`，原生 JS 用 `textContent` 安全构建结果 DOM。非文章页顶栏右侧与文章页右侧操作栏提供放大镜入口，点击弹出搜索浮层：**输入后按回车或点「搜索」按钮才查询**（第一版静态触发，不做按键实时刷新），按 **Esc**、点关闭按钮或点遮罩可关闭。独立 `/search/` 页（`type = "search"`）仍保留原有实时搜索。
 - **阅读与互动细节**：桌面端与移动端目录（TOC）、一键复制代码（自动剔除行号）、11 个分享平台、基于 `photos` 参数的等高行照片画廊。
 - **48 个内联 SVG 图标**：路径取自 Font Awesome Free 6.x 与 Simple Icons 豆瓣图标，零图标字体请求。在站点 `assets/icons/<名字>.svg` 放同名文件即可覆盖或新增图标。
-- **可选第三方集成（默认全部关闭）**：进入视口才懒加载的 Disqus 与 Utterances 评论、Google Analytics、百度统计、Cloudflare Web Analytics、Umami，以及 MathJax v3。内置 Open Graph、Twitter Card、canonical、RSS `<link>` 与自定义 404 页。
+- **可选第三方集成（默认全部关闭）**：进入视口才懒加载的 Disqus、Utterances 与 Twikoo 评论、Google Analytics、百度统计、Cloudflare Web Analytics、Umami，以及 MathJax v3。内置 Open Graph、Twitter Card、canonical、RSS `<link>` 与自定义 404 页。
 - **构建与加载性能**：CSS 与 JS 经 Hugo Pipes `Concat → Minify → Fingerprint` 合并压缩并带 SRI `integrity` 校验；缓存 partial；构建期 Chroma 高亮；语言为 `ar`/`fa`/`he`/`ur` 或 `direction = "rtl"` 时自动启用 RTL。
 
 ## 运行要求
@@ -266,6 +266,7 @@ hugo server -D
 | `mathjax.enabled` | `params.mathjax.enabled`（另支持 `src`） | `false` | 异步加载 MathJax v3（`tex-chtml.js`）；`src` 可换自定义 CDN；仍受单篇 `math` front matter 控制 |
 | `disqus.*` | `params.disqus.{enabled,shortname}` | `false` | 滚动进入视口时才懒加载 Disqus 到 `#disqus_thread` |
 | `utterances.*` | `params.utterances.{enabled,repo,issue_term,label,theme}` | `false`（`issue_term = "pathname"`，`theme = "github-dark"`） | 懒加载 Utterances，`repo` 格式为 `"owner/repo"` |
+| `twikoo.*` | `params.twikoo.{enabled,envId,lang}` | `false`（`lang = "zh-CN"`） | 懒加载 Twikoo（自建评论服务），`envId` 腾讯云环境填 envId，Vercel 自建填完整地址 |
 | `google_analytics.*` | `params.google_analytics.{enabled,id}` | `false` | `async` 加载 `gtag.js`（例如 `id = "G-XXXXXXXXXX"`） |
 | `baidu_analytics.*` | `params.baidu_analytics.{enabled,id}` | `false` | `async` 加载百度 `hm.js` |
 | `cloudflare_analytics.*` | `params.cloudflare_analytics.{enabled,id}` | `false` | `defer` 加载 `beacon.min.js` 并带 `data-cf-beacon` |
@@ -377,7 +378,7 @@ math = false
 | `author` | 字符串 | 覆盖 `params.author`，作为本文顶部署名 |
 | `link` | 字符串 | 外链文章：列表中的标题直接指向该 URL，带 `target="_blank" rel="noopener"` |
 | `photos` | 数组 | 正文上方照片画廊（`.article-gallery`）。元素可为字符串 `"/images/a.jpg"` 或 map `{src = "/images/a.jpg", width = 1200, height = 800}` |
-| `comments` | 布尔值 | 默认 `true`；写 `comments = false` 则单篇不输出 Disqus/Utterances 容器 |
+| `comments` | 布尔值 | 默认 `true`；写 `comments = false` 则单篇不输出 Disqus/Utterances/Twikoo 容器 |
 | `math` | 布尔值 | 当站点开启 `params.mathjax.enabled = true` 时默认加载 MathJax；写 `math = false` 可让本页跳过。只有全局 `mathjax.enabled = true` 才会真正加载脚本 |
 | `meta` | 字符串数组或 map | 自定义 `<head>` `<meta>` 标签。字符串写法：`'name="robots";content="index,follow"'`；map 写法：`{name = "robots", content = "index,follow"}` 或 `{property = "og:locale", content = "zh_CN"}`。只输出 `name`/`property`/`http-equiv` 与 `content` 且自动 HTML 转义 |
 | `images` / `thumbnail` / `banner` | 数组 / 字符串 | OG/Twitter 分享缩略图（优先 `thumbnail` 或 `banner`，再取 `images` 第一张） |
@@ -478,7 +479,7 @@ Cactus 支持部署在子路径下，例如 `https://example.com/blog/`：
 
 - **只支持 Hugo Goldmark 原生语法**：Hugo 默认 Markdown 引擎是 Goldmark，**不原生渲染 Mermaid 图表、MDX（Markdown 中写 JSX 组件）、Admonitions 提示框（`:::note` 或 GitHub `> [!NOTE]`）、Obsidian `[[维基链接]]` 与 `==高亮==`**。这些需求请用 Hugo 短代码（shortcodes）、自定义 render hook，或配合 `[markup.goldmark.renderer] unsafe = true` 写原生 HTML。
 - **不用客户端 highlight.js**：代码高亮全部在构建期由 Chroma 完成。务必在站点配置 `noClasses = false`，否则代码块没有颜色。
-- **无内置评论后端**：评论依赖第三方服务（Disqus 或 Utterances），需在 `[params]` 中配置启用。
+- **无内置评论后端**：评论依赖第三方服务（Disqus、Utterances 或 Twikoo），需在 `[params]` 中配置启用。
 
 ### FAQ
 
@@ -499,7 +500,7 @@ Cactus 支持部署在子路径下，例如 `https://example.com/blog/`：
 设置 `params.direction = "rtl"`（会加上 `rtl` body 类和 `dir="rtl"`，并合并 Vazir 字体与 RTL 样式）。当站点语言为 `ar`、`fa`、`he`、`ur` 时也会自动开启 RTL。切换语言请改 `defaultContentLanguage` 并声明 `[languages.<代码>]`（支持上文列出的 18 种 `i18n` 语言）。
 
 **Q：默认情况下页面加载会请求第三方统计、评论或 MathJax 服务吗？**
-不会。它们默认全部 `enabled = false`，默认站点零第三方请求。开启后脚本也都用 `async`/`defer` 加载，Disqus 和 Utterances 只在滚动接近视口时才懒加载。
+不会。它们默认全部 `enabled = false`，默认站点零第三方请求。开启后脚本也都用 `async`/`defer` 加载，Disqus、Utterances 与 Twikoo 只在滚动接近视口时才懒加载。
 
 **Q：服务器没装 Go，能用 Hugo Modules 安装吗？**
 不能直接用 `hugo mod get`（它会调用 `go` 命令）。你可以任选其一：在拉取模块的机器上装 Go；先在有 Go 的机器上执行 `hugo mod vendor` 并把 `_vendor` 一起部署/提交；或者直接改用方式二（`git clone` 到 `themes/`）或方式三（下载 ZIP）。只要主题已在 `themes/` 或 `_vendor` 中，构建站点完全不需要 Go、Node、npm 或 Python。
