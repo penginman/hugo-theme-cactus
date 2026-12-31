@@ -168,6 +168,9 @@
   margin-left: 14px;
   vertical-align: middle;
 }
+#writing > span.h2 {
+  margin-top: 0.5rem;
+}
 @media screen and (min-width: 481px) {
   #header #nav ul {
     display: flex;
@@ -225,10 +228,14 @@
   transform: translateY(0);
 }
 @media screen and (max-width: 480px) {
-  /* 移动端汉堡按钮展开时，工具项随导航列表一起出现在下拉列表中 */
-  #header #nav ul.responsive li.tool-item {
+  /* 移动端搜索/配色图标始终可见，不随普通导航项被 display:none 隐藏；
+     汉堡按钮绝对定位在 top:77px right:1rem，与工具项不重叠 */
+  #header #nav ul li.tool-item {
     display: inline-block;
     margin-left: 14px;
+  }
+  #header #nav ul li.tool-item-first {
+    margin-left: 0;
   }
 }
 
