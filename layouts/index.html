@@ -48,8 +48,8 @@
   <span class="widget tagcloud">
     {{- partial "tag_cloud_links.html" (dict "page" . "taxonomy" "tags" "minFont" 12 "maxFont" 22 "amount" 50) -}}
   </span>
-  <span class="h2">{{ i18n "index.most_recent" }}</span>
   {{- end -}}
+  <span class="h2">{{ i18n "index.most_recent" }}</span>
   {{- $posts := partialCached "post_collection.html" (dict "page" . "sortUpdated" $sortUpdated) (printf "post-collection-%s-%t" .Site.Language.Lang $sortUpdated) -}}
   {{- if eq $po.show_all_posts true -}}
     {{- $pager := .Paginate $posts -}}
