@@ -57,7 +57,9 @@
     var input = opts.input;
     var resultArea = opts.resultArea;
     var noResult = opts.noResult;
-    var live = opts.live !== false; // 独立搜索页实时；浮层仅回车/按钮触发
+    var live = opts.live !== false; // 独立搜索页与浮层均实时；输入防抖 120ms
+    var debounceMs = opts.debounceMs || 0;
+    var debounceTimer = null;
     var indexUrl = opts.indexUrl;
     var datas = null;
     var loading = null;
@@ -158,8 +160,17 @@
       return loading;
     }
 
+    function scheduleUpdate() {
+      if (debounceTimer) window.clearTimeout(debounceTimer);
+      if (!debounceMs) { update(); return; }
+      debounceTimer = window.setTimeout(function () {
+        debounceTimer = null;
+        update();
+      }, debounceMs);
+    }
+
     input.addEventListener('focus', loadIndex);
-    if (live) input.addEventListener('input', update);
+    if (live) input.addEventListener('input', scheduleUpdate);
 
     return { update: update, loadIndex: loadIndex };
   }
@@ -204,7 +215,8 @@
     var indexUrl = modal.getAttribute('data-index-url') || 'searchindex.json';
     var lastTrigger = null;
     var ctrl = createSearchController({
-      input: input, resultArea: resultArea, noResult: noResult, indexUrl: indexUrl, live: false
+      input: input, resultArea: resultArea, noResult: noResult,
+      indexUrl: indexUrl, live: true, debounceMs: 120
     });
 
     function isOpen() {
