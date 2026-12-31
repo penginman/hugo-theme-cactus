@@ -36,7 +36,7 @@
       {{- if not (and (isset $p "search") (eq $searchCfg false)) -}}
         {{- $hasSearchNav := false -}}
         {{- range $navItems }}{{ if eq (lower .id) "search" }}{{ $hasSearchNav = true }}{{ end }}{{ end -}}
-        <li class="tool-item">
+        <li class="tool-item tool-item-first">
           <button type="button" class="header-tool-btn search-modal-trigger{{ if $hasSearchNav }} search-nav-also-configured{{ end }}"
                   data-search-modal-open aria-label="{{ i18n "nav.search" }}" title="{{ i18n "nav.search" }}">
             {{- partial "icon.html" (dict "name" "magnifying-glass") -}}

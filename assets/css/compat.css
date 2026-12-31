@@ -161,15 +161,21 @@
   color: var(--cactus-accent-1);
 }
 
-/* --- 2. 顶栏工具项（搜索与配色）并入 #nav 末项：与导航菜单同一行 --- */
+/* --- 2. 顶栏工具项（搜索与配色）并入 #nav 末项：与导航同一行并靠最右端 --- */
 #header #nav ul li.tool-item {
   border-right: 0;
   margin-right: 0;
   margin-left: 14px;
   vertical-align: middle;
 }
-#header #nav ul li.tool-item:first-child {
-  margin-left: 0;
+@media screen and (min-width: 481px) {
+  #header #nav ul {
+    display: flex;
+    align-items: center;
+  }
+  #header #nav ul li.tool-item-first {
+    margin-left: auto;
+  }
 }
 .header-tool-btn {
   display: inline-flex;
