@@ -12,7 +12,7 @@
 
 - **原汁原味的排版与配色**：沿用原版 Cactus 布局样式与经典 DOM 结构，Meslo LG 等宽字体（WOFF2 压缩版，保留 TTF 兜底），RTL 自动加载 Vazir 字体；保留原版 Logo 与三档 favicon，支持 Gravatar 头像与 `logo.grayout` 灰度悬停恢复彩色。
 - **四套配色轮询切换**：`dark`、`white`、`light`、`classic` 四套变量表与各自默认代码高亮一起按 `data-cactus-theme` 作用域合并进一个压缩、带指纹的 CSS 文件。非文章页顶栏最右端有配色切换按钮，点击按 `Dark → White → Light → Classic → Dark` 循环切换，用 `localStorage` 记忆，并由 `<head>` 中的外部同步小脚本 `theme-init.js` 在首屏绘制前恢复（无闪烁 FOUC、零内联 JS）。文章页应用已记忆的配色，但不显示切换按钮。设 `params.theme_switcher = false` 可关闭。
-- **干净直接的首页**：`#about` Markdown 简介与社交链接下面直接接 `#writing` 最新文章列表（默认无 `articles` 大标题、无标签云，设 `tags_overview = true` 可重新开启标签云），文章数量由 `params.posts_overview.post_count` 控制，也支持 `show_all_posts` 分页；另有 `data/projects.yaml` 驱动的 `#projects` 列表。
+- **干净直接的首页**：`#about` Markdown 简介与社交链接下面直接接 `#writing` 最新文章列表（默认无 `articles` 大标题，保留「最新发布」小标题、无标签云，设 `tags_overview = true` 可重新开启标签云），文章数量由 `params.posts_overview.post_count` 控制，也支持 `show_all_posts` 分页；另有 `data/projects.yaml` 驱动的 `#projects` 列表。
 - **文章、归档与分类标签**：博文（侧栏菜单、TOC、分享按钮）与普通页面（关于、搜索、标签云、分类列表）明确分流；支持 `link` 外链文章新窗口打开、按年份倒序分组的归档分页、12–30px 字号分级标签云（最多 300 个）以及标签/分类词条页。
 - **零插件本地搜索 + 顶栏搜索弹层**：Hugo 自定义输出格式生成 `searchindex.json`，原生 JS 用 `textContent` 安全构建结果 DOM。非文章页顶栏右侧与文章页右侧操作栏提供放大镜入口，点击弹出搜索浮层：**输入后按回车或点「搜索」按钮才查询**（第一版静态触发，不做按键实时刷新），按 **Esc**、点关闭按钮或点遮罩可关闭。独立 `/search/` 页（`type = "search"`）仍保留原有实时搜索。
 - **阅读与互动细节**：桌面端与移动端目录（TOC）、一键复制代码（自动剔除行号）、11 个分享平台、基于 `photos` 参数的等高行照片画廊。

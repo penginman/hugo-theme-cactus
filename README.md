@@ -249,7 +249,7 @@ Unless noted otherwise, all keys go under `[params]` in your site's `hugo.toml`.
 | `nav` | `menus.main` or `params.nav` | — | Navigation menu; see Navigation below |
 | `social_links` | `params.social_links` | — | List of `{icon, link, label}`. `icon = "mail"` renders the envelope with `u-email`, `"rss"` renders RSS, others use icon names and `u-url` (`rel="noopener me"`). `label` defaults to `icon` for `title`/`aria-label` |
 | `projects_url` | `params.projects_url` | `""` (falls back to `/`) | Target URL of the `#projects` heading link |
-| `tags_overview` | `params.tags_overview` | `false` | `false` hides the home tag cloud and `Most recent` subtitle; `true` renders the tag cloud block above the post list. Top-nav tag links are unaffected. The `#writing` `.h1` heading is omitted so `#about` flows straight into the post list |
+| `tags_overview` | `params.tags_overview` | `false` | `false` hides the home tag cloud (the `Most recent` subtitle is always shown); `true` renders the tag cloud block above the post list. Top-nav tag links are unaffected. The `#writing` `.h1` heading is omitted so `#about` flows straight into the post list |
 | `posts_overview.show_all_posts` | `params.posts_overview.show_all_posts` | `false` | `true` paginates all posts on home; `false` shows `post_count` recent posts |
 | `posts_overview.post_count` | `params.posts_overview.post_count` | `5` | Number of recent posts on home when `show_all_posts = false` |
 | `posts_overview.sort_updated` | `params.posts_overview.sort_updated` | `false` | Sort home posts by `.Lastmod` and show updated dates |
