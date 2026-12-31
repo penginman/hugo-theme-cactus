@@ -1,0 +1,24 @@
+{{- /*
+  顶栏/文章侧栏共用的搜索浮层（静态触发：回车或点「搜索」按钮才查询，不随按键实时刷新）。
+  独立 id（#search-modal / #search-modal-input / #search-modal-result），不与独立搜索页 #search 冲突。
+*/ -}}
+{{- $indexURL := "searchindex.json" | relURL -}}
+<div id="search-modal" class="search-modal" data-index-url="{{ $indexURL }}" role="dialog" aria-modal="true"
+     aria-label="{{ i18n "nav.search" }}" style="display: none;">
+  <div class="search-modal-backdrop" data-search-modal-close></div>
+  <div class="search-modal-panel">
+    <div class="search-modal-header">
+      <span class="search-modal-title">{{ i18n "nav.search" }}</span>
+      <button type="button" class="search-modal-close" data-search-modal-close aria-label="{{ i18n "search.close" }}" title="{{ i18n "search.close" }}">
+        {{- partial "icon.html" (dict "name" "xmark") -}}
+      </button>
+    </div>
+    <form class="search-modal-form" action="#">
+      <input type="text" class="search-input search-modal-input" id="search-modal-input"
+             placeholder="{{ i18n "search.search" }}" aria-label="{{ i18n "search.search" }}" autocomplete="off">
+      <button type="submit" class="search-modal-submit">{{ i18n "nav.search" }}</button>
+    </form>
+    <div id="search-modal-result" class="search-modal-result"></div>
+    <p class="search-no-result search-modal-no-result" style="display: none;">{{ i18n "search.no_results" }}</p>
+  </div>
+</div>

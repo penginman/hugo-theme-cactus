@@ -40,3 +40,5 @@ search.search: 搜索...
 tag_cloud.zero: 没有标签
 tooltip.copied: 复制成功！
 tooltip.copy_tip: 复制到粘贴板！
+theme.color: 配色方案
+search.close: 关闭

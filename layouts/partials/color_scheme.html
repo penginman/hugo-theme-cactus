@@ -1,0 +1,6 @@
+{{- /* 解析并校验站点默认配色名：内置 4 套或站点自定义 palettes/<name>.css 存在才采用，否则回退 dark。 */ -}}
+{{- $scheme := site.Params.colorscheme | default "dark" -}}
+{{- if not (resources.Get (printf "css/palettes/%s.css" $scheme)) -}}
+  {{- $scheme = "dark" -}}
+{{- end -}}
+{{- return $scheme -}}

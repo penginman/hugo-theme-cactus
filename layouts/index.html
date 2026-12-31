@@ -38,10 +38,6 @@
 </section>
 
 <section id="writing">
-  {{- $navItems := partial "nav_items.html" . -}}
-  {{- $articlesURL := partial "href.html" "/archives/" -}}
-  {{- range $navItems }}{{ if eq .id "articles" }}{{ $articlesURL = .url }}{{ end }}{{ end -}}
-  <span class="h1"><a href="{{ $articlesURL }}">{{ i18n "index.articles" }}</a></span>
   {{- $po := $p.posts_overview | default dict -}}
   {{- $sortUpdated := false -}}
   {{- if $po.sort_updated }}{{ $sortUpdated = true }}{{ end -}}

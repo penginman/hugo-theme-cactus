@@ -40,3 +40,5 @@ search.search: Search...
 tag_cloud.zero: No tags
 tooltip.copied: Copied!
 tooltip.copy_tip: Copy to clipboard!
+theme.color: Color scheme
+search.close: Close

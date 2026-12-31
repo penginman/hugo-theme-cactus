@@ -59,12 +59,13 @@ disableKinds = ["taxonomy"]
 # ----------------------------------------------------------------------------
 [params]
   author = "Cactus 园丁"
-  colorscheme = "dark"          # 配色：dark / light / classic / white；也支持站点自定义 palettes/<name>.css
+  colorscheme = "dark"          # 首次访问默认配色：dark / light / classic / white；用户切换后由 localStorage 记忆
+  theme_switcher = true         # 非文章页顶栏最右端显示配色轮询切换按钮（dark → white → light → classic）
   direction = "ltr"             # 方向：ltr 或 rtl（rtl 自动加载 Vazir 字体与 rtl.css）
   page_width = 48               # 页面最大宽度（rem）
-  highlight = ""                # 代码高亮主题（20 个内置配色之一，留空则随配色自动选择：dark→rainbow 等）
+  highlight = ""                # 全局代码高亮覆盖（20 个内置配色之一；留空则随配色切换各自默认高亮：dark→rainbow, white→atelier-cave-light, light/classic→github）
   projects_url = "https://github.com/example" # 首页 Projects 标题链接指向的项目总览地址
-  tags_overview = true          # 首页 #writing 是否显示标签云与“最新发布”小标题
+  tags_overview = false         # 是否在首页文章列表上方显示标签云与“最新发布”小标题（默认 false：首页不显示标签部分）
   rss = true                    # true 使用站点 RSS；也可填自定义 RSS 路径字符串；false 不输出 RSS link
   search = true
   date_format = "Jan 2, 2006"   # 日期格式（Go layout；兼容 YYYY-MM-DD 写法）
@@ -96,9 +97,9 @@ disableKinds = ["taxonomy"]
     label = "mastodon.social"
     link = "https://mastodon.social/@example"
 
-  [params.posts_overview]       # 首页文章列表：show_all_posts=true 时分页显示全部文章
+  [params.posts_overview]       # 首页文章列表：直接接在简介下方；show_all_posts=true 时分页显示全部文章
     show_all_posts = false
-    post_count = 6
+    post_count = 6              # show_all_posts=false 时首页显示的最新文章篇数（主题默认 5）
     sort_updated = false        # true 按 lastmod 排序与显示日期
 
   [params.archive]
@@ -198,6 +199,11 @@ disableKinds = ["taxonomy"]
   url = "/archives/"
   weight = 30
 [[languages.zh-CN.menus.main]]
+  identifier = "tag"
+  name = "标签"
+  url = "/tags/"
+  weight = 35
+[[languages.zh-CN.menus.main]]
   identifier = "projects"
   name = "项目"
   url = "https://github.com/example"
@@ -229,6 +235,11 @@ disableKinds = ["taxonomy"]
   name = "Writing"
   url = "/en/archives/"
   weight = 30
+[[languages.en.menus.main]]
+  identifier = "tag"
+  name = "Tags"
+  url = "/en/tags/"
+  weight = 35
 [[languages.en.menus.main]]
   identifier = "projects"
   name = "Projects"

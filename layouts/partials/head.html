@@ -68,5 +68,14 @@
   {{- end -}}
 
   {{- partial "analytics.html" . -}}
+  {{- /* 防配色闪烁（FOUC）：外部同步小脚本在 CSS 解析前写入 localStorage 记忆的配色属性，零内联 JS */ -}}
+  {{- $tsEnabled := true -}}
+  {{- if isset $p "theme_switcher" }}{{ $tsEnabled = $p.theme_switcher }}{{ end -}}
+  {{- if $tsEnabled -}}
+    {{- with resources.Get "js/theme-init.js" -}}
+      {{- $tsInit := . | resources.Minify | resources.Fingerprint -}}
+      <script src="{{ $tsInit.RelPermalink }}" integrity="{{ $tsInit.Data.Integrity }}"></script>
+    {{- end -}}
+  {{- end -}}
   {{- partial "styles.html" . -}}
 </head>

@@ -40,3 +40,5 @@ search.search: 搜尋...
 tag_cloud.zero: 目前還沒有標籤
 tooltip.copied: 複製成功！
 tooltip.copy_tip: 複製到剪貼簿！
+theme.color: 配色方案
+search.close: 關閉

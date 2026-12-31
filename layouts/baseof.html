@@ -11,7 +11,7 @@
 {{- $grayout := true -}}
 {{- if isset $logoCfg "grayout" }}{{ $grayout = $logoCfg.grayout }}{{ end -}}
 <!DOCTYPE html>
-<html lang="{{ .Site.Language.Lang }}" dir="{{ if $isRTL }}rtl{{ else }}ltr{{ end }}">
+<html lang="{{ .Site.Language.Lang }}" dir="{{ if $isRTL }}rtl{{ else }}ltr{{ end }}" data-cactus-theme="{{ partial "color_scheme.html" . }}">
 {{- partial "head.html" . -}}
 <body class="max-width mx-auto px3 {{ if $isRTL }}rtl{{ else }}ltr{{ end }}{{ if $grayout }} logo-grayout{{ end }}" data-copy-tip="{{ i18n "tooltip.copy_tip" }}" data-copied-tip="{{ i18n "tooltip.copied" }}">
   {{- partialCached "icons/sprite.html" . "cactus-sprite" -}}
@@ -28,6 +28,10 @@
     {{- end -}}
     {{- partialCached "footer.html" . (printf "footer-%s-%d" .Site.Language.Lang now.Year) -}}
   </div>
+  {{- $searchCfg := $p.search -}}
+  {{- if not (and (isset $p "search") (eq $searchCfg false)) -}}
+    {{- partial "search_modal.html" . -}}
+  {{- end -}}
   {{- partial "scripts.html" . -}}
 </body>
 </html>

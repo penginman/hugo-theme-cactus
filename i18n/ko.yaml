@@ -38,3 +38,5 @@ search.search: 검색중...
 tag_cloud.zero: 태그가 없습니다.
 tooltip.copied: 복사하였습니다!
 tooltip.copy_tip: 클립보드에 복사하였습니다!
+theme.color: 색상 테마
+search.close: 닫기

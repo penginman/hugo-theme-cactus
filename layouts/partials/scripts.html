@@ -2,7 +2,7 @@
   脚本装配：全部本地原生 JS 模块 Concat → Minify → Fingerprint 一次 defer 加载。
   搜索、复制、画廊、评论、统计等模块各自检测 DOM 钩子，不存在对应 DOM 时立即 no-op，无需按页拼接内联脚本。
 */ -}}
-{{- $names := slice "nav.js" "actions.js" "code-copy.js" "gallery.js" "search.js" "comments.js" "analytics.js" "mathjax.js" -}}
+{{- $names := slice "nav.js" "actions.js" "theme-switcher.js" "code-copy.js" "gallery.js" "search.js" "comments.js" "analytics.js" "mathjax.js" -}}
 {{- $files := slice -}}
 {{- range $names -}}
   {{- with resources.Get (printf "js/%s" .) }}{{ $files = $files | append . }}{{ end -}}

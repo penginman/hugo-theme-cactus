@@ -4,6 +4,7 @@
 
 [params]
   colorscheme = "dark"
+  theme_switcher = true
   direction = "ltr"
   page_width = 48
   tags_overview = false

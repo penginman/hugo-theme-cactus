@@ -107,11 +107,8 @@
 
       if (menu) {
         // 与 jQuery menu.offset().top 等价：文档坐标下的菜单顶部位置
+        // 注：定制布局中 #menu 固定定位于按钮左侧同一行，不再随滚动改显隐 #nav
         var topDistance = menu.getBoundingClientRect().top + window.pageYOffset;
-        if (nav) {
-          if (!isShown(nav) && topDistance < 50) show(nav, 'inline');
-          else if (isShown(nav) && topDistance > 100) hide(nav);
-        }
         if (iconDesktop && iconTablet && topTablet && !isShown(iconDesktop)) {
           if (topDistance < 50) {
             show(iconTablet, 'block');
@@ -130,7 +127,7 @@
         lastScrollTop = y;
 
         closeMobilePanels();
-        var topBtn = footerPost.querySelector('#actions-footer > #top');
+        var topBtn = footerPost.querySelector('#actions-footer > .mobile-top-btn');
         if (y < 50) hide(topBtn);
         else if (y > 100) show(topBtn, 'inline-block');
       }
@@ -163,18 +160,11 @@
     var actions = footerPost.querySelector('#actions-footer');
     if (!actions) return;
 
-    var bindings = [
-      { selector: '> a#menu', panel: '#nav-footer' },
-      { selector: '> a#toc', panel: '#toc-footer' },
-      { selector: '> a#share', panel: '#share-footer' }
-    ];
-
-    bindings.forEach(function (b) {
-      var btn = actions.querySelector('#actions-footer ' + b.selector);
-      if (!btn) return;
+    Array.prototype.forEach.call(actions.querySelectorAll('[data-mobile-panel]'), function (btn) {
+      var panelId = btn.getAttribute('data-mobile-panel');
       btn.addEventListener('click', function (e) {
         e.preventDefault();
-        var target = footerPost.querySelector(b.panel);
+        var target = document.getElementById(panelId);
         if (!target) return;
         var willOpen = !isShown(target);
         closeMobilePanels();

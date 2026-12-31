@@ -60,3 +60,259 @@
 #share-footer a.icon {
   color: var(--cactus-accent-1);
 }
+
+/* ==========================================================================
+ * WO-20261230-07 兼容布局补丁（不修改原版 main.css，以下规则在其后加载）
+ * 1. 文章页菜单：#menu 只含 #nav，向左浮在 #menu-icon 左侧同一行；
+ *    #actions / #share / #toc 固定于按钮下方，菜单收起/展开不影响其坐标。
+ * 2. 非文章页顶栏右侧工具组：搜索放大镜 + 配色轮询切换按钮。
+ * 3. 搜索浮层：模态遮罩 + 自适应宽度面板，结果样式复用 .search-input / .search-result-list。
+ * ========================================================================== */
+
+/* --- 1. 文章页菜单向左同行展开 & 下方操作/目录固定不动 --- */
+#header-post {
+  /* 不形成宽盒以免遮挡左侧展开后的导航链接点击 */
+  pointer-events: none;
+}
+#header-post #menu-icon,
+#header-post #menu-icon-tablet,
+#header-post #top-icon-tablet,
+#header-post #actions,
+#header-post #toc,
+#header-post #share,
+#header-post #menu {
+  pointer-events: auto;
+}
+#header-post #menu {
+  position: fixed;
+  top: 2rem;
+  right: 4.5rem;
+  margin: 0;
+  width: auto;
+  text-align: left;
+}
+#header-post #menu > #nav {
+  display: inline-block !important;
+  white-space: nowrap;
+  line-height: 24px;
+}
+#header-post #menu > #nav ul {
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 24px;
+}
+#header-post #menu > #nav ul li {
+  display: inline-block;
+  float: none;
+  vertical-align: middle;
+}
+#header-post #actions {
+  position: fixed;
+  top: 4.8rem;
+  right: 2rem;
+  float: none;
+  width: auto;
+  margin: 0;
+  text-align: right;
+}
+#header-post #actions ul {
+  display: inline-block;
+  float: right;
+}
+#header-post #actions .info {
+  display: inline;
+  float: left;
+  margin-right: 2rem;
+  font-style: italic;
+}
+#header-post #share {
+  position: fixed;
+  top: 7.2rem;
+  right: 0;
+  margin: 0;
+  padding: 0.4rem 2rem 0.4rem 0.6rem;
+  background-color: var(--cactus-bg);
+  z-index: 2;
+}
+#header-post #toc {
+  position: fixed;
+  top: 9.6rem;
+  right: 0;
+  float: none;
+  margin: 0;
+  max-height: calc(95vh - 11rem);
+  z-index: 1;
+}
+@media screen and (max-width: 1199px) {
+  /* main.css 在小屏把 #actions 拉成 width:100% 并在 900px 以下隐藏，这里保持固定右对齐 */
+  #header-post #actions {
+    width: auto;
+  }
+}
+@media screen and (max-width: 900px) {
+  #header-post #actions {
+    display: none;
+  }
+}
+/* 移动底栏按钮改用 class（零重复 DOM id），复用 main.css 对 #actions-footer a 的视觉规格 */
+#footer-post #actions-footer a.icon {
+  display: inline-block;
+  padding-left: 1rem;
+  color: var(--cactus-accent-1);
+}
+
+/* --- 2. 非文章页顶栏工具组：搜索入口与配色切换按钮 --- */
+#header {
+  position: relative;
+}
+#header-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 0.45rem;
+}
+#header-tools .header-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--cactus-accent-1);
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+#header-tools .header-tool-btn:hover,
+#header-tools .header-tool-btn:focus-visible {
+  color: var(--cactus-link);
+  background: none;
+  outline: none;
+  text-decoration: underline;
+}
+#header-tools .theme-switcher-name {
+  font-size: 0.8rem;
+}
+@media screen and (max-width: 480px) {
+  /* 移动端避开右上汉堡按钮（top:77px, right:1rem） */
+  #header-tools {
+    justify-content: flex-start;
+    padding-left: 0;
+    margin-top: 0.5rem;
+  }
+  #header #nav ul.responsive {
+    padding-top: 2.2rem;
+  }
+}
+
+/* --- 3. 搜索浮层（静态触发：回车 / 按钮） --- */
+body.search-modal-open {
+  overflow: hidden;
+}
+.search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+}
+.search-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+.search-modal-panel {
+  position: relative;
+  margin: 12vh auto 0;
+  width: calc(100% - 32px);
+  max-width: 560px;
+  max-height: 74vh;
+  overflow-y: auto;
+  padding: 16px 20px 20px;
+  border: 1px solid var(--cactus-border);
+  border-radius: 6px;
+  background-color: var(--cactus-bg);
+  color: var(--cactus-text);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+.search-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.search-modal-title {
+  color: var(--cactus-accent-1);
+  font-weight: bold;
+}
+.search-modal-close {
+  padding: 4px 6px;
+  border: 0;
+  background: none;
+  color: var(--cactus-text);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.search-modal-close:hover,
+.search-modal-close:focus-visible {
+  color: var(--cactus-accent-1);
+  outline: none;
+}
+.search-modal-form {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+.search-modal-form .search-modal-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  font-size: 1rem;
+}
+.search-modal-submit {
+  flex: 0 0 auto;
+  padding: 4px 14px;
+  border: 1px solid var(--cactus-accent-3);
+  border-radius: 5px;
+  background-color: var(--cactus-bg-code);
+  color: var(--cactus-text);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.search-modal-submit:hover,
+.search-modal-submit:focus-visible {
+  border-color: var(--cactus-accent-1);
+  color: var(--cactus-accent-1);
+}
+.search-modal-result ul.search-result-list {
+  padding: 0;
+  margin: 0.6em 0 0;
+  list-style-type: none;
+}
+.search-modal-result li {
+  margin: 1.1em 0;
+}
+.search-modal-result a.search-result-title {
+  background-image: none;
+  color: var(--cactus-text);
+  font-weight: bold;
+  line-height: 1.3;
+}
+.search-modal-result a.search-result-title:hover {
+  color: var(--cactus-link);
+}
+.search-modal-result p.search-result {
+  overflow: hidden;
+  margin: 0.4em 0 0;
+  max-height: 8em;
+  font-size: 0.82em;
+}
+.search-modal-result em.search-keyword {
+  border-bottom: 1px dashed var(--cactus-link);
+  color: var(--cactus-link);
+  font-weight: bold;
+}
+.search-modal-no-result {
+  margin: 1em 0 0;
+}

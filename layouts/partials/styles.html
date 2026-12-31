@@ -1,38 +1,64 @@
 {{- /*
-  样式装配（参数：Page 上下文）：调色板+原版布局+高亮基座/配色+图标/兼容补充+可选站点 custom.css，
-  经 Hugo Pipes Concat → Minify → Fingerprint 输出带 integrity 的单文件。支持站点同名覆盖 palettes/highlight。
+  样式装配（参数：Page 上下文）：4 套按 data-cactus-theme 作用域的调色板 + 原版布局 + 高亮基座
+  + 4 套对应默认高亮（同样按 data-cactus-theme 作用域）+ 图标/兼容补充 + 可选站点 custom.css，
+  经 Hugo Pipes Concat → Minify → Fingerprint 输出带 integrity 的单文件。
+  站点可在 assets/css/palettes/<name>.css、assets/css/highlight/<name>.css 覆盖同名文件。
 */ -}}
 {{- $p := site.Params -}}
-{{- $scheme := $p.colorscheme | default "dark" -}}
-{{- $palette := resources.Get (printf "css/palettes/%s.css" $scheme) -}}
-{{- if not $palette -}}
-  {{- warnf "Cactus: 找不到配色方案 palettes/%s.css，回退到 dark" $scheme -}}
-  {{- $scheme = "dark" -}}
-  {{- $palette = resources.Get "css/palettes/dark.css" -}}
+{{- $scheme := partial "color_scheme.html" . -}}
+
+{{- /* 4 套内置调色板全部打包并以 :root[data-cactus-theme="<name>"] 作用域隔离，支持运行时轮询切换 */ -}}
+{{- $scopedPalettes := slice -}}
+{{- $builtIns := slice "dark" "white" "light" "classic" -}}
+{{- range $name := $builtIns -}}
+  {{- with resources.Get (printf "css/palettes/%s.css" $name) -}}
+    {{- $content := replace .Content ":root" (printf ":root[data-cactus-theme=%q]" $name) -}}
+    {{- $scopedPalettes = $scopedPalettes | append (resources.FromString (printf "css/_palette_%s.css" $name) $content) -}}
+  {{- end -}}
+{{- end -}}
+{{- /* 若用户配置了自定义调色板（非内置 4 套），额外打包它的变量表 */ -}}
+{{- if not (in $builtIns $scheme) -}}
+  {{- with resources.Get (printf "css/palettes/%s.css" $scheme) -}}
+    {{- $content := replace .Content ":root" (printf ":root[data-cactus-theme=%q]" $scheme) -}}
+    {{- $scopedPalettes = $scopedPalettes | append (resources.FromString (printf "css/_palette_%s.css" $scheme) $content) -}}
+  {{- end -}}
 {{- end -}}
 
-{{- /* 高亮主题：用户显式配置优先；未配置时按调色板默认（dark→rainbow, white→atelier-cave-light, 其余→github） */ -}}
+{{- /* 代码高亮：默认映射 dark→rainbow, white→atelier-cave-light, light/classic→github 各随配色切换 */ -}}
 {{- $defaults := dict "dark" "rainbow" "white" "atelier-cave-light" "light" "github" "classic" "github" -}}
-{{- $hlName := $p.highlight | default (index $defaults $scheme) | default "github" -}}
-{{- $hlCSS := resources.Get (printf "css/highlight/%s.css" $hlName) -}}
-{{- if not $hlCSS -}}
-  {{- warnf "Cactus: 找不到高亮配色 highlight/%s.css，回退到默认高亮主题" $hlName -}}
-  {{- $hlName = index $defaults $scheme | default "github" -}}
-  {{- $hlCSS = resources.Get (printf "css/highlight/%s.css" $hlName) -}}
+{{- $scopedHL := slice -}}
+{{- range $name := $builtIns -}}
+  {{- $hlName := index $defaults $name -}}
+  {{- with resources.Get (printf "css/highlight/%s.css" $hlName) -}}
+    {{- $content := replace .Content ".highlight" (printf ":root[data-cactus-theme=%q] .highlight" $name) -}}
+    {{- $scopedHL = $scopedHL | append (resources.FromString (printf "css/_hl_%s.css" $name) $content) -}}
+  {{- end -}}
 {{- end -}}
 
 {{- $parts := slice -}}
-{{- if $palette }}{{ $parts = $parts | append $palette }}{{ end -}}
+{{- range $scopedPalettes }}{{ $parts = $parts | append . }}{{ end -}}
 {{- $mainCSS := resources.Get "css/main.css" -}}
 {{- if $mainCSS }}{{ $parts = $parts | append $mainCSS }}{{ end -}}
 {{- $baseHL := resources.Get "css/highlight/base.css" -}}
 {{- if $baseHL }}{{ $parts = $parts | append $baseHL }}{{ end -}}
-{{- if $hlCSS }}{{ $parts = $parts | append $hlCSS }}{{ end -}}
+{{- /* 若用户显式指定了 params.highlight，则作为全局高亮覆盖追加在所有配色高亮之后 */ -}}
+{{- if $p.highlight -}}
+  {{- $hlName := $p.highlight -}}
+  {{- $hlCSS := resources.Get (printf "css/highlight/%s.css" $hlName) -}}
+  {{- if not $hlCSS -}}
+    {{- warnf "Cactus: 找不到高亮配色 highlight/%s.css，回退到各配色默认高亮主题" $hlName -}}
+  {{- else -}}
+    {{- $parts = $parts | append $hlCSS -}}
+  {{- end -}}
+{{- else -}}
+  {{- range $scopedHL }}{{ $parts = $parts | append . }}{{ end -}}
+{{- end -}}
+
 {{- range (slice "css/icons.css" "css/compat.css") -}}
   {{- with resources.Get . }}{{ $parts = $parts | append . }}{{ end -}}
 {{- end -}}
 
-{{- /* RTL：direction = "rtl" 或语言为阿拉伯语/波斯语/希伯来语/乌尔都语时并入 rtl.css（字体在 ../fonts/，同目录层级解析不变） */ -}}
+{{- /* RTL：direction = "rtl" 或语言为阿拉伯语/波斯语/希伯来语/乌尔都语时并入 rtl.css */ -}}
 {{- $dir := $p.direction | default "ltr" -}}
 {{- $langCode := substr (lower (.Site.Language.Lang | default "en")) 0 2 -}}
 {{- $isRTL := or (eq $dir "rtl") (in (slice "ar" "fa" "he" "ur") $langCode) -}}

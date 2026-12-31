@@ -40,3 +40,5 @@ search.search: بحث...
 tag_cloud.zero: لايوجد تسميات
 tooltip.copied: تم النسخ!
 tooltip.copy_tip: انسخ!
+theme.color: اللون
+search.close: إغلاق

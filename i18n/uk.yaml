@@ -40,3 +40,5 @@ search.search: Пошук...
 tag_cloud.zero: Теґи відсутні
 tooltip.copied: Скопійовано!
 tooltip.copy_tip: Скопіювати до буферу обміну!
+theme.color: Колірна схема
+search.close: Закрити

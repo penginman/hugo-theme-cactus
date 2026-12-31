@@ -1,6 +1,8 @@
 /*
  * 本地 JSON 搜索：保留上游 search.js 的词组组合、rank 计数与 100 字符摘要算法，
  * 改为纯原生 DOM 构建（textContent 渲染标题与摘要片段，彻底杜绝 XSS 与正则注入）。
+ * 同时支持独立搜索页（#search / #search-input / #search-result，实时刷新）
+ * 与顶栏搜索浮层（#search-modal / #search-modal-input / #search-modal-result，回车或按钮静态触发）。
  */
 (function () {
   'use strict';
@@ -51,21 +53,14 @@
     return frag;
   }
 
-  function init() {
-    var input = document.getElementById('search-input');
-    var resultArea = document.getElementById('search-result');
-    if (!input || !resultArea) return; // 非搜索页 no-op
-
-    var section = document.getElementById('search');
-    var indexUrl = (section && section.getAttribute('data-index-url')) || 'searchindex.json';
-    var noResult = document.querySelector('.search-no-result');
-    var form = section ? section.querySelector('form') : null;
+  function createSearchController(opts) {
+    var input = opts.input;
+    var resultArea = opts.resultArea;
+    var noResult = opts.noResult;
+    var live = opts.live !== false; // 独立搜索页实时；浮层仅回车/按钮触发
+    var indexUrl = opts.indexUrl;
     var datas = null;
     var loading = null;
-
-    if (form) {
-      form.addEventListener('submit', function (e) { e.preventDefault(); });
-    }
 
     function clearChildren(el) {
       while (el.firstChild) el.removeChild(el.firstChild);
@@ -164,13 +159,116 @@
     }
 
     input.addEventListener('focus', loadIndex);
-    input.addEventListener('input', update);
+    if (live) input.addEventListener('input', update);
+
+    return { update: update, loadIndex: loadIndex };
+  }
+
+  function initStandaloneSearch() {
+    var input = document.getElementById('search-input');
+    var resultArea = document.getElementById('search-result');
+    if (!input || !resultArea) return;
+
+    var section = document.getElementById('search');
+    var indexUrl = (section && section.getAttribute('data-index-url')) || 'searchindex.json';
+    var noResult = section ? section.querySelector('.search-no-result') : document.querySelector('#search .search-no-result');
+    var form = section ? section.querySelector('form') : null;
+
+    var ctrl = createSearchController({
+      input: input, resultArea: resultArea, noResult: noResult, indexUrl: indexUrl, live: true
+    });
+
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        ctrl.loadIndex().then(function () { ctrl.update(); });
+      });
+    }
+
     input.addEventListener('keydown', function (e) {
       if (e.which === 13 || e.key === 'Enter') e.preventDefault();
     });
 
-    loadIndex(); // 进入搜索页即预取索引，避免先输入后加载的竞态
+    ctrl.loadIndex();
   }
 
-  init();
+  function initSearchModal() {
+    var modal = document.getElementById('search-modal');
+    if (!modal) return;
+    var input = document.getElementById('search-modal-input');
+    var resultArea = document.getElementById('search-modal-result');
+    if (!input || !resultArea) return;
+
+    var noResult = modal.querySelector('.search-modal-no-result');
+    var form = modal.querySelector('.search-modal-form');
+    var indexUrl = modal.getAttribute('data-index-url') || 'searchindex.json';
+    var lastTrigger = null;
+    var ctrl = createSearchController({
+      input: input, resultArea: resultArea, noResult: noResult, indexUrl: indexUrl, live: false
+    });
+
+    function isOpen() {
+      return window.getComputedStyle(modal).display !== 'none';
+    }
+
+    function openModal(trigger) {
+      lastTrigger = trigger || document.activeElement;
+      modal.style.display = 'block';
+      modal.setAttribute('data-open', 'true');
+      document.body.classList.add('search-modal-open');
+      ctrl.loadIndex();
+      window.setTimeout(function () { input.focus(); }, 0);
+    }
+
+    function closeModal() {
+      modal.style.display = 'none';
+      modal.removeAttribute('data-open');
+      document.body.classList.remove('search-modal-open');
+      if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-search-modal-open]'), function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (isOpen()) closeModal();
+        else openModal(btn);
+      });
+    });
+
+    Array.prototype.forEach.call(modal.querySelectorAll('[data-search-modal-close]'), function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        closeModal();
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen()) return;
+      if (e.key === 'Escape' || e.keyCode === 27) {
+        e.preventDefault();
+        closeModal();
+      }
+    });
+
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        ctrl.loadIndex().then(function () { ctrl.update(); });
+      });
+    }
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.which === 13) {
+        e.preventDefault();
+        e.stopPropagation();
+        ctrl.loadIndex().then(function () { ctrl.update(); });
+      }
+    });
+
+    // 浮层结果内点击文章链接时正常跳转；预取索引避免首次回车空等
+    ctrl.loadIndex();
+  }
+
+  initStandaloneSearch();
+  initSearchModal();
 })();

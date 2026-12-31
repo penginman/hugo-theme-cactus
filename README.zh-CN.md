@@ -11,12 +11,12 @@
 ## 功能一览
 
 - **原汁原味的排版与配色**：沿用原版 Cactus 布局样式与经典 DOM 结构，Meslo LG 等宽字体（WOFF2 压缩版，保留 TTF 兜底），RTL 自动加载 Vazir 字体；保留原版 Logo 与三档 favicon，支持 Gravatar 头像与 `logo.grayout` 灰度悬停恢复彩色。
-- **四套配色自由切换**：`dark`、`light`、`classic`、`white`，每套只是精简的 CSS 变量表（`--cactus-*`），构建时合并成一个压缩、带指纹校验的 CSS 文件。在自己站点 `assets/css/palettes/` 加一套变量即可扩展新配色，无需修改主题。
-- **原版首页体验**：Markdown 个人简介、按语言本地化的 `Find me on …` 社交链接枚举文案、`#writing` 最新文章列表（可选标签云与分页），以及读取 `data/projects.yaml` 的 `#projects` 项目列表。
+- **四套配色轮询切换**：`dark`、`white`、`light`、`classic` 四套变量表与各自默认代码高亮一起按 `data-cactus-theme` 作用域合并进一个压缩、带指纹的 CSS 文件。非文章页顶栏最右端有配色切换按钮，点击按 `Dark → White → Light → Classic → Dark` 循环切换，用 `localStorage` 记忆，并由 `<head>` 中的外部同步小脚本 `theme-init.js` 在首屏绘制前恢复（无闪烁 FOUC、零内联 JS）。文章页应用已记忆的配色，但不显示切换按钮。设 `params.theme_switcher = false` 可关闭。
+- **干净直接的首页**：`#about` Markdown 简介与社交链接下面直接接 `#writing` 最新文章列表（默认无 `articles` 大标题、无标签云，设 `tags_overview = true` 可重新开启标签云），文章数量由 `params.posts_overview.post_count` 控制，也支持 `show_all_posts` 分页；另有 `data/projects.yaml` 驱动的 `#projects` 列表。
 - **文章、归档与分类标签**：博文（侧栏菜单、TOC、分享按钮）与普通页面（关于、搜索、标签云、分类列表）明确分流；支持 `link` 外链文章新窗口打开、按年份倒序分组的归档分页、12–30px 字号分级标签云（最多 300 个）以及标签/分类词条页。
-- **零插件本地搜索**：Hugo 自定义输出格式生成 `searchindex.json`，原生 JS 直接查询并用 `textContent` 构建结果 DOM，安全且无外部服务依赖。
+- **零插件本地搜索 + 顶栏搜索弹层**：Hugo 自定义输出格式生成 `searchindex.json`，原生 JS 用 `textContent` 安全构建结果 DOM。非文章页顶栏右侧与文章页右侧操作栏提供放大镜入口，点击弹出搜索浮层：**输入后按回车或点「搜索」按钮才查询**（第一版静态触发，不做按键实时刷新），按 **Esc**、点关闭按钮或点遮罩可关闭。独立 `/search/` 页（`type = "search"`）仍保留原有实时搜索。
 - **阅读与互动细节**：桌面端与移动端目录（TOC）、一键复制代码（自动剔除行号）、11 个分享平台、基于 `photos` 参数的等高行照片画廊。
-- **45 个内联 SVG 图标**：路径取自 Font Awesome Free 6.x 与 Simple Icons 豆瓣图标，零图标字体请求。在站点 `assets/icons/<名字>.svg` 放同名文件即可覆盖或新增图标。
+- **48 个内联 SVG 图标**：路径取自 Font Awesome Free 6.x 与 Simple Icons 豆瓣图标，零图标字体请求。在站点 `assets/icons/<名字>.svg` 放同名文件即可覆盖或新增图标。
 - **可选第三方集成（默认全部关闭）**：进入视口才懒加载的 Disqus 与 Utterances 评论、Google Analytics、百度统计、Cloudflare Web Analytics、Umami，以及 MathJax v3。内置 Open Graph、Twitter Card、canonical、RSS `<link>` 与自定义 404 页。
 - **构建与加载性能**：CSS 与 JS 经 Hugo Pipes `Concat → Minify → Fingerprint` 合并压缩并带 SRI `integrity` 校验；缓存 partial；构建期 Chroma 高亮；语言为 `ar`/`fa`/`he`/`ur` 或 `direction = "rtl"` 时自动启用 RTL。
 
@@ -148,9 +148,14 @@ disableKinds = ["taxonomy"]
 [params]
   author = "你的名字"
   description = "在喧嚣的世界里留一片安静的绿洲。" # 首页简介，支持 Markdown
-  colorscheme = "dark"
+  colorscheme = "dark"          # 首次访问默认配色：dark / light / classic / white
+  theme_switcher = true         # 非文章页顶栏最右显示 Dark/White/Light/Classic 轮询按钮
   date_format = "Jan 2, 2006"
-  tags_overview = true
+  tags_overview = false         # false = 首页不显示标签云；true = 在文章列表上方显示标签云
+
+  [params.posts_overview]
+    show_all_posts = false      # false = 显示 post_count 篇最新文章；true = 分页显示全部文章
+    post_count = 5              # show_all_posts = false 时首页文章数量
 
   [[params.social_links]]
     icon = "github"
@@ -230,21 +235,22 @@ hugo server -D
 | --- | --- | --- | --- |
 | 站点标题 / 描述 | 顶层 `title` / `params.description` | — / `""` | 站点标题；`params.description` 作为首页 `#about` 简介并以 Markdown 渲染（未设置时回退页面/站点描述） |
 | `author` | `params.author` | 页脚回退 `.Site.Title` | 文章页署名与页脚默认作者名；可按语言或单篇文章覆盖 |
-| `colorscheme` | `params.colorscheme` | `"dark"` | `dark` / `light` / `classic` / `white`，或站点 `assets/css/palettes/` 下的自定义文件名 |
+| `colorscheme` | `params.colorscheme` | `"dark"` | 首次访问默认配色：`dark` / `light` / `classic` / `white`（或自定义调色板文件名，在用户手动切换前生效） |
+| `theme_switcher` | `params.theme_switcher` | `true` | 是否在非文章页顶栏最右端显示配色轮询按钮（`Dark → White → Light → Classic`）；选择结果存于 `localStorage` 的 `cactus-color-scheme`，文章页同样按记忆配色渲染但不显示按钮 |
 | `direction` | `params.direction` | `"ltr"` | `"rtl"` 加 `rtl` body 类并合并 `rtl.css`（Vazir 字体）；语言为 `ar`/`fa`/`he`/`ur` 也会自动启用 |
 | `highlight` | `params.highlight` | `""`（随配色默认） | 20 种内置高亮主题之一（见「自定义」）；填错名字只警告并回退，不会构建失败 |
 | `page_width` | `params.page_width` | `48` | 页面最大宽度，单位 `rem`（`--cactus-page-width`） |
 | `nav` | `menus.main` 或 `params.nav` | — | 导航菜单，详见下方「导航配置」 |
 | `social_links` | `params.social_links` | — | 列表项 `{icon, link, label}`：`icon = "mail"` 用信封图标并带 `u-email` 类，`"rss"` 用 RSS 图标，其余按图标名渲染并带 `u-url`、`rel="noopener me"`；`label` 缺省取 `icon` 作为悬停提示 |
 | `projects_url` | `params.projects_url` | `""`（回退 `/`） | 首页 `#projects` 标题链接指向的地址 |
-| `tags_overview` | `params.tags_overview` | `false` | 首页 `#writing` 内是否显示标签云与“最新发布”小标题 |
+| `tags_overview` | `params.tags_overview` | `false` | `false` 时首页不渲染标签云与「最新发布 / Most recent」字样；`true` 时在文章列表上方恢复标签云块。顶部导航栏「标签」链接不受影响；`#writing` 的 `.h1` 标题已去掉，简介后直接接列表 |
 | `posts_overview.show_all_posts` | `params.posts_overview.show_all_posts` | `false` | `true` 首页分页显示全部文章；`false` 只显示最近 `post_count` 篇 |
 | `posts_overview.post_count` | `params.posts_overview.post_count` | `5` | 首页文章列表条数（`show_all_posts = false` 时生效） |
 | `posts_overview.sort_updated` | `params.posts_overview.sort_updated` | `false` | 首页按 `lastmod` 排序并显示更新日期 |
 | `archive.sort_updated` | `params.archive.sort_updated` | `false` | 归档页按 `lastmod` 年份分组与排序 |
 | `post.show_updated` | `params.post.show_updated` | `false` | 当 `lastmod` 不同于 `date` 时，在文章页显示 `(Updated: …)` |
 | `date_format` | `params.date_format` | `"Jan 2, 2006"` | Go 时间格式（如 `"2006-01-02"`），同时兼容 `YYYY-MM-DD` 记号自动转换 |
-| — | `params.search` | `true` | 主题默认参数（注意：页面是否显示搜索框由该页的 `type = "search"` 或页面级 `search = true` 控制，与全局 `params.search` 无关） |
+| — | `params.search` | `true` | `true` 时显示非文章页顶栏与文章侧栏操作区里的搜索弹层放大镜按钮（`false` 则隐藏这些入口）；独立搜索页是否渲染搜索框仍由该页 `type = "search"` 或 `search = true` 控制 |
 | `copyright.start_year / end_year` | `params.copyright.start_year / end_year` | `2016` / `0` | `end_year = 0` 自动取当前年份；起止相同只显示一年 |
 | `error_404.*` | `params.error_404.{enabled,title,description}` | 开启 | 404 页面标题与说明文案 |
 | `logo.*` | `params.logo.{enabled,width,height,url,gravatar,grayout}` | 50×50 `/images/logo.png` | `gravatar = true` 使用 Gravatar 头像；`grayout = true` 平时灰度、悬停变彩色 |
@@ -446,7 +452,14 @@ math = false
 Cactus 支持部署在子路径下，例如 `https://example.com/blog/`：
 
 1. 站点 `hugo.toml` 里设置 `baseURL = "https://example.com/blog/"`——**末尾斜杠请保留**。
-2. CSS/JS 资源、Logo、favicon、导航链接与 `searchindex.json` 都通过 Hugo `relURL`/菜单 URL 机制生成，会自动带上 `/blog/` 前缀。
+2. CSS/JS 资源、Logo、favicon、导航链接与 `searchindex.json`（含搜索浮层 `data-index-url`）都通过 Hugo `relURL`/菜单 URL 机制生成，会自动带上 `/blog/` 前缀。
+
+## 搜索弹层与配色轮询说明
+
+- **搜索弹层**：点击非文章页顶栏右侧工具组或文章右侧操作栏的放大镜打开。第一版为**静态触发**——输入关键词后必须按 **回车** 或点击 **搜索** 按钮才发起查询，不做每次按键实时刷新（可用中文/英文单词及多词组合）。结果通过 `textContent` 安全渲染并高亮关键词，无结果时显示 `search.no_results` 提示。按 **Esc**、点右上角 × 关闭按钮或点击半透明遮罩均可关闭。若 `menus.main` / `params.nav` 中已配置 `search` 菜单项，原菜单文字链接继续指向 `/search/` 独立搜索页，不与放大镜冲突，也不会产生重复 DOM id。
+- **配色轮询**：非文章页顶栏最右按钮按 `dark → white → light → classic → dark` 循环；四套默认高亮主题随配色同步切换（`dark→rainbow`、`white→atelier-cave-light`、`light/classic→github`）。选择写入 `localStorage` 的 `cactus-color-scheme`，刷新后由 `<head>` 内同步加载的外部 `theme-init.js` 提前恢复 `data-cactus-theme` 属性，零内联脚本、无闪烁。若显式配置 `params.highlight = "monokai"` 则作为全局高亮覆盖固定生效；设 `params.theme_switcher = false` 可同时隐藏按钮并停止加载 `theme-init.js`。
+
+文章列表分页（`show_all_posts = true`）使用站点 `hugo.toml` 的 `[pagination] pagerSize` 控制每页条数，分页条直接跟在列表下方、不带额外标题。
 3. 执行 `hugo` 构建，或本地用 `hugo server --baseURL https://example.com/blog/` 验证子路径访问。
 
 ## 实测性能数据
@@ -454,7 +467,7 @@ Cactus 支持部署在子路径下，例如 `https://example.com/blog/`：
 在开发机上用 **Hugo v0.173.2 extended** 实测：生成 **1,000 篇**带 Go 代码块、标签和分类的合成文章，连续 3 次清理输出目录并启动全新 Hugo 进程构建，取中位数：
 
 - **构建耗时与吞吐**：中位耗时 **2,715.95 ms**（3 次范围 2,499–2,756 ms），共产出 **1,535 个 HTML 页面**（含文章、标签/分类词条页、归档分页页），吞吐约 **565.2 页/秒**。
-- **CSS + JS 体积**：合并压缩后每页 **40,221 B**（gzip 约 **9,873 B**）；对比上游 Hexo Cactus 前端资源栈（jQuery + clipboard.js + Font Awesome CSS + justifiedGallery JS/CSS + 原版 `main.js`/`search.js`）合计 **231,773 B**（gzip 约 **64,825 B**），原始体积小 **5.76 倍**、gzip 后小 **6.56 倍**。上游数字还**未计入** highlight.js 客户端库及其 CSS，算上代码高亮后浏览器端差距更大。
+- **CSS + JS 体积**：合并压缩后每页 **57,822 B**（gzip 约 **12,122 B**，另有 219 B 同步防闪烁 `theme-init.js`）；对比上游 Hexo Cactus 前端资源栈（jQuery + clipboard.js + Font Awesome CSS + justifiedGallery JS/CSS + 原版 `main.js`/`search.js`）合计 **231,773 B**（gzip 约 **64,825 B**），原始体积约为上游的 1/4（缩小约 75%）、gzip 后约为上游的 1/5.35（缩小约 81%）。上游数字还**未计入** highlight.js 客户端库及其 CSS，算上代码高亮后浏览器端差距更大。
 - **字体与图标**：Meslo LG WOFF2 为 **157,160 B**（上游 TTF 为 **636,152 B**）；内联 SVG 精灵替代了三个 Font Awesome WOFF2 文件（合计 **283,092 B**），首次访问省去约 283 KB 字体下载。
 
 不同 CPU/磁盘下构建耗时会浮动；静态资源字节数只取决于主题自带文件本身。

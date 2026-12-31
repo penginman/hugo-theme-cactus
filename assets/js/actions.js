@@ -27,7 +27,7 @@
     }
 
     var shareBtn = root.querySelector('#actions a[data-share-toggle]');
-    var sharePanel = root.querySelector('#menu > #share');
+    var sharePanel = root.querySelector('#share');
     if (shareBtn && sharePanel) {
       shareBtn.addEventListener('click', function (e) {
         e.preventDefault();

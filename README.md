@@ -11,12 +11,12 @@ Pure CSS + Hugo Go templates + zero-dependency vanilla JavaScript. No Node.js bu
 ## Highlights
 
 - **Faithful Cactus layout & typography**: original Cactus CSS layout with Meslo LG WOFF2 (plus TTF fallback), Vazir WOFF2 for RTL, original logo and favicons, and Gravatar logo/favicon support with optional grayscale-to-color hover (`logo.grayout`).
-- **4 color schemes**: `dark`, `light`, `classic`, `white` — each is a small CSS custom-property palette (`--cactus-*`) merged into a single minified, fingerprinted stylesheet. Add your own palette in your site's `assets/css/palettes/` without editing theme files.
-- **Hexo-style home page**: Markdown bio, localized `Find me on …` social links, `#writing` post list with optional tag cloud and pagination, and a `#projects` section fed by `data/projects.yaml`.
+- **4 color schemes + live switcher**: `dark`, `light`, `classic`, `white` are bundled into one minified, fingerprinted stylesheet scoped by `data-cactus-theme`. A switcher button at the far right of the top navigation bar on non-post pages cycles `Dark → White → Light → Classic → Dark`, remembers the choice in `localStorage`, and restores it via an external synchronous script (`theme-init.js`) before paint (no FOUC, no inline JS). Post pages respect the saved scheme without showing the button. Set `params.theme_switcher = false` to disable it.
+- **Clean home page**: Markdown bio in `#about` immediately followed by the latest post list in `#writing` (no `Writing` heading by default, and no tag cloud unless `tags_overview = true`), `post_count` items when not paginating, plus a `#projects` section fed by `data/projects.yaml`.
 - **Posts, archives & taxonomies**: clear separation between blog posts (sidebar/TOC/share actions) and ordinary pages (`about`, search, tag cloud, categories); external-link posts (`link`); year-grouped archives with pagination; sized tag cloud (12–30px, up to 300 tags); tag and category term pages.
-- **Local search, zero plugins**: Hugo custom output format emits `searchindex.json`; a small vanilla-JS search builds results safely with `textContent`.
+- **Local search, zero plugins**: Hugo custom output format emits `searchindex.json`; a vanilla-JS search builds results safely with `textContent`. Non-post top bars and the post action bar include a magnifier button that opens a search modal: type and press **Enter** or click **Search** (no per-keystroke live query); close with **Esc**, the close button, or the backdrop. The standalone `/search/` page (`type = "search"`) remains available and still searches live as you type.
 - **Posts experience**: Hugo `.TableOfContents` on desktop and mobile, one-click code copy (strips line numbers), 11 share targets, and an equal-height photo gallery (`photos` front matter).
-- **45 inline SVG icons**: Font Awesome Free 6.x paths plus Simple Icons douban. Zero icon font files or icon CSS requests. Site-level `assets/icons/<name>.svg` overrides or extends them.
+- **48 inline SVG icons**: Font Awesome Free 6.x paths plus Simple Icons douban. Zero icon font files or icon CSS requests. Site-level `assets/icons/<name>.svg` overrides or extends them.
 - **Optional integrations (all off by default)**: lazy-loaded Disqus & Utterances comments, Google Analytics, Baidu Analytics, Cloudflare Web Analytics, Umami, and MathJax v3. Built-in Open Graph, Twitter Cards, canonical URLs, RSS, and a custom 404 page.
 - **Fast builds & delivery**: Hugo Pipes `Concat` → `Minify` → `Fingerprint` for CSS and JS (with SRI `integrity`), cached partials, server-side Chroma highlighting, and RTL auto-detection for `ar`, `fa`, `he`, and `ur`.
 
@@ -148,9 +148,14 @@ Add `[params]` for your site identity and navigation (all keys are documented in
 [params]
   author = "Your Name"
   description = "A quiet, minimal place on the web." # home page bio; Markdown supported
-  colorscheme = "dark"
+  colorscheme = "dark"          # initial default color scheme: dark / light / classic / white
+  theme_switcher = true         # show Dark/White/Light/Classic cycle button at far right of top nav
   date_format = "Jan 2, 2006"
-  tags_overview = true
+  tags_overview = false         # false = no tag cloud on home; true = show tag cloud above post list
+
+  [params.posts_overview]
+    show_all_posts = false      # false = show post_count latest posts; true = paginate all posts
+    post_count = 5              # number of posts on home when show_all_posts = false
 
   [[params.social_links]]
     icon = "github"
@@ -236,21 +241,22 @@ Unless noted otherwise, all keys go under `[params]` in your site's `hugo.toml`.
 | --- | --- | --- | --- |
 | — (site title / description) | `title` (top-level) / `params.description` | — / `""` | Site title; `params.description` is rendered as Markdown in the home `#about` section (falls back to page/site description) |
 | `author` | `params.author` | `.Site.Title` on posts | Default author name in post headers and footer; overridable per language or per post |
-| `colorscheme` | `params.colorscheme` | `"dark"` | `dark`, `light`, `classic`, `white`, or a custom file in your site's `assets/css/palettes/` |
+| `colorscheme` | `params.colorscheme` | `"dark"` | Initial default scheme: `dark`, `light`, `classic`, `white` (or a custom palette in `assets/css/palettes/`, which applies until switched) |
+| `theme_switcher` | `params.theme_switcher` | `true` | Show the color-scheme cycle button (`Dark → White → Light → Classic`) at the far right of the top nav on non-post pages; saved in `localStorage` key `cactus-color-scheme` and applied on all pages including posts |
 | `direction` | `params.direction` | `"ltr"` | `"rtl"` adds `rtl` body class and merges `rtl.css` (Vazir font). Languages `ar`, `fa`, `he`, `ur` also trigger RTL automatically |
 | `highlight` | `params.highlight` | `""` (palette default) | One of the 20 built-in highlight themes (see Customization). Unknown names warn and fall back safely |
 | `page_width` | `params.page_width` | `48` | Page max-width in `rem` (`--cactus-page-width`) |
 | `nav` | `menus.main` or `params.nav` | — | Navigation menu; see Navigation below |
 | `social_links` | `params.social_links` | — | List of `{icon, link, label}`. `icon = "mail"` renders the envelope with `u-email`, `"rss"` renders RSS, others use icon names and `u-url` (`rel="noopener me"`). `label` defaults to `icon` for `title`/`aria-label` |
 | `projects_url` | `params.projects_url` | `""` (falls back to `/`) | Target URL of the `#projects` heading link |
-| `tags_overview` | `params.tags_overview` | `false` | Show tag cloud and `Most Recent` heading inside `#writing` on home |
+| `tags_overview` | `params.tags_overview` | `false` | `false` hides the home tag cloud and `Most recent` subtitle; `true` renders the tag cloud block above the post list. Top-nav tag links are unaffected. The `#writing` `.h1` heading is omitted so `#about` flows straight into the post list |
 | `posts_overview.show_all_posts` | `params.posts_overview.show_all_posts` | `false` | `true` paginates all posts on home; `false` shows `post_count` recent posts |
 | `posts_overview.post_count` | `params.posts_overview.post_count` | `5` | Number of recent posts on home when `show_all_posts = false` |
 | `posts_overview.sort_updated` | `params.posts_overview.sort_updated` | `false` | Sort home posts by `.Lastmod` and show updated dates |
 | `archive.sort_updated` | `params.archive.sort_updated` | `false` | Group and sort archives by `.Lastmod` year |
 | `post.show_updated` | `params.post.show_updated` | `false` | Show `(Updated: …)` on posts when `lastmod` differs from `date` |
 | `date_format` | `params.date_format` | `"Jan 2, 2006"` | Go layout string (e.g. `"2006-01-02"`); also converts `YYYY-MM-DD` style tokens automatically |
-| — | `params.search` | `true` | Theme default flag (set `false` only if you do not want search-related defaults; note search box rendering on pages is controlled by `type = "search"` or page front matter `search = true`) |
+| — | `params.search` | `true` | `true` shows the magnifier search-modal trigger in the non-post header and in the post action bar (`false` hides those buttons). The standalone search page is still controlled by `type = "search"` or front matter `search = true` |
 | `copyright.start_year` / `end_year` | `params.copyright.start_year` / `end_year` | `2016` / `0` | `end_year = 0` uses the current year; prints a single year when `start >= end` |
 | `error_404.*` | `params.error_404.{enabled,title,description}` | enabled | 404 page title and description |
 | `logo.*` | `params.logo.{enabled,width,height,url,gravatar,grayout}` | 50×50 `/images/logo.png` | `gravatar = true` uses Gravatar; `grayout = true` shows grayscale logo until hover |
@@ -349,6 +355,11 @@ defaultContentLanguageInSubdir = false
 ```
 
 Then name translated content files with language suffixes (`posts/hello.en.md`, `about.en.md`, `archives/_index.en.md`) and define per-language `[[languages.<lang>.menus.main]]` and `[languages.<lang>.params]`. Copy the exact structure from `exampleSite/hugo.toml` and `exampleSite/content/`.
+
+### Search modal & color switcher behavior
+
+- **Search modal**: click the magnifier icon in the top-right tools group of the home/archive/about header, or in the desktop post action bar. Input is queried **only** when you press **Enter** or click the **Search** button (first version is static-triggered, not live-as-you-type). Results come from `searchindex.json` (Chinese/English keywords and multi-word combinations supported, XSS-safe `textContent` rendering). Close via **Esc**, the × button, or clicking the dimmed backdrop. If `menus.main` (or `params.nav`) also contains a `search` entry, the menu text link to `/search/` is kept and the magnifier is the modal shortcut.
+- **Color switcher**: the rightmost button on non-post headers cycles `dark → white → light → classic → dark`. Four palettes and their matching default highlight themes (`dark → rainbow`, `white → atelier-cave-light`, `light/classic → github`) are all scoped by `:root[data-cactus-theme="…"]` in the same fingerprinted CSS bundle, so switching updates page colors and syntax colors together. Choosing a scheme persists under `localStorage` key `cactus-color-scheme` and is restored by `theme-init.js` before first paint (zero inline scripts). Setting `params.highlight` explicitly overrides highlight colors globally for all four schemes. Setting `params.theme_switcher = false` removes the switcher button and `theme-init.js`.
 
 Note: if your `baseURL` is `https://example.com/blog/`, keep the trailing slash — Cactus converts internal root-relative links (logo, favicons, menus, `searchindex.json`) with Hugo's subpath-aware URL helpers.
 
@@ -462,7 +473,7 @@ Cactus supports deploying under a subpath such as `https://example.com/blog/`:
 Measured on the development machine with **Hugo v0.173.2 extended** using **1,000 synthetic posts** (each containing Go code blocks, tags, and categories), running 3 fresh Hugo builds into a cleaned destination directory and taking the median:
 
 - **Median build time**: **2,715.95 ms** (range 2,499–2,756 ms across 3 runs), producing **1,535 HTML pages** (posts plus tag/category term pages and archive pagination) — about **565.2 HTML pages/second**.
-- **CSS + JS bundle size**: **40,221 B** minified (**~9,873 B gzipped**) per page, compared with **231,773 B** raw (**~64,825 B gzipped**) for the upstream Hexo Cactus client stack (jQuery + clipboard.js + Font Awesome CSS + justifiedGallery JS/CSS + upstream `main.js`/`search.js`) — **5.76× smaller raw and 6.56× smaller gzipped**. Upstream figures do **not** include highlight.js or its CSS, so the browser-side difference with highlighting enabled is larger still.
+- **CSS + JS bundle size**: **57,822 B** minified (**~12,122 B gzipped**, plus a 219 B minified synchronous `theme-init.js`) per page, compared with **231,773 B** raw (**~64,825 B gzipped**) for the upstream Hexo Cactus client stack (jQuery + clipboard.js + Font Awesome CSS + justifiedGallery JS/CSS + upstream `main.js`/`search.js`) — **4.01× smaller raw and 5.35× smaller gzipped**. Upstream figures do **not** include highlight.js or its CSS, so the browser-side difference with highlighting enabled is larger still.
 - **Fonts & icons**: Meslo LG WOFF2 is **157,160 B** vs **636,152 B** upstream TTF. Replacing three Font Awesome WOFF2 files (**283,092 B** total) with a single inline SVG sprite removes ~283 KB of font downloads per fresh visit.
 
 Absolute timings vary with CPU and disk; asset byte sizes depend only on the bundled theme files.
