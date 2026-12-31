@@ -31,29 +31,31 @@
       {{- range $navItems -}}
         <li><a href="{{ .url }}">{{ .label }}</a></li>
       {{- end -}}
+      {{- /* 搜索与配色按钮并入 #nav 列表末项，与导航菜单天然同一行 */ -}}
+      {{- $searchCfg := $p.search -}}
+      {{- if not (and (isset $p "search") (eq $searchCfg false)) -}}
+        {{- $hasSearchNav := false -}}
+        {{- range $navItems }}{{ if eq (lower .id) "search" }}{{ $hasSearchNav = true }}{{ end }}{{ end -}}
+        <li class="tool-item">
+          <button type="button" class="header-tool-btn search-modal-trigger{{ if $hasSearchNav }} search-nav-also-configured{{ end }}"
+                  data-search-modal-open aria-label="{{ i18n "nav.search" }}" title="{{ i18n "nav.search" }}">
+            {{- partial "icon.html" (dict "name" "magnifying-glass") -}}
+          </button>
+        </li>
+      {{- end -}}
+      {{- $tsEnabled := true -}}
+      {{- if isset $p "theme_switcher" }}{{ $tsEnabled = $p.theme_switcher }}{{ end -}}
+      {{- if $tsEnabled -}}
+        {{- $scheme := partial "color_scheme.html" . -}}
+        <li class="tool-item">
+          <button type="button" class="header-tool-btn theme-switcher-btn theme-switcher-header"
+                  data-theme-switcher data-label="{{ i18n "theme.color" }}" data-current-theme="{{ $scheme }}"
+                  aria-label="{{ i18n "theme.color" }}: {{ $scheme }}" title="{{ i18n "theme.color" }}: {{ $scheme }}">
+            {{- partial "icon.html" (dict "name" "circle-half-stroke") -}}
+            <span class="theme-switcher-toast" aria-live="polite">{{ $scheme | title }}</span>
+          </button>
+        </li>
+      {{- end -}}
     </ul>
-  </div>
-  {{- /* 顶栏最右工具组：搜索放大镜入口 + 配色轮询切换按钮（不挤占原 #nav 菜单结构） */ -}}
-  <div id="header-tools" class="header-tools">
-    {{- $searchCfg := $p.search -}}
-    {{- if not (and (isset $p "search") (eq $searchCfg false)) -}}
-      {{- $hasSearchNav := false -}}
-      {{- range partial "nav_items.html" . }}{{ if eq (lower .id) "search" }}{{ $hasSearchNav = true }}{{ end }}{{ end -}}
-      <button type="button" class="header-tool-btn search-modal-trigger{{ if $hasSearchNav }} search-nav-also-configured{{ end }}"
-              data-search-modal-open aria-label="{{ i18n "nav.search" }}" title="{{ i18n "nav.search" }}">
-        {{- partial "icon.html" (dict "name" "magnifying-glass") -}}
-      </button>
-    {{- end -}}
-    {{- $tsEnabled := true -}}
-    {{- if isset $p "theme_switcher" }}{{ $tsEnabled = $p.theme_switcher }}{{ end -}}
-    {{- if $tsEnabled -}}
-      {{- $scheme := partial "color_scheme.html" . -}}
-      <button type="button" class="header-tool-btn theme-switcher-btn theme-switcher-header"
-              data-theme-switcher data-label="{{ i18n "theme.color" }}" data-current-theme="{{ $scheme }}"
-              aria-label="{{ i18n "theme.color" }}: {{ $scheme }}" title="{{ i18n "theme.color" }}: {{ $scheme }}">
-        {{- partial "icon.html" (dict "name" "circle-half-stroke") -}}
-        <span class="theme-switcher-name">{{ $scheme | title }}</span>
-      </button>
-    {{- end -}}
   </div>
 </header>
