@@ -203,7 +203,7 @@
 .theme-switcher-toast {
   position: absolute;
   right: 0;
-  top: calc(100% + 6px);
+  bottom: calc(100% + 8px);
   padding: 2px 7px;
   border: 1px solid var(--cactus-border);
   border-radius: 3px;
@@ -215,12 +215,14 @@
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
+  transform: translateY(3px);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
   z-index: 30;
 }
 .theme-switcher-toast.is-visible {
   opacity: 1;
   visibility: visible;
+  transform: translateY(0);
 }
 @media screen and (max-width: 480px) {
   /* 移动端汉堡按钮展开时，工具项随导航列表一起出现在下拉列表中 */
